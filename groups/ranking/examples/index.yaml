@@ -1,0 +1,3 @@
+# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py)
+- {file: ranking.json, schema: "ranking.schema.json"}
+- {file: snapshot.json, schema: "snapshot.schema.json"}

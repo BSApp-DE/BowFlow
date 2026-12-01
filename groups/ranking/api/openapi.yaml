@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: BowFlow API – Gruppe ranking
+  version: 1.0.0-draft
+  description: Objekte und Snapshot der Gruppe `ranking` (Version 1). Beitritt, Katalog und Webhook stehen im Kern.
+    Alles läuft über die Verwaltungs-App.
+servers:
+- url: https://{host}/bowflow/v1
+  variables:
+    host:
+      default: league.example.org
+      description: Adresse der Verwaltungs-App (`base_url` in der Doku ist `https://{host}`).
+paths:
+  /events/{event_id}/groups/ranking/snapshot:
+    get:
+      summary: Snapshot der Gruppe ranking
+      description: Alle Objekte der Gruppe auf einmal. Für Start, Verbindungsabriss, Lücke in der Laufnummer, Sicherheitsnetz
+        und Abruf auf Nutzeraktion. `since`, `304` und das Verwerfen wartender Benachrichtigungen regelt der Kern.
+      tags:
+      - Snapshot
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: ../../../core/api/openapi.yaml#/components/parameters/EventId
+      - $ref: ../../../core/api/openapi.yaml#/components/parameters/Since
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/snapshot.schema.json
+        '304':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/NotModified
+        '401':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/Unauthorized
+        '403':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/NotFound
+  /events/{event_id}/ranking:
+    get:
+      tags:
+      - Objekte
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: ../../../core/api/openapi.yaml#/components/parameters/EventId
+      summary: Rangliste (nur lesen)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/ranking.schema.json
+        '401':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/Unauthorized
+        '403':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/Forbidden
+        '404':
+          $ref: ../../../core/api/openapi.yaml#/components/responses/NotFound
+components:
+  securitySchemes:
+    bearerAuth:
+      $ref: ../../../core/api/openapi.yaml#/components/securitySchemes/bearerAuth

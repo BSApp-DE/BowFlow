@@ -1,4 +1,4 @@
 {
-  "code": "FORBIDDEN",
-  "message": "Das Objekt 'results' ist nur lesbar."
+  "code": "GROUP_NOT_GRANTED",
+  "message": "Die Gruppe 'scoresheet' ist für diese App nicht gewährt."
 }

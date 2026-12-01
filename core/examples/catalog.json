@@ -1,0 +1,19 @@
+{
+  "sequence": 1,
+  "offered": [
+    { "group": "participants", "version": 1 },
+    { "group": "competition-plan", "version": 1 },
+    { "group": "scoresheet", "version": 1 },
+    { "group": "results-sets", "version": 1 },
+    { "group": "ranking", "version": 1 },
+    { "group": "knockout", "version": 1 }
+  ],
+  "granted": [
+    { "group": "scoresheet", "version": 1, "access": "read_write" },
+    { "group": "competition-plan", "version": 1, "access": "read_write" },
+    { "group": "results-sets", "version": 1, "access": "read" },
+    { "group": "ranking", "version": 1, "access": "read" },
+    { "group": "knockout", "version": 1, "access": "read_write" },
+    { "group": "participants", "version": 1, "access": "read", "implied_by": ["competition-plan", "scoresheet"] }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Baut Redoc-Seiten für den Kern und jedes Profil (profiles/*/api/openapi.yaml),
+# Baut Redoc-Seiten für den Kern und jede Gruppe (groups/*/api/openapi.yaml),
 # die Markdown-Doku (MkDocs, nach _site/doku/) und eine Übersichtsseite. Ausgabe: _site/
-# Neue Profile werden automatisch gefunden, sobald sie api/openapi.yaml haben.
+# Neue Gruppen werden automatisch gefunden, sobald sie api/openapi.yaml haben.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -9,7 +9,7 @@ out=_site
 rm -rf "$out"
 mkdir -p "$out"
 
-specs=(core/api/openapi.yaml profiles/*/api/openapi.yaml)
+specs=(core/api/openapi.yaml groups/*/api/openapi.yaml)
 items=""
 
 for spec in "${specs[@]}"; do

@@ -1,0 +1,9 @@
+group: results-sets
+title: Ergebnisse im Satzsystem
+version: 1
+requires: [scoresheet]
+link_templates: {}
+objects:
+  - {name: set_result, path: "/scoresheets/{scoresheet_id}/set-result", schema: set-result.schema.json, access: read}
+snapshot:
+  schema: snapshot.schema.json

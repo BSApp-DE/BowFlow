@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/results-sets/schemas/set-result.schema.json",
+  "title": "Satz-Ergebnisse je Schusszettel (nur lesen)",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "sets",
+    "set_points_total",
+    "match_points",
+    "decided",
+    "shoot_off_pending"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/Id"
+    },
+    "sets": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "../../scoresheet/schemas/common.schema.json#/$defs/SectionRingSum"
+          }
+        ],
+        "required": [
+          "set_points"
+        ],
+        "properties": {
+          "section_number": true,
+          "ring_sum": true,
+          "set_points": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "description": "Ein Eintrag je gewerteten Satz (Abschnitt des Scoresheets), mit dem gemeinsamen Baustein SectionRingSum."
+    },
+    "set_points_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "match_points": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "null, solange das Match nicht entschieden ist."
+    },
+    "decided": {
+      "type": "boolean"
+    },
+    "shoot_off_pending": {
+      "type": "boolean",
+      "description": "true, wenn im KO-Modus nach allen Sätzen Gleichstand herrscht und der Sieger des Stechens noch fehlt. Solange gilt decided = false."
+    }
+  },
+  "description": "Ergebnis im Satzsystem: je Abschnitt (Satz) die Ringsumme und die Satzpunkte, dazu Summe und Matchpunkte."
+}

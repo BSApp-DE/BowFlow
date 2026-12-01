@@ -1,0 +1,1728 @@
+{
+  "sequence": 119,
+  "lineups": [
+    {
+      "scoresheet_id": "ss_101",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 2,
+          "first_name": "Lea",
+          "last_name": "Kaiser"
+        },
+        {
+          "position": 2,
+          "bib": 5,
+          "first_name": "Tobias",
+          "last_name": "Ebert"
+        },
+        {
+          "position": 3,
+          "bib": 4,
+          "first_name": "Sofia",
+          "last_name": "Lenz"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Nina",
+          "last_name": "Hartmann"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Michael",
+          "last_name": "Zimmermann"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Lena",
+          "last_name": "Schröder"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Elif",
+          "last_name": "Kaya"
+        },
+        {
+          "position": 2,
+          "bib": 1,
+          "first_name": "Anja",
+          "last_name": "Vogel"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Carla",
+          "last_name": "Roth"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 1,
+          "first_name": "Viktor",
+          "last_name": "Haas"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Yvonne",
+          "last_name": "Thiel"
+        },
+        {
+          "position": 3,
+          "bib": 2,
+          "first_name": "Wiebke",
+          "last_name": "Lorenz"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Jörg",
+          "last_name": "Winter"
+        },
+        {
+          "position": 2,
+          "bib": 2,
+          "first_name": "Greta",
+          "last_name": "Lang"
+        },
+        {
+          "position": 3,
+          "bib": 1,
+          "first_name": "Frank",
+          "last_name": "Seidel"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 4,
+          "first_name": "Tamara",
+          "last_name": "Ott"
+        },
+        {
+          "position": 2,
+          "bib": 5,
+          "first_name": "Ulrich",
+          "last_name": "Sommer"
+        },
+        {
+          "position": 3,
+          "bib": 2,
+          "first_name": "Rita",
+          "last_name": "Graf"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 2,
+          "first_name": "Lukas",
+          "last_name": "Fischer"
+        },
+        {
+          "position": 2,
+          "bib": 5,
+          "first_name": "Olga",
+          "last_name": "Petrova"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Mia",
+          "last_name": "Schulte"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 2,
+          "first_name": "Vera",
+          "last_name": "Mayer"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Xenia",
+          "last_name": "Scholz"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Walter",
+          "last_name": "Fuchs"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 1,
+          "first_name": "Jonas",
+          "last_name": "Berger"
+        },
+        {
+          "position": 2,
+          "bib": 5,
+          "first_name": "Tobias",
+          "last_name": "Ebert"
+        },
+        {
+          "position": 3,
+          "bib": 4,
+          "first_name": "Sofia",
+          "last_name": "Lenz"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Zoran",
+          "last_name": "Marić"
+        },
+        {
+          "position": 2,
+          "bib": 1,
+          "first_name": "Viktor",
+          "last_name": "Haas"
+        },
+        {
+          "position": 3,
+          "bib": 2,
+          "first_name": "Wiebke",
+          "last_name": "Lorenz"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 1,
+          "first_name": "Jana",
+          "last_name": "Hoffmann"
+        },
+        {
+          "position": 2,
+          "bib": 3,
+          "first_name": "Lena",
+          "last_name": "Schröder"
+        },
+        {
+          "position": 3,
+          "bib": 2,
+          "first_name": "Klaus",
+          "last_name": "Richter"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Ulrich",
+          "last_name": "Sommer"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Tamara",
+          "last_name": "Ott"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Stefan",
+          "last_name": "Voss"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 4,
+          "first_name": "Dennis",
+          "last_name": "Pohl"
+        },
+        {
+          "position": 2,
+          "bib": 5,
+          "first_name": "Elif",
+          "last_name": "Kaya"
+        },
+        {
+          "position": 3,
+          "bib": 3,
+          "first_name": "Carla",
+          "last_name": "Roth"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 5,
+          "first_name": "Yannick",
+          "last_name": "Müller"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Xenia",
+          "last_name": "Scholz"
+        },
+        {
+          "position": 3,
+          "bib": 1,
+          "first_name": "Uwe",
+          "last_name": "Köhler"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 3,
+          "first_name": "Hannes",
+          "last_name": "Brandt"
+        },
+        {
+          "position": 2,
+          "bib": 1,
+          "first_name": "Frank",
+          "last_name": "Seidel"
+        },
+        {
+          "position": 3,
+          "bib": 4,
+          "first_name": "Ines",
+          "last_name": "Krause"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "athletes": [
+        {
+          "position": 1,
+          "bib": 2,
+          "first_name": "Lukas",
+          "last_name": "Fischer"
+        },
+        {
+          "position": 2,
+          "bib": 4,
+          "first_name": "Nils",
+          "last_name": "Arnold"
+        },
+        {
+          "position": 3,
+          "bib": 1,
+          "first_name": "Katrin",
+          "last_name": "Beck"
+        }
+      ]
+    }
+  ],
+  "provisional_sections": [
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 3,
+      "arrows": [
+        10,
+        10,
+        8,
+        4,
+        8,
+        7
+      ],
+      "closed": true
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 3,
+      "arrows": [
+        9,
+        10,
+        7,
+        10,
+        8,
+        6
+      ],
+      "closed": true
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 3,
+      "arrows": [
+        8,
+        10,
+        8,
+        10,
+        null,
+        null
+      ],
+      "closed": false
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 3,
+      "arrows": [
+        8,
+        6,
+        8,
+        7,
+        null,
+        null
+      ],
+      "closed": false
+    }
+  ],
+  "official_sections": [
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            5
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            4,
+            5
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            0,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            6,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            3,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            4,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            0,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            6
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            10
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            10,
+            10
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            9
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            5,
+            10
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            10,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            4,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            10
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            9,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            6
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            7,
+            9
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            9,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 5,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            9,
+            7
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            9,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            10,
+            5
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            7,
+            10
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            5
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            9
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            10,
+            8
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 5,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            8
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            0
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            7,
+            6
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            6,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            6
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            5,
+            7
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            8
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            8
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            7
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            5,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            6,
+            0
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            5,
+            8
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 4,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            4,
+            6
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            10
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            6,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            10
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            5,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            9
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            5,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            5,
+            9
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            5,
+            6
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 3,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            9
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            5
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            8,
+            0
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            6,
+            9
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            7,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            9
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            8,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            6
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            6,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            5,
+            7
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            7,
+            9
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            9,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            3,
+            8
+          ]
+        },
+        {
+          "bib": 2,
+          "arrows": [
+            7,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            6,
+            7
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            7,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            6
+          ]
+        }
+      ],
+      "extensions": {
+        "penalty_points": 10
+      }
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            6,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            9,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            7
+          ]
+        },
+        {
+          "bib": 5,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 3,
+          "arrows": [
+            9,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            7,
+            4
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            10
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 5,
+          "arrows": [
+            10,
+            8
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            7,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 3,
+          "arrows": [
+            9,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            9
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 3,
+          "arrows": [
+            8,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            7,
+            8
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "section_number": 1,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            10,
+            6
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            10,
+            9
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            10,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "section_number": 2,
+      "athletes": [
+        {
+          "bib": 2,
+          "arrows": [
+            7,
+            0
+          ]
+        },
+        {
+          "bib": 4,
+          "arrows": [
+            8,
+            8
+          ]
+        },
+        {
+          "bib": 1,
+          "arrows": [
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  ]
+}

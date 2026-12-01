@@ -12,12 +12,29 @@
     "SnapshotSequence": {
       "type": "integer",
       "minimum": 0,
-      "description": "Höchste Laufnummer, die für diese App zum Zeitpunkt des Snapshots vergeben wurde, auch wenn die Benachrichtigung noch wartet. Wartende Benachrichtigungen bis zu dieser Nummer werden verworfen."
+      "description": "Höchste Laufnummer, die für diese App und diese Gruppe zum Zeitpunkt des Snapshots vergeben wurde, auch wenn die Benachrichtigung noch wartet. Wartende Benachrichtigungen dieser Gruppe bis zu dieser Nummer werden verworfen."
     },
     "Timestamp": {
       "type": "string",
       "format": "date-time",
       "description": "ISO 8601 mit Zeitzone."
+    },
+    "GroupName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Name einer Gruppe, z. B. scoresheet. Die Gruppe `core` ist reserviert für den Katalog."
+    },
+    "GroupVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Hauptversion einer Gruppe. Innerhalb einer Version sind nur additive Änderungen erlaubt."
+    },
+    "GroupAccess": {
+      "enum": [
+        "read",
+        "read_write"
+      ],
+      "description": "read: nur lesen. read_write: lesen und die schreibbaren Objekte der Gruppe schreiben."
     }
   }
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/participants/schemas/snapshot.schema.json",
+  "title": "Snapshot der Gruppe participants",
+  "type": "object",
+  "required": [
+    "sequence",
+    "rosters"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/SnapshotSequence"
+    },
+    "rosters": {
+      "type": "array",
+      "items": {
+        "$ref": "roster.schema.json"
+      }
+    }
+  }
+}

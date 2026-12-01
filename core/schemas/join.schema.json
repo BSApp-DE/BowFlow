@@ -8,7 +8,7 @@
       "required": [
         "code",
         "app",
-        "webhook_url"
+        "groups"
       ],
       "additionalProperties": false,
       "properties": {
@@ -40,14 +40,23 @@
         },
         "webhook_url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "description": "Optional. Ohne Webhook-Adresse bekommt die App keine Benachrichtigungen und arbeitet nur mit Abruf (Snapshot je Gruppe) und Schreibzugriffen."
         },
         "link_templates": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Optionale URL-Vorlagen der App mit Platzhaltern in geschweiften Klammern. Welche Schlüssel und Platzhalter es gibt, legt das Profil fest."
+          "description": "Optionale URL-Vorlagen der App mit Platzhaltern in geschweiften Klammern. Welche Schlüssel und Platzhalter es gibt, legen die Gruppen fest. Schlüssel von Gruppen, die nicht gewährt werden, ignoriert die Verwaltungs-App."
+        },
+        "groups": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Die Gruppen, die die App braucht. Leer erlaubt: die App sieht dann nur den Katalog. Jede Gruppe höchstens einmal.",
+          "items": {
+            "$ref": "#/$defs/GroupRequest"
+          }
         }
       }
     },
@@ -55,28 +64,22 @@
       "type": "object",
       "required": [
         "event_id",
-        "profile",
         "app_id",
         "token",
         "expires_at",
-        "webhook_secret"
+        "catalog"
       ],
       "additionalProperties": false,
       "properties": {
         "event_id": {
           "$ref": "common.schema.json#/$defs/Id"
         },
-        "profile": {
-          "type": "string",
-          "pattern": "^[a-z][a-z0-9-]*$",
-          "description": "Profil des Wettkampfs, z. B. league. Es legt die Objekte fest."
-        },
         "app_id": {
           "$ref": "common.schema.json#/$defs/Id"
         },
         "token": {
           "type": "string",
-          "description": "Bearer-Token; gilt bis expires_at."
+          "description": "Bearer-Token; gilt bis expires_at. Trägt die gewährten Gruppen und Zugriffsarten."
         },
         "expires_at": {
           "$ref": "common.schema.json#/$defs/Timestamp",
@@ -84,7 +87,36 @@
         },
         "webhook_secret": {
           "type": "string",
-          "description": "Geheimnis, mit dem die Verwaltungs-App Webhooks signiert."
+          "description": "Geheimnis, mit dem die Verwaltungs-App Webhooks signiert. Nur vorhanden, wenn die App eine webhook_url angegeben hat."
+        },
+        "catalog": {
+          "$ref": "catalog.schema.json#/$defs/CatalogSnapshot",
+          "description": "Katalog zum Zeitpunkt des Beitritts. Die App prüft hier, ob für sie alles Nötige angeboten und gewährt wird."
+        }
+      }
+    },
+    "GroupRequest": {
+      "type": "object",
+      "required": [
+        "group",
+        "version",
+        "access"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "$ref": "common.schema.json#/$defs/GroupName"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/GroupVersion"
+        },
+        "access": {
+          "$ref": "common.schema.json#/$defs/GroupAccess"
+        },
+        "required": {
+          "type": "boolean",
+          "default": false,
+          "description": "true: Ohne diese Gruppe ist die App nicht brauchbar. Die Verwaltungs-App ignoriert das Feld; die App wertet es nach dem Beitritt selbst aus und entscheidet, ob sie weitermacht."
         }
       }
     }

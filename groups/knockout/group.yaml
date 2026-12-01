@@ -1,0 +1,9 @@
+group: knockout
+title: K.-o.-Runde
+version: 1
+requires: [scoresheet, results-sets]
+link_templates: {}
+objects:
+  - {name: shoot_off, path: "/scoresheets/{scoresheet_id}/shoot-off", schema: shoot-off.schema.json, access: read_write, deletable: true}
+snapshot:
+  schema: snapshot.schema.json

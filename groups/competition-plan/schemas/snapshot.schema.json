@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/competition-plan/schemas/snapshot.schema.json",
+  "title": "Snapshot der Gruppe competition-plan",
+  "type": "object",
+  "required": [
+    "sequence",
+    "competition_plan",
+    "event_state"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/SnapshotSequence"
+    },
+    "competition_plan": {
+      "$ref": "competition-plan.schema.json"
+    },
+    "event_state": {
+      "$ref": "event-state.schema.json"
+    }
+  }
+}

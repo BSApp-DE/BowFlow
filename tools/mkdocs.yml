@@ -1,7 +1,7 @@
-# Baut die Markdown-Doku (README, GOVERNANCE, core/docs, profiles/*/docs) als Website.
+# Baut die Markdown-Doku (README, GOVERNANCE, core/docs, docs, groups/*/README.md) als Website.
 # docs_dir ist das Repo selbst: Die relativen Links zwischen den Dateien bleiben so gültig,
 # und .json-Schemas/Beispiele werden als statische Dateien mitgeliefert.
-# Neue Profile erscheinen automatisch in der Navigation.
+# Neue Gruppen erscheinen automatisch in der Navigation.
 site_name: BowFlow Spezifikation
 docs_dir: ..
 use_directory_urls: true

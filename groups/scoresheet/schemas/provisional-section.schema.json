@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/scoresheet/schemas/provisional-section.schema.json",
+  "title": "Vorläufiger Abschnitt (lesen und schreiben)",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "section_number",
+    "arrows",
+    "closed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/Id"
+    },
+    "section_number": {
+      "$ref": "common.schema.json#/$defs/SectionNumber"
+    },
+    "arrows": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ArrowValue"
+      },
+      "minItems": 1,
+      "description": "Pfeil für Pfeil in Schussreihenfolge; die ersten Pfeile gehören Athlet 1, die nächsten Athlet 2 usw. (so viele je Athlet, wie der Wettkampf vorsieht)."
+    },
+    "closed": {
+      "type": "boolean",
+      "description": "true, wenn der Spotter das Ende des Abschnitts bestätigt hat."
+    }
+  }
+}

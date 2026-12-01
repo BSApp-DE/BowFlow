@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/ranking/schemas/snapshot.schema.json",
+  "title": "Snapshot der Gruppe ranking",
+  "type": "object",
+  "required": [
+    "sequence",
+    "ranking"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/SnapshotSequence"
+    },
+    "ranking": {
+      "$ref": "ranking.schema.json"
+    }
+  }
+}

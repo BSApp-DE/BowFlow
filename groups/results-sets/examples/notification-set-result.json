@@ -1,0 +1,36 @@
+{
+  "group": "results-sets",
+  "sequence": 64,
+  "sent_at": "2026-11-29T10:14:08+01:00",
+  "event_id": "ev_42",
+  "type": "set_result.updated",
+  "object": {
+    "scoresheet_id": "ss_101",
+    "sets": [
+      {
+        "section_number": 1,
+        "ring_sum": 43,
+        "set_points": 2
+      },
+      {
+        "section_number": 2,
+        "ring_sum": 36,
+        "set_points": 0
+      },
+      {
+        "section_number": 3,
+        "ring_sum": 43,
+        "set_points": 0
+      },
+      {
+        "section_number": 4,
+        "ring_sum": 43,
+        "set_points": 0
+      }
+    ],
+    "set_points_total": 2,
+    "match_points": 0,
+    "decided": true,
+    "shoot_off_pending": false
+  }
+}

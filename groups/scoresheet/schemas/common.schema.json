@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/scoresheet/schemas/common.schema.json",
+  "title": "Gemeinsame Typen der Gruppe scoresheet",
+  "$defs": {
+    "SectionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Nummer des Abschnitts (Satz, Passe, Serie) im Schusszettel, ab 1."
+    },
+    "ArrowValue": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 10,
+      "description": "0 = Fehlschuss, null = noch nicht geschossen."
+    },
+    "SectionRingSum": {
+      "type": "object",
+      "required": [
+        "section_number",
+        "ring_sum"
+      ],
+      "properties": {
+        "section_number": {
+          "$ref": "#/$defs/SectionNumber"
+        },
+        "ring_sum": {
+          "type": "integer",
+          "description": "Ringsumme des Abschnitts nach allen Abzügen. Gemeinsamer Baustein der Ergebnis-Gruppen."
+        }
+      },
+      "description": "Gemeinsamer Baustein der Ergebnis-Gruppen: Ringsumme eines Abschnitts. Eine reine Anzeige-App liest nur diesen Teil."
+    }
+  }
+}

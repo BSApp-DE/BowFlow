@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/results-sets/schemas/snapshot.schema.json",
+  "title": "Snapshot der Gruppe results-sets",
+  "type": "object",
+  "required": [
+    "sequence",
+    "set_results"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/SnapshotSequence"
+    },
+    "set_results": {
+      "type": "array",
+      "items": {
+        "$ref": "set-result.schema.json"
+      }
+    }
+  }
+}

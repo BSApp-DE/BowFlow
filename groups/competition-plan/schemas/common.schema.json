@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/competition-plan/schemas/common.schema.json",
+  "title": "Gemeinsame Typen der Gruppe competition-plan",
+  "$defs": {
+    "MatchNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Nummer des Matches (Zeitslot) im Wettkampfplan."
+    },
+    "TargetNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "MatchState": {
+      "enum": [
+        "LOCKED",
+        "ACTIVE",
+        "COMPLETED"
+      ]
+    },
+    "EventStateValue": {
+      "enum": [
+        "PLANNED",
+        "RUNNING",
+        "FINISHED"
+      ]
+    }
+  }
+}

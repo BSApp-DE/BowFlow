@@ -1,0 +1,30 @@
+{
+  "scoresheet_id": "ss_204",
+  "section_number": 2,
+  "athletes": [
+    {
+      "bib": 5,
+      "arrows": [
+        7,
+        6
+      ]
+    },
+    {
+      "bib": 4,
+      "arrows": [
+        9,
+        8
+      ]
+    },
+    {
+      "bib": 3,
+      "arrows": [
+        8,
+        6
+      ]
+    }
+  ],
+  "extensions": {
+    "penalty_points": 10
+  }
+}

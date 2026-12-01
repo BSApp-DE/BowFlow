@@ -1,0 +1,12 @@
+group: scoresheet
+title: Scoresheet
+version: 1
+requires: [competition-plan, participants]
+link_templates:
+  scoresheet: [scoresheet_id]
+objects:
+  - {name: lineup, path: "/scoresheets/{scoresheet_id}/lineup", schema: lineup.schema.json, access: read_write, deletable: true}
+  - {name: provisional_section, path: "/scoresheets/{scoresheet_id}/provisional-sections/{section_number}", schema: provisional-section.schema.json, access: read_write}
+  - {name: official_section, path: "/scoresheets/{scoresheet_id}/official-sections/{section_number}", schema: official-section.schema.json, access: read_write}
+snapshot:
+  schema: snapshot.schema.json

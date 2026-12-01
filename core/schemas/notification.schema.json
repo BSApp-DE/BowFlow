@@ -4,6 +4,7 @@
   "title": "Webhook-Benachrichtigung",
   "type": "object",
   "required": [
+    "group",
     "sequence",
     "sent_at",
     "event_id",
@@ -12,10 +13,14 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "group": {
+      "$ref": "common.schema.json#/$defs/GroupName",
+      "description": "Gruppe, zu der das Objekt gehört (für den Katalog: `core`). Die `sequence` zählt je Gruppe."
+    },
     "sequence": {
       "type": "integer",
       "minimum": 1,
-      "description": "Fortlaufend je Empfänger. Eine Lücke bedeutet: Snapshot abrufen."
+      "description": "Fortlaufend je Empfänger und Gruppe, beginnt bei 1. Eine Lücke bedeutet: Snapshot dieser Gruppe abrufen."
     },
     "sent_at": {
       "$ref": "common.schema.json#/$defs/Timestamp"
@@ -26,7 +31,7 @@
     "type": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_]*\\.(updated|deleted)$",
-      "description": "Die erlaubten Typen legt das Profil fest: <objekt>.updated oder <objekt>.deleted."
+      "description": "<objekt>.updated oder <objekt>.deleted. Die erlaubten Typen legt die Gruppe fest, für den Katalog gilt catalog.updated."
     },
     "object": {
       "description": "Das geänderte Objekt; bei *.deleted ein Verweis mit den Schlüsselfeldern.",

@@ -1,4 +1,4 @@
-"""Gemeinsame Bausteine der Konformitätsprüfung: Schemas, Profil, HTTP, Signatur, Bericht, Webhook-Empfänger."""
+"""Gemeinsame Bausteine der Konformitätsprüfung: Schemas, Gruppen, HTTP, Signatur, Bericht, Webhook-Empfänger."""
 from __future__ import annotations
 
 import hashlib
@@ -23,14 +23,14 @@ API = "/bowflow/v1"
 SIGNATURE_HEADER = "X-BowFlow-Signature"
 
 
-# --- Schemas und Profil -----------------------------------------------------------------------
+# --- Schemas und Gruppen ----------------------------------------------------------------------
 class Schemas:
-    """Alle Schemas des Repos (Kern und Profile) in einer Registry."""
+    """Alle Schemas des Repos (Kern und Gruppen) in einer Registry."""
 
     def __init__(self) -> None:
         resources = []
         self.ids: dict[tuple[str, str], str] = {}
-        for unit in [ROOT / "core"] + sorted((ROOT / "profiles").glob("*/")):
+        for unit in [ROOT / "core"] + sorted((ROOT / "groups").glob("*/")):
             for f in sorted((unit / "schemas").glob("*.schema.json")):
                 s = json.loads(f.read_text())
                 resources.append((s["$id"], Resource.from_contents(s)))
@@ -53,38 +53,74 @@ def _template_regex(template: str) -> re.Pattern:
     return re.compile(rx + r"\Z")
 
 
-class Profile:
-    """Liest profiles/<name>/profile.yaml."""
+def snapshot_path(group: str) -> str:
+    """Pfad des Snapshots einer Gruppe unterhalb von /events/{event_id}."""
+    return f"/groups/{group}/snapshot"
 
-    def __init__(self, name: str) -> None:
-        path = ROOT / "profiles" / name / "profile.yaml"
-        if not path.exists():
-            raise SystemExit(f"Profil '{name}' ist in diesem Repo nicht vorhanden ({path.parent})")
-        self.name = name
-        self.dir = path.parent
-        meta = yaml.safe_load(path.read_text())
-        self.objects: list[dict] = meta["objects"]
-        self.snapshot: dict = meta["snapshot"]
-        self._rx = [(o, _template_regex(o["path"])) for o in self.objects]
+
+CATALOG_PATH = "/catalog"
+CORE_GROUP = "core"
+
+
+class Groups:
+    """Liest groups/<name>/group.yaml aller Gruppen dieses Repos."""
+
+    def __init__(self) -> None:
+        self.meta: dict[str, dict] = {}
+        for gy in sorted((ROOT / "groups").glob("*/group.yaml")):
+            m = yaml.safe_load(gy.read_text())
+            m["dir"] = gy.parent
+            self.meta[m["group"]] = m
+        self._rx = [(g, o, _template_regex(o["path"])) for g, m in self.meta.items() for o in m["objects"]]
+
+    def names(self) -> list[str]:
+        return list(self.meta)
+
+    def __contains__(self, name: str) -> bool:
+        return name in self.meta
+
+    def version(self, name: str) -> int:
+        return self.meta[name]["version"]
+
+    def objects(self, name: str) -> list[dict]:
+        return self.meta[name]["objects"]
+
+    def requires(self, name: str) -> list[str]:
+        return self.meta[name].get("requires", [])
+
+    def closure(self, names) -> set[str]:
+        """Die Gruppen und alle ihre Voraussetzungen (transitiv)."""
+        out: set[str] = set()
+        todo = list(names)
+        while todo:
+            n = todo.pop()
+            if n in self.meta and n not in out:
+                out.add(n)
+                todo.extend(self.requires(n))
+        return out
 
     def match(self, rest: str):
-        """Pfad unterhalb von /events/{event_id} -> (Objekt, Parameter) oder None."""
-        for obj, rx in self._rx:
+        """Pfad unterhalb von /events/{event_id} -> (Gruppe, Objekt, Parameter) oder None."""
+        for group, obj, rx in self._rx:
             m = rx.match(rest)
             if m:
-                return obj, m.groupdict()
+                return group, obj, m.groupdict()
         return None
 
-    def notification_types(self) -> set[str]:
+    def notification_types(self, name: str) -> set[str]:
         types = set()
-        for o in self.objects:
+        for o in self.objects(name):
             types.add(f"{o['name']}.updated")
             if o.get("deletable"):
                 types.add(f"{o['name']}.deleted")
         return types
 
-    def example(self, filename: str):
-        return json.loads((self.dir / "examples" / filename).read_text())
+    def example(self, name: str, filename: str):
+        return json.loads((self.meta[name]["dir"] / "examples" / filename).read_text())
+
+    def link_templates(self) -> dict[str, tuple[str, list[str]]]:
+        """Schlüssel -> (Gruppe, Platzhalter) über alle Gruppen."""
+        return {k: (g, ph) for g, m in self.meta.items() for k, ph in (m.get("link_templates") or {}).items()}
 
 
 def snapshot_key(snapshot: dict, name: str) -> str:
@@ -95,7 +131,7 @@ def item_matches(item: dict, params: dict) -> bool:
     for p, v in params.items():
         if p == "scoresheet_id" and item.get("scoresheet_id") != v:
             return False
-        if p == "set_number" and str(item.get("set_number")) != v:
+        if p == "section_number" and str(item.get("section_number")) != v:
             return False
         if p == "team_id" and item.get("team", {}).get("id") != v:
             return False
@@ -103,10 +139,11 @@ def item_matches(item: dict, params: dict) -> bool:
 
 
 def key_object(params: dict) -> dict:
-    return {k: (int(v) if k == "set_number" else v) for k, v in params.items()}
+    return {k: (int(v) if k == "section_number" else v) for k, v in params.items()}
 
 
 def find_object(data: dict, name: str, params: dict):
+    """data ist der Snapshot einer Gruppe."""
     value = data.get(snapshot_key(data, name))
     if isinstance(value, list):
         return next((i for i in value if item_matches(i, params)), None)

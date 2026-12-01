@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/scoresheet/schemas/snapshot.schema.json",
+  "title": "Snapshot der Gruppe scoresheet",
+  "type": "object",
+  "required": [
+    "sequence",
+    "lineups",
+    "provisional_sections",
+    "official_sections"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/SnapshotSequence"
+    },
+    "lineups": {
+      "type": "array",
+      "items": {
+        "$ref": "lineup.schema.json"
+      }
+    },
+    "provisional_sections": {
+      "type": "array",
+      "items": {
+        "$ref": "provisional-section.schema.json"
+      }
+    },
+    "official_sections": {
+      "type": "array",
+      "items": {
+        "$ref": "official-section.schema.json"
+      }
+    }
+  }
+}

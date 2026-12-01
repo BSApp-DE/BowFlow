@@ -4,16 +4,18 @@
 Verwaltungs-App (z. B. Liga App) prüfen:
     python tools/check.py server --url https://liga.example.org --code AB3K7M
 
-    Das Tool tritt mit dem Code bei und prüft Beitritt, Absicherung, Snapshot (since/304), alle lesbaren
-    Objekte gegen die Schemas und die Fehlercodes. Mit --write werden zusätzlich PUT/DELETE und
+    Das Tool tritt mit dem Code bei und prüft Beitritt, Katalog, Absicherung, Snapshot je Gruppe (since/304),
+    alle lesbaren Objekte gegen die Schemas und die Fehlercodes. Mit --write werden zusätzlich PUT/DELETE und
     Webhooks geprüft (nur gegen eine Entwicklungs- oder Testinstanz!). Für die Webhook-Prüfung startet
     das Tool einen kleinen Empfänger (--webhook-listen) und braucht einen zweiten Code (--code2).
+    Ein dritter Code (--code3) prüft eine App ohne Webhook mit nur lesendem Zugriff.
 
 Verbundene App (z. B. Scoring App, Spotter App) prüfen:
     python tools/check.py client --public-url http://192.168.1.20:8080
 
     Das Tool spielt die Verwaltungs-App, gibt Adresse und Beitrittscode aus und prüft, wie die App
-    Beitritt, Snapshot und Webhooks (Signatur, Duplikate, Lücken, unbekannte Typen) behandelt.
+    Beitritt, Katalog, Snapshot und Webhooks (Signatur, Duplikate, Lücken, unbekannte Typen und Gruppen)
+    behandelt. Apps ohne webhook_url sind zulässig.
 
 Selbsttest (Prüfer gegen eingebaute Referenz, ohne eigene Anwendung):
     python tools/check.py selftest
@@ -31,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tools.bowflow_check.client_checks import ClientChecker  # noqa: E402
-from tools.bowflow_check.common import Profile, Report, Schemas  # noqa: E402
+from tools.bowflow_check.common import Groups, Report, Schemas  # noqa: E402
 from tools.bowflow_check.mock import MockManagement, ReferenceApp, serve  # noqa: E402
 from tools.bowflow_check.server_checks import ServerChecker  # noqa: E402
 
@@ -45,6 +47,7 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--url", required=True, help="Adresse der Verwaltungs-App, z. B. https://liga.example.org (ohne /bowflow/v1)")
     s.add_argument("--code", required=True, help="Beitrittscode (einmalig, 30 Minuten gültig)")
     s.add_argument("--code2", help="zweiter Beitrittscode: für die Prüfung der Webhooks (nur mit --write)")
+    s.add_argument("--code3", help="dritter Beitrittscode: für die Prüfung einer App ohne Webhook mit nur lesendem Zugriff")
     s.add_argument("--write", action="store_true", help="auch PUT/DELETE und Webhooks prüfen (ändert Daten!)")
     s.add_argument("--slow", action="store_true", help="auch Wiederholungen und das Verwerfen der Warteschlange prüfen (ca. 15 s länger)")
     s.add_argument("--webhook-listen", default="0.0.0.0:8099", help="Adresse des Webhook-Empfängers (Standard 0.0.0.0:8099)")
@@ -53,7 +56,7 @@ def parser() -> argparse.ArgumentParser:
     s.add_argument("--insecure", action="store_true", help="TLS-Zertifikat nicht prüfen (Entwicklung)")
 
     c = sub.add_parser("client", help="verbundene App prüfen")
-    c.add_argument("--profile", default="league", help="Profil des Wettkampfs (Standard league)")
+    c.add_argument("--offer", help="angebotene Gruppen, durch Komma getrennt (Standard: alle), z. B. ranking,scoresheet")
     c.add_argument("--listen", default="0.0.0.0:8080", help="Adresse der Mock-Verwaltungs-App (Standard 0.0.0.0:8080)")
     c.add_argument("--public-url", help="Adresse, unter der die App die Mock-Verwaltungs-App erreicht (Standard http://localhost:<Port>)")
     c.add_argument("--code", help="Beitrittscode (Standard: zufällig)")
@@ -80,31 +83,33 @@ def main() -> int:
 
 def selftest(schemas: Schemas) -> int:
     rc = 0
-    mgmt = MockManagement(Profile("league"), schemas, codes=["AAAAA2", "BBBBB3"], retry=[1, 1, 1])
+    mgmt = MockManagement(Groups(), schemas, codes=["AAAAA2", "BBBBB3", "DDDDD5"], retry=[1, 1, 1])
     srv = serve(mgmt, "127.0.0.1", 18080)
-    ns = argparse.Namespace(url="http://127.0.0.1:18080", code="AAAAA2", code2="BBBBB3", write=True, slow=True,
+    ns = argparse.Namespace(url="http://127.0.0.1:18080", code="AAAAA2", code2="BBBBB3", code3="DDDDD5", write=True, slow=True,
                             webhook_listen="127.0.0.1:18099", webhook_url="http://127.0.0.1:18099", insecure=False)
-    print("### Selbsttest 1/2: Prüfung der Verwaltungs-App gegen die Mock-Verwaltungs-App")
+    print("### Selbsttest 1/3: Prüfung der Verwaltungs-App gegen die Mock-Verwaltungs-App")
     rep = Report()
     ServerChecker(ns, schemas, rep).run()
     rc |= rep.summary()
     mgmt.stop(); srv.shutdown(); srv.server_close()
 
-    print("\n### Selbsttest 2/2: Prüfung einer verbundenen App (Referenz-App)")
-    ns = argparse.Namespace(profile="league", listen="127.0.0.1:18081", public_url="http://127.0.0.1:18081", code="CCCCC4",
-                            wait_join=20, slow=True, safety_net=10, observe=0)
-    holder = {}
+    for n, (title, webhook, port, code) in enumerate([("verbundene App mit Webhook (Referenz-App)", True, 18081, "CCCCC4"),
+                                                     ("verbundene App ohne Webhook (nur Abruf)", False, 18083, "EEEEE6")], start=2):
+        print(f"\n### Selbsttest {n}/3: Prüfung einer {title}")
+        ns = argparse.Namespace(offer=None, listen=f"127.0.0.1:{port}", public_url=f"http://127.0.0.1:{port}", code=code,
+                                wait_join=20, slow=True, safety_net=10, observe=0)
+        holder = {}
 
-    def start_app():
-        time.sleep(1)
-        holder["app"] = ReferenceApp("http://127.0.0.1:18081", "CCCCC4", "127.0.0.1", 18082, safety_net=4).start()
+        def start_app(port=port, code=code, webhook=webhook):
+            time.sleep(1)
+            holder["app"] = ReferenceApp(f"http://127.0.0.1:{port}", code, "127.0.0.1", port + 1, safety_net=4, webhook=webhook).start()
 
-    threading.Thread(target=start_app, daemon=True).start()
-    rep = Report()
-    ClientChecker(ns, schemas, rep).run()
-    rc |= rep.summary()
-    if "app" in holder:
-        holder["app"].close()
+        threading.Thread(target=start_app, daemon=True).start()
+        rep = Report()
+        ClientChecker(ns, schemas, rep).run()
+        rc |= rep.summary()
+        if "app" in holder:
+            holder["app"].close()
     return rc
 
 

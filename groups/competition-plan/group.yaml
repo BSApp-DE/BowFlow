@@ -1,0 +1,10 @@
+group: competition-plan
+title: Wettkampfplan
+version: 1
+requires: [participants]
+link_templates: {}
+objects:
+  - {name: competition_plan, path: "/competition-plan", schema: competition-plan.schema.json, access: read}
+  - {name: event_state, path: "/state", schema: event-state.schema.json, access: read_write}
+snapshot:
+  schema: snapshot.schema.json

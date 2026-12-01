@@ -13,6 +13,7 @@
       "enum": [
         "UNAUTHORIZED",
         "FORBIDDEN",
+        "GROUP_NOT_GRANTED",
         "OUTSIDE_TIME_WINDOW",
         "NOT_FOUND",
         "VALIDATION_FAILED",

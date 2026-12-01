@@ -1,0 +1,4 @@
+# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py)
+- {file: shoot-off.json, schema: "shoot-off.schema.json"}
+- {file: snapshot.json, schema: "snapshot.schema.json"}
+- {file: notification-shoot-off.json, schema: "core:notification.schema.json"}

@@ -1,4 +1,7 @@
 # Beispieldatei -> Schema (geprüft von tools/validate.py)
 - {file: join-request.json, schema: "join.schema.json#/$defs/JoinRequest"}
+- {file: join-request-poll.json, schema: "join.schema.json#/$defs/JoinRequest"}
 - {file: join-response.json, schema: "join.schema.json#/$defs/JoinResponse"}
+- {file: catalog.json, schema: "catalog.schema.json#/$defs/CatalogSnapshot"}
+- {file: notification-catalog.json, schema: "notification.schema.json"}
 - {file: problem.json, schema: "problem.schema.json"}

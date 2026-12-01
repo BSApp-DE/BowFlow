@@ -1,0 +1,145 @@
+{
+  "sequence": 21,
+  "ranking": {
+    "columns": [
+      {
+        "key": "match_points_won",
+        "label": "Matchpunkte +"
+      },
+      {
+        "key": "match_points_lost",
+        "label": "Matchpunkte −"
+      },
+      {
+        "key": "set_points_won",
+        "label": "Satzpunkte +"
+      },
+      {
+        "key": "set_points_lost",
+        "label": "Satzpunkte −"
+      }
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "rank_change": 0,
+        "participant": {
+          "kind": "TEAM",
+          "name": "Schützenverein Eichwald 3",
+          "team_id": "t_3"
+        },
+        "values": {
+          "match_points_won": 24,
+          "match_points_lost": 12,
+          "set_points_won": 93,
+          "set_points_lost": 69
+        }
+      },
+      {
+        "rank": 2,
+        "rank_change": 0,
+        "participant": {
+          "kind": "TEAM",
+          "name": "SV Schwarzwald-Bogner 7",
+          "team_id": "t_7"
+        },
+        "values": {
+          "match_points_won": 20,
+          "match_points_lost": 18,
+          "set_points_won": 82,
+          "set_points_lost": 80
+        }
+      },
+      {
+        "rank": 3,
+        "rank_change": 1,
+        "participant": {
+          "kind": "TEAM",
+          "name": "Bogensportclub Weißtal 8",
+          "team_id": "t_8"
+        },
+        "values": {
+          "match_points_won": 20,
+          "match_points_lost": 16,
+          "set_points_won": 80,
+          "set_points_lost": 82
+        }
+      },
+      {
+        "rank": 4,
+        "rank_change": 2,
+        "participant": {
+          "kind": "TEAM",
+          "name": "SC Goldener Bogen 4",
+          "team_id": "t_4"
+        },
+        "values": {
+          "match_points_won": 19,
+          "match_points_lost": 19,
+          "set_points_won": 87,
+          "set_points_lost": 83
+        }
+      },
+      {
+        "rank": 5,
+        "rank_change": -2,
+        "participant": {
+          "kind": "TEAM",
+          "name": "BSC Blauer Pfeil 2",
+          "team_id": "t_2"
+        },
+        "values": {
+          "match_points_won": 19,
+          "match_points_lost": 17,
+          "set_points_won": 74,
+          "set_points_lost": 70
+        }
+      },
+      {
+        "rank": 6,
+        "rank_change": -1,
+        "participant": {
+          "kind": "TEAM",
+          "name": "TSV Haselbach 5",
+          "team_id": "t_5"
+        },
+        "values": {
+          "match_points_won": 17,
+          "match_points_lost": 19,
+          "set_points_won": 76,
+          "set_points_lost": 72
+        }
+      },
+      {
+        "rank": 7,
+        "rank_change": 0,
+        "participant": {
+          "kind": "TEAM",
+          "name": "ASV Münzenberg 6",
+          "team_id": "t_6"
+        },
+        "values": {
+          "match_points_won": 16,
+          "match_points_lost": 20,
+          "set_points_won": 67,
+          "set_points_lost": 85
+        }
+      },
+      {
+        "rank": 8,
+        "rank_change": 0,
+        "participant": {
+          "kind": "TEAM",
+          "name": "SV Adler Testheim 1",
+          "team_id": "t_1"
+        },
+        "values": {
+          "match_points_won": 11,
+          "match_points_lost": 25,
+          "set_points_won": 71,
+          "set_points_lost": 89
+        }
+      }
+    ]
+  }
+}

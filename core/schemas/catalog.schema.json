@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/catalog.schema.json",
+  "title": "Katalog: Gruppen eines Wettkampfs",
+  "$defs": {
+    "OfferedGroup": {
+      "type": "object",
+      "required": [
+        "group",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "$ref": "common.schema.json#/$defs/GroupName"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/GroupVersion"
+        }
+      }
+    },
+    "GrantedGroup": {
+      "type": "object",
+      "required": [
+        "group",
+        "version",
+        "access"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "$ref": "common.schema.json#/$defs/GroupName"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/GroupVersion"
+        },
+        "access": {
+          "$ref": "common.schema.json#/$defs/GroupAccess",
+          "description": "Tatsächlich gewährter Zugriff. Kann niedriger sein als angefordert."
+        },
+        "implied_by": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/GroupName"
+          },
+          "description": "Nur wenn die App die Gruppe nicht selbst angefordert hat: die angeforderten Gruppen, die sie voraussetzen. Zugriff ist dann `read`."
+        }
+      }
+    },
+    "Catalog": {
+      "type": "object",
+      "required": [
+        "offered",
+        "granted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "offered": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/OfferedGroup"
+          },
+          "description": "Alle Gruppen, die dieser Wettkampf anbietet (genau eine Version je Gruppe). Eine Gruppe steht nur drin, wenn auch alle Gruppen angeboten werden, die sie voraussetzt."
+        },
+        "granted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GrantedGroup"
+          },
+          "description": "Was diese App benutzen darf. Angeforderte Gruppen, die nicht angeboten werden (oder in anderer Version), fehlen hier."
+        }
+      }
+    },
+    "CatalogSnapshot": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "offered",
+        "granted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sequence": {
+          "$ref": "common.schema.json#/$defs/SnapshotSequence"
+        },
+        "offered": {
+          "$ref": "#/$defs/Catalog/properties/offered"
+        },
+        "granted": {
+          "$ref": "#/$defs/Catalog/properties/granted"
+        }
+      }
+    }
+  }
+}

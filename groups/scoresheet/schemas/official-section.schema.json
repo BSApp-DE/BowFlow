@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/groups/scoresheet/schemas/official-section.schema.json",
+  "title": "Offizieller Abschnitt (lesen und schreiben)",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "section_number",
+    "athletes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "../../../core/schemas/common.schema.json#/$defs/Id"
+    },
+    "section_number": {
+      "$ref": "common.schema.json#/$defs/SectionNumber"
+    },
+    "athletes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "bib",
+          "arrows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "bib": {
+            "$ref": "../../participants/schemas/common.schema.json#/$defs/Bib"
+          },
+          "arrows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "common.schema.json#/$defs/ArrowValue"
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Optionale Zusatzfelder. Die Schlüssel definieren andere Gruppen, zum Beispiel `penalty_points` die Gruppe results-sets."
+    }
+  }
+}

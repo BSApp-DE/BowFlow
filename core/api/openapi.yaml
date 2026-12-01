@@ -2,8 +2,8 @@ openapi: 3.1.0
 info:
   title: BowFlow API – Kern
   version: 1.0.0-draft
-  description: Beitritt, Benachrichtigungen und die Regeln des Snapshots. Gilt für jedes Profil. Die Objekte, ihre
-    Pfade und der Pfad und Inhalt des Snapshots legt das Profil fest.
+  description: Beitritt, Katalog und Benachrichtigungen. Gilt für jede Gruppe. Die Objekte, ihre Pfade und der
+    Snapshot je Gruppe stehen in der OpenAPI der jeweiligen Gruppe (`groups/<name>/api/openapi.yaml`).
 servers:
 - url: https://{host}/bowflow/v1
   variables:
@@ -16,7 +16,9 @@ paths:
       summary: Mit dem 6-stelligen Code beitreten
       tags:
       - Beitritt
-      description: Einmaliger Code, 30 Minuten gültig. Antwort enthält Token (gilt bis Tagesende) und Webhook-Geheimnis.
+      description: Einmaliger Code, 30 Minuten gültig. Die App meldet, welche Gruppen sie braucht. Die Antwort enthält
+        das Token, den Katalog (angebotene und gewährte Gruppen) und, wenn die App eine `webhook_url` angegeben
+        hat, das Webhook-Geheimnis.
       requestBody:
         required: true
         content:
@@ -25,7 +27,8 @@ paths:
               $ref: ../schemas/join.schema.json#/$defs/JoinRequest
       responses:
         '201':
-          description: Beigetreten
+          description: Beigetreten. Auch wenn nicht alle angeforderten Gruppen verfügbar sind; die App entscheidet
+            anhand von `catalog.granted`, ob sie weitermacht.
           content:
             application/json:
               schema:
@@ -36,16 +39,46 @@ paths:
             application/json:
               schema:
                 $ref: ../schemas/problem.schema.json
+        '422':
+          description: Anfrage entspricht nicht dem Schema
+          content: *id001
         '429':
           description: Zu viele Fehlversuche, später erneut versuchen
           content: *id001
+  /events/{event_id}/catalog:
+    get:
+      summary: Katalog abrufen
+      tags:
+      - Katalog
+      description: Angebotene Gruppen des Wettkampfs und das, was diese App benutzen darf. Der Katalog kann während
+        des Wettkampfs wachsen, Gruppen verschwinden nie. Ist `since` gleich der aktuellen `sequence` der Gruppe
+        `core` für diese App, antwortet die Verwaltungs-App mit `304`.
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/Since'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/catalog.schema.json#/$defs/CatalogSnapshot
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
 webhooks:
   notification:
     post:
       summary: Benachrichtigung der Verwaltungs-App an eine verbundene App
-      description: 'Gesendet an die beim Beitritt angegebene `webhook_url`. Nie an die App, die die Änderung geschrieben
-        hat. Header `X-BowFlow-Signature: sha256=<HMAC-SHA256 des Bodys mit dem webhook_secret, hexadezimal>`. Antwort
-        `2xx` quittiert; sonst Wiederholung nach 5 s, 30 s, 2 min, 10 min, 30 min, 1 h.'
+      description: 'Optional: nur an Apps, die beim Beitritt eine `webhook_url` angegeben haben, und nur für Gruppen,
+        die ihnen gewährt sind. Nie an die App, die die Änderung geschrieben hat. Header `X-BowFlow-Signature:
+        sha256=<HMAC-SHA256 des Bodys mit dem webhook_secret, hexadezimal>`. Antwort `2xx` quittiert; sonst Wiederholung
+        nach 5 s, 30 s, 2 min, 10 min, 30 min, 1 h.'
       requestBody:
         required: true
         content:
@@ -62,16 +95,49 @@ components:
       scheme: bearer
       description: Token aus dem Beitritt; gilt bis zum Ende des Wettkampftags.
   parameters:
+    EventId:
+      name: event_id
+      in: path
+      required: true
+      schema:
+        type: string
+        maxLength: 64
     Since:
       name: since
       in: query
       required: false
-      description: Für den Snapshot des Profils. Zuletzt verarbeitete `sequence` der App. Ist sie gleich der
-        aktuellen `sequence` dieser App, antwortet die Verwaltungs-App mit `304`, sonst mit dem vollständigen
-        Snapshot. Siehe Kern 3, Benachrichtigungen.
+      description: Zuletzt verarbeitete `sequence` der App für diese Gruppe. Ist sie gleich der aktuellen `sequence`
+        dieser App für diese Gruppe, antwortet die Verwaltungs-App mit `304`, sonst mit dem vollständigen Snapshot.
+        Siehe Kern 4, Zustellung.
       schema:
         type: integer
         minimum: 0
   responses:
     NotModified:
       description: Nichts geändert seit `since`. Kein Body.
+    Unauthorized:
+      description: Token fehlt oder ist ungültig
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/problem.schema.json
+    Forbidden:
+      description: Die Gruppe ist der App nicht gewährt (`GROUP_NOT_GRANTED`), das Objekt ist nur lesbar oder die
+        Gruppe nur mit `read` gewährt (`FORBIDDEN`), oder die Aktion ist außerhalb des erlaubten Zeitfensters
+        (`OUTSIDE_TIME_WINDOW`)
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/problem.schema.json
+    NotFound:
+      description: Nicht gefunden
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/problem.schema.json
+    ValidationFailed:
+      description: Objekt entspricht nicht dem Schema oder seine Schlüsselfelder weichen vom Pfad ab
+      content:
+        application/json:
+          schema:
+            $ref: ../schemas/problem.schema.json

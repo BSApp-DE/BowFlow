@@ -1,6 +1,6 @@
 # Liga 1 · Ablauf eines Wettkampftags
 
-Beispiel mit Liga App (L), Scoring App (S) und Spotter App (P). Die Liga App ist die Verwaltungs-App und bietet für den Ligawettkampf diese [Gruppen](../core/docs/02-gruppen.md) an: [`participants`](../groups/participants/README.md), [`competition-plan`](../groups/competition-plan/README.md), [`scoresheet`](../groups/scoresheet/README.md), [`results-sets`](../groups/results-sets/README.md) und [`ranking`](../groups/ranking/README.md) (im KO-Modus zusätzlich [`knockout`](../groups/knockout/README.md)). Jeder Pfeil zwischen Apps läuft über die Liga.
+Beispiel mit Liga App (L), Scoring App (S) und Spotter App (P). Die Liga App ist die Verwaltungs-App. Die Scoring App übernimmt die [Funktionen](../core/docs/02-formate-und-funktionen.md#funktionen) `release`, `lineup`, `official-sections`, `penalties` und `shoot-off`, die Spotter App `live-arrows`. Jeder Pfeil zwischen Apps läuft über die Liga. Die Objekte sind in [Objekte](../core/docs/03-objekte.md) beschrieben.
 
 ## Vorbereitung
 
@@ -14,14 +14,14 @@ sequenceDiagram
 
     VA->>L: Wettkampftag anlegen, Wettkampfplan pflegen
     VA->>S: Beitrittscode eingeben
-    S->>L: POST /join (Gruppen, Webhook-URL, URL-Vorlage für QR-Codes)
-    L-->>S: Token, Katalog, Webhook-Geheimnis
+    S->>L: POST /join (TEAM_SETS, Funktionen, Webhook-URL, URL-Vorlage für QR-Codes)
+    L-->>S: Token, Bedarf, gewährte Funktionen, Webhook-Geheimnis
     VA->>P: Beitrittscode eingeben
-    P->>L: POST /join (Gruppen, Webhook-URL)
-    L-->>P: Token, Katalog, Webhook-Geheimnis
-    Note over S,P: Jede App prüft den Katalog: alles, teilweise oder nichts
-    S->>L: GET /groups/…/snapshot je Gruppe
-    P->>L: GET /groups/…/snapshot je Gruppe
+    P->>L: POST /join (TEAM_SETS, live-arrows, Webhook-URL)
+    L-->>P: Token, Bedarf, gewährte Funktionen, Webhook-Geheimnis
+    Note over S,P: Jede App gleicht Formate und Funktionen ab<br/>Die Liga App zeigt den Abgleich in der Verbindungsliste
+    S->>L: GET /snapshot
+    P->>L: GET /snapshot
     L->>L: QR-Codes aus der URL-Vorlage auf Schusszettel drucken
     Note over S,P: Alle Matches stehen auf LOCKED
 ```
@@ -83,7 +83,7 @@ sequenceDiagram
     Note over S,P: Handys und Displays zeigen Satzsumme und Satzpunkte
 ```
 
-Strafpunkte trägt der Kampfrichter in der Scoring App ein. Sie gehen als `extensions.penalty_points` mit dem offiziellen Abschnitt an die Liga (Erweiterungsfeld der Gruppe [`results-sets`](../groups/results-sets/README.md)).
+Strafpunkte trägt der Kampfrichter in der Scoring App ein. Sie gehen als eigenes Objekt an die Liga (`PUT /scoresheets/ss_101/penalties/2`, Funktion `penalties`, siehe [Strafpunkte](../core/docs/03-objekte.md#strafpunkte)). Übernimmt die Scoring App die Funktion nicht, trägt das Wettkampfbüro sie in der Liga ein.
 
 ## Nächstes Match und Tagesende
 
@@ -108,7 +108,7 @@ sequenceDiagram
     P->>P: Displays auf Rangliste
 ```
 
-## Stechen (nur Modus `KNOCKOUT`)
+## K.-o.-Modus: neue Paarungen und Stechen
 
 ```mermaid
 sequenceDiagram
@@ -118,19 +118,24 @@ sequenceDiagram
     participant L as Liga App
     participant P as Spotter App
 
-    L--)S: set_result.updated (shoot_off_pending = true)
-    L--)P: set_result.updated (shoot_off_pending = true)
+    L->>L: Paarungen aus den Ergebnissen bilden
+    L--)S: competition_plan.updated (neue Slots)
+    L--)P: competition_plan.updated (neue Slots)
+    L--)S: set_result.updated (status = SHOOT_OFF)
+    L--)P: set_result.updated (status = SHOOT_OFF)
     Note over KR: Stechen wird geschossen
     KR->>S: Sieger des Stechens eintragen
     S->>L: PUT /scoresheets/ss_101/shoot-off { won: true }
     L--)P: shoot_off.updated
     L->>L: Match entscheiden, Rangliste berechnen
-    L--)S: set_result.updated (decided = true)
-    L--)P: set_result.updated (decided = true)
+    L--)S: set_result.updated (status = DECIDED)
+    L--)P: set_result.updated (status = DECIDED)
     Note over S: Match darf jetzt COMPLETED werden
 ```
 
-Im Modus `LEAGUE` entfällt das Stechen: Bei 5:5 nach allen Sätzen ist das Match unentschieden und sofort entschieden.
+Übernimmt keine App die Funktion `shoot-off`, trägt das Wettkampfbüro den Sieger in der Liga ein.
+
+Im Liga-System (`shoot_off = false`) entfällt das Stechen: Bei 5:5 nach allen Sätzen ist das Match sofort entschieden (`outcome = DRAW`). Die Paarungen stehen dann von Anfang an fest.
 
 ## Korrektur
 
@@ -152,4 +157,4 @@ sequenceDiagram
     L--)P: ranking.updated
 ```
 
-Eine App, die keine Webhooks bekommt, sieht die Korrektur beim nächsten Abruf des Snapshots der Gruppe.
+Eine App, die keine Webhooks bekommt, sieht die Korrektur beim nächsten Abruf des Snapshots.

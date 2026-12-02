@@ -1,9 +1,10 @@
+# Erzeugt von tools/make_openapi.py aus core/spec.yaml. Nicht von Hand ändern.
 openapi: 3.1.0
 info:
-  title: BowFlow API – Kern
+  title: BowFlow API
   version: 1.0.0-draft
-  description: Beitritt, Katalog und Benachrichtigungen. Gilt für jede Gruppe. Die Objekte, ihre Pfade und der
-    Snapshot je Gruppe stehen in der OpenAPI der jeweiligen Gruppe (`groups/<name>/api/openapi.yaml`).
+  description: Beitritt, Snapshot, Objekte und Webhook. Erzeugt aus core/spec.yaml mit tools/make_openapi.py. Lesen darf jede
+    verbundene App alles, schreiben nur die Objekte ihrer gewährten Funktionen.
 servers:
 - url: https://{host}/bowflow/v1
   variables:
@@ -16,9 +17,10 @@ paths:
       summary: Mit dem 6-stelligen Code beitreten
       tags:
       - Beitritt
-      description: Einmaliger Code, 30 Minuten gültig. Die App meldet, welche Gruppen sie braucht. Die Antwort enthält
-        das Token, den Katalog (angebotene und gewährte Gruppen) und, wenn die App eine `webhook_url` angegeben
-        hat, das Webhook-Geheimnis.
+      description: Einmaliger Code, 30 Minuten gültig. Die App meldet ihre Formate und die Funktionen, die sie übernehmen
+        möchte. Die Antwort enthält das Token, den Bedarf des Wettkampfs (`needs`), die gewährten Funktionen (`granted`) und,
+        wenn die App eine `webhook_url` angegeben hat, das Webhook-Geheimnis. Die Verwaltungs-App lehnt keine App ab; die
+        App entscheidet anhand von `needs` und `granted`, ob sie lauffähig ist.
       requestBody:
         required: true
         content:
@@ -27,34 +29,35 @@ paths:
               $ref: ../schemas/join.schema.json#/$defs/JoinRequest
       responses:
         '201':
-          description: Beigetreten. Auch wenn nicht alle angeforderten Gruppen verfügbar sind; die App entscheidet
-            anhand von `catalog.granted`, ob sie weitermacht.
+          description: Beigetreten
           content:
             application/json:
               schema:
                 $ref: ../schemas/join.schema.json#/$defs/JoinResponse
         '401':
           description: Code ungültig, abgelaufen oder bereits benutzt (zählt als Fehlversuch)
-          content: &id001
+          content:
             application/json:
               schema:
                 $ref: ../schemas/problem.schema.json
         '422':
-          description: Anfrage entspricht nicht dem Schema
-          content: *id001
+          $ref: '#/components/responses/ValidationFailed'
         '429':
           description: Zu viele Fehlversuche, später erneut versuchen
-          content: *id001
-  /events/{event_id}/catalog:
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/problem.schema.json
+  /events/{event_id}/snapshot:
     get:
-      summary: Katalog abrufen
+      summary: 'Snapshot: alle Objekte auf einmal'
       tags:
-      - Katalog
-      description: Angebotene Gruppen des Wettkampfs und das, was diese App benutzen darf. Der Katalog kann während
-        des Wettkampfs wachsen, Gruppen verschwinden nie. Ist `since` gleich der aktuellen `sequence` der Gruppe
-        `core` für diese App, antwortet die Verwaltungs-App mit `304`.
+      - Snapshot
       security:
       - bearerAuth: []
+      description: Alle Objekte des Wettkampfs, dazu Bedarf, gewährte Funktionen und die `sequence` dieser App. Für Start,
+        Verbindungsabriss, Lücke in der Laufnummer, Sicherheitsnetz (alle 60 s bei Apps mit Webhook) und Abruf auf Nutzeraktion.
+        Wartende Benachrichtigungen bis zur `sequence` des Snapshots werden verworfen.
       parameters:
       - $ref: '#/components/parameters/EventId'
       - $ref: '#/components/parameters/Since'
@@ -64,9 +67,427 @@ paths:
           content:
             application/json:
               schema:
-                $ref: ../schemas/catalog.schema.json#/$defs/CatalogSnapshot
+                $ref: ../schemas/snapshot.schema.json
         '304':
           $ref: '#/components/responses/NotModified'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/competition-plan:
+    get:
+      tags:
+      - Objekte
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      summary: Wettkampfplan lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/competition-plan.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/state:
+    get:
+      tags: &id001
+      - Objekte
+      security: &id002
+      - bearerAuth: []
+      parameters: &id003
+      - $ref: '#/components/parameters/EventId'
+      summary: Freigabe-Stand lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/event-state.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id001
+      security: *id002
+      parameters: *id003
+      summary: Freigabe-Stand schreiben
+      description: Nur mit der gewährten Funktion `release`. Schlüsselfelder im Objekt müssen gleich den Werten im Pfad sein.
+        Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/event-state.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/event-state.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /events/{event_id}/teams/{team_id}/roster:
+    get:
+      tags:
+      - Objekte
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/TeamId'
+      summary: Schützenliste lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/roster.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/scoresheets/{scoresheet_id}/lineup:
+    get:
+      tags: &id004
+      - Objekte
+      security: &id005
+      - bearerAuth: []
+      parameters: &id006
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      summary: Meldung lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/lineup.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id004
+      security: *id005
+      parameters: *id006
+      summary: Meldung schreiben
+      description: Nur mit der gewährten Funktion `lineup`. Schlüsselfelder im Objekt müssen gleich den Werten im Pfad sein.
+        Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/lineup.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/lineup.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    delete:
+      tags: *id004
+      security: *id005
+      parameters: *id006
+      summary: Meldung löschen
+      description: Nur mit der gewährten Funktion `lineup`.
+      responses:
+        '204':
+          description: Gelöscht
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/scoresheets/{scoresheet_id}/provisional-sections/{section_number}:
+    get:
+      tags: &id007
+      - Objekte
+      security: &id008
+      - bearerAuth: []
+      parameters: &id009
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      - $ref: '#/components/parameters/SectionNumber'
+      summary: Vorläufiger Abschnitt lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/provisional-section.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id007
+      security: *id008
+      parameters: *id009
+      summary: Vorläufiger Abschnitt schreiben
+      description: Nur mit der gewährten Funktion `live-arrows`. Schlüsselfelder im Objekt müssen gleich den Werten im Pfad
+        sein. Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/provisional-section.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/provisional-section.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /events/{event_id}/scoresheets/{scoresheet_id}/official-sections/{section_number}:
+    get:
+      tags: &id010
+      - Objekte
+      security: &id011
+      - bearerAuth: []
+      parameters: &id012
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      - $ref: '#/components/parameters/SectionNumber'
+      summary: Offizieller Abschnitt lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/official-section.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id010
+      security: *id011
+      parameters: *id012
+      summary: Offizieller Abschnitt schreiben
+      description: Nur mit der gewährten Funktion `official-sections`. Schlüsselfelder im Objekt müssen gleich den Werten
+        im Pfad sein. Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/official-section.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/official-section.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /events/{event_id}/scoresheets/{scoresheet_id}/penalties/{section_number}:
+    get:
+      tags: &id013
+      - Objekte
+      security: &id014
+      - bearerAuth: []
+      parameters: &id015
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      - $ref: '#/components/parameters/SectionNumber'
+      summary: Strafpunkte lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/penalty.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id013
+      security: *id014
+      parameters: *id015
+      summary: Strafpunkte schreiben
+      description: Nur mit der gewährten Funktion `penalties`. Schlüsselfelder im Objekt müssen gleich den Werten im Pfad
+        sein. Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/penalty.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/penalty.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+  /events/{event_id}/scoresheets/{scoresheet_id}/shoot-off:
+    get:
+      tags: &id016
+      - Objekte
+      security: &id017
+      - bearerAuth: []
+      parameters: &id018
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      summary: Stechen lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/shoot-off.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: *id016
+      security: *id017
+      parameters: *id018
+      summary: Stechen schreiben
+      description: Nur mit der gewährten Funktion `shoot-off`. Schlüsselfelder im Objekt müssen gleich den Werten im Pfad
+        sein. Es gilt der letzte Schreibzugriff.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/shoot-off.schema.json
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/shoot-off.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+    delete:
+      tags: *id016
+      security: *id017
+      parameters: *id018
+      summary: Stechen löschen
+      description: Nur mit der gewährten Funktion `shoot-off`.
+      responses:
+        '204':
+          description: Gelöscht
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/scoresheets/{scoresheet_id}/set-result:
+    get:
+      tags:
+      - Objekte
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      - $ref: '#/components/parameters/ScoresheetId'
+      summary: Satz-Ergebnisse lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/set-result.schema.json
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /events/{event_id}/ranking:
+    get:
+      tags:
+      - Objekte
+      security:
+      - bearerAuth: []
+      parameters:
+      - $ref: '#/components/parameters/EventId'
+      summary: Rangliste lesen
+      description: Jede verbundene App darf lesen.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/ranking.schema.json
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
@@ -75,10 +496,9 @@ webhooks:
   notification:
     post:
       summary: Benachrichtigung der Verwaltungs-App an eine verbundene App
-      description: 'Optional: nur an Apps, die beim Beitritt eine `webhook_url` angegeben haben, und nur für Gruppen,
-        die ihnen gewährt sind. Nie an die App, die die Änderung geschrieben hat. Header `X-BowFlow-Signature:
-        sha256=<HMAC-SHA256 des Bodys mit dem webhook_secret, hexadezimal>`. Antwort `2xx` quittiert; sonst Wiederholung
-        nach 5 s, 30 s, 2 min, 10 min, 30 min, 1 h.'
+      description: 'Optional: nur an Apps, die beim Beitritt eine `webhook_url` angegeben haben. Nie an die App, die die Änderung
+        geschrieben hat. Header `X-BowFlow-Signature: sha256=<HMAC-SHA256 des Bodys mit dem webhook_secret, hexadezimal>`.
+        Antwort `2xx` quittiert; sonst Wiederholung nach 5 s, 30 s, 2 min, 10 min, 30 min, 1 h.'
       requestBody:
         required: true
         content:
@@ -102,42 +522,54 @@ components:
       schema:
         type: string
         maxLength: 64
+    ScoresheetId:
+      name: scoresheet_id
+      in: path
+      required: true
+      schema:
+        type: string
+        maxLength: 64
+      description: ID des Schusszettels aus dem Wettkampfplan.
+    TeamId:
+      name: team_id
+      in: path
+      required: true
+      schema:
+        type: string
+        maxLength: 64
+      description: ID der Mannschaft aus dem Wettkampfplan.
+    SectionNumber:
+      name: section_number
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+      description: Nummer des Abschnitts (Satz, Passe), ab 1.
     Since:
       name: since
       in: query
       required: false
-      description: Zuletzt verarbeitete `sequence` der App für diese Gruppe. Ist sie gleich der aktuellen `sequence`
-        dieser App für diese Gruppe, antwortet die Verwaltungs-App mit `304`, sonst mit dem vollständigen Snapshot.
-        Siehe Kern 4, Zustellung.
       schema:
         type: integer
         minimum: 0
+      description: Zuletzt verarbeitete `sequence` der App. Ist sie gleich der aktuellen `sequence` dieser App, antwortet
+        die Verwaltungs-App mit `304`, sonst mit dem vollständigen Snapshot.
   responses:
     NotModified:
       description: Nichts geändert seit `since`. Kein Body.
     Unauthorized:
       description: Token fehlt oder ist ungültig
-      content:
+      content: &id019
         application/json:
           schema:
             $ref: ../schemas/problem.schema.json
     Forbidden:
-      description: Die Gruppe ist der App nicht gewährt (`GROUP_NOT_GRANTED`), das Objekt ist nur lesbar oder die
-        Gruppe nur mit `read` gewährt (`FORBIDDEN`), oder die Aktion ist außerhalb des erlaubten Zeitfensters
-        (`OUTSIDE_TIME_WINDOW`)
-      content:
-        application/json:
-          schema:
-            $ref: ../schemas/problem.schema.json
+      description: Schreiben ohne die passende gewährte Funktion (`FORBIDDEN`) oder außerhalb des erlaubten Zeitfensters (`OUTSIDE_TIME_WINDOW`)
+      content: *id019
     NotFound:
-      description: Nicht gefunden
-      content:
-        application/json:
-          schema:
-            $ref: ../schemas/problem.schema.json
+      description: Wettkampf oder Objekt unbekannt oder noch nicht vorhanden
+      content: *id019
     ValidationFailed:
       description: Objekt entspricht nicht dem Schema oder seine Schlüsselfelder weichen vom Pfad ab
-      content:
-        application/json:
-          schema:
-            $ref: ../schemas/problem.schema.json
+      content: *id019

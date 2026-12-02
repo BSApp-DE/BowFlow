@@ -5,14 +5,9 @@
     "version": "2.3.0"
   },
   "device_name": "Tablet Halle",
+  "formats": ["TEAM_SETS"],
+  "functions": ["release", "lineup", "official-sections", "penalties", "shoot-off"],
   "webhook_url": "https://scoring.example.org/bowflow/v1/webhook",
-  "groups": [
-    { "group": "scoresheet", "version": 1, "access": "read_write", "required": true },
-    { "group": "competition-plan", "version": 1, "access": "read_write", "required": true },
-    { "group": "results-sets", "version": 1, "access": "read", "required": true },
-    { "group": "ranking", "version": 1, "access": "read" },
-    { "group": "knockout", "version": 1, "access": "read_write" }
-  ],
   "link_templates": {
     "scoresheet": "https://scoring.example.org/score/9f2c1d7e-0a5b-4c3e-8d2f-6b1a7c9e4f10/{scoresheet_id}"
   }

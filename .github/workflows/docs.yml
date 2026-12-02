@@ -3,7 +3,7 @@ name: API-Doku
 on:
   push:
     branches: [main]
-    paths: ['core/api/**', 'groups/*/api/**', 'core/schemas/**', 'groups/*/schemas/**', 'tools/build_docs.sh', 'tools/mkdocs.yml', '**/*.md', '.github/workflows/docs.yml']
+    paths: ['core/**', 'tools/build_docs.sh', 'tools/mkdocs.yml', '**/*.md', '.github/workflows/docs.yml']
   workflow_dispatch:
 
 permissions:

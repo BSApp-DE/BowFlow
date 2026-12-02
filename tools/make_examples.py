@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Erzeugt die Beispiele der Gruppen (groups/*/examples/) aus zwei durchgehenden Szenarien.
+"""Erzeugt die Beispiele der Objekte (core/examples/) aus zwei durchgehenden Szenarien.
 
-Alle Beispieldateien (außer index.yaml) entstehen hier aus denselben Daten, damit Snapshots, Einzelobjekte
-und Benachrichtigungen aller Gruppen nie auseinanderlaufen. Die Daten sind erfunden.
+Alle Beispieldateien außer den Beitritts-Beispielen und problem.json entstehen hier aus denselben Daten, damit
+Snapshot, Einzelobjekte und Benachrichtigungen nie auseinanderlaufen. Die Daten sind erfunden.
 
-Szenario 1 (Modus LEAGUE): Testliga Recurve, Wettkampftag 4, 8 Mannschaften, 7 Matches mit je 4 Begegnungen.
-  Match 1 ist beendet, Match 2 läuft (Satz 3 wird geschossen), die übrigen sind gesperrt.
-Szenario 2 (Modus KNOCKOUT): Testpokal Recurve, 4 Mannschaften. In Match 1 endet eine Begegnung 5:5 nach Satzpunkten
-  und braucht ein Stechen (`shoot_off_pending`), die andere ist entschieden. Daraus entstehen die Beispiele für
+Szenario 1 (Liga, shoot_off = false): Testliga Recurve, Wettkampftag 4, 8 Mannschaften, 7 Slots (Matches) mit je 4 Begegnungen.
+  Slot 1 ist beendet, Slot 2 läuft (Satz 3 wird geschossen), die übrigen sind gesperrt.
+Szenario 2 (KO, shoot_off = true): Testpokal Recurve, 4 Mannschaften. In Slot 1 endet eine Begegnung 5:5 nach Satzpunkten
+  und braucht ein Stechen (status SHOOT_OFF), die andere ist entschieden. Daraus entstehen die Beispiele für
   Ergebnisse mit Stechen und das Stechen selbst.
 
-Spielwerte wie in der Liga: 5 Sätze, je Satz 3 Schützen mit 2 Pfeilen, Pfeilwerte 0 bis 10, Sieg im Satz = 2 Satzpunkte,
+Spielwerte wie in der Liga: 5 Sätze, je Satz 3 Schützen mit 2 Pfeilen, Pfeilwerte X, 10 … 1, M, Sieg im Satz = 2 Satzpunkte,
 Gleichstand = 1, `points_to_win` = 6; ein Match endet, sobald eine Mannschaft 6 Satzpunkte hat.
 
 Aufruf:  python tools/make_examples.py      (danach: python tools/validate.py)
@@ -22,8 +22,9 @@ import json
 import random
 from pathlib import Path
 
-GROUPS = Path(__file__).resolve().parent.parent / "groups"
+EXAMPLES = Path(__file__).resolve().parent.parent / "core" / "examples"
 SETS, ATHLETES, ARROWS, POINTS_TO_WIN = 5, 3, 2, 6
+ORDER = ["X", "10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "M"]  # absteigend
 
 TEAMS = {  # id: (Name, Schützen)
     "t_1": ("SV Adler Testheim 1", ["Jonas Berger", "Lea Kaiser", "Murat Yildiz", "Sofia Lenz", "Tobias Ebert"]),
@@ -47,9 +48,15 @@ def split(name: str) -> tuple[str, str]:
     return first, last
 
 
+def athlete_id(tid: str, i: int) -> str:
+    """Technischer Schlüssel des i-ten Schützen (ab 1) der Mannschaft."""
+    return f"a_{tid[2:]}{i:02d}"
+
+
 def roster(tid: str) -> dict:
     return {"team": {"id": tid, "name": TEAMS[tid][0]}, "members": [
-        {"bib": i, "first_name": split(n)[0], "last_name": split(n)[1]} for i, n in enumerate(TEAMS[tid][1], start=1)]}
+        {"id": athlete_id(tid, i), "bib": str(i), "first_name": split(n)[0], "last_name": split(n)[1]}
+        for i, n in enumerate(TEAMS[tid][1], start=1)]}
 
 
 def round_robin(n: int) -> list[list[tuple[int, int]]]:
@@ -61,56 +68,72 @@ def round_robin(n: int) -> list[list[tuple[int, int]]]:
     return rounds
 
 
-def make_matches(plan: list[list[tuple[str, str]]]) -> list[dict]:
-    """plan: je Match die Begegnungen als (Team-ID, Team-ID); Scheibe 1:2, 3:4, ..."""
+def opponent(sid: str) -> str:
+    t = int(sid[4:])
+    return f"ss_{sid[3]}{(t + 1 if t % 2 else t - 1):02d}"
+
+
+def make_slots(plan: list[list[tuple[str, str]]], shoot_off: bool) -> list[dict]:
+    """plan: je Slot die Begegnungen als (Team-ID, Team-ID); Scheibe 1 gegen 2, 3 gegen 4, ..."""
     out = []
     for m, pairs in enumerate(plan, start=1):
         sheets = []
         for b, pair in enumerate(pairs):
             for k, tid in enumerate(pair):
                 target = 2 * b + k + 1
-                sheets.append({"id": f"ss_{m}{target:02d}", "target_number": target, "team": {"id": tid, "name": TEAMS[tid][0]}})
+                sid = f"ss_{m}{target:02d}"
+                sheets.append({"id": sid, "target_number": target, "format": "TEAM_SETS", "athletes": ATHLETES, "sections": SETS,
+                               "arrows_per_athlete": ARROWS, "points_to_win": POINTS_TO_WIN, "shoot_off": shoot_off,
+                               "opponent": opponent(sid), "team": {"id": tid, "name": TEAMS[tid][0]}})
         out.append({"number": m, "scoresheets": sheets})
     return out
-
-
-def opponent(sid: str) -> str:
-    t = int(sid[4:])
-    return f"ss_{sid[3]}{(t + 1 if t % 2 else t - 1):02d}"
 
 
 def lineup(rng: random.Random, sid: str, tid: str) -> dict:
     members = TEAMS[tid][1]
     chosen = rng.sample(range(len(members)), ATHLETES)
     return {"scoresheet_id": sid, "athletes": [
-        {"position": pos, "bib": n + 1, "first_name": split(members[n])[0], "last_name": split(members[n])[1]}
+        {"position": pos, "athlete_id": athlete_id(tid, n + 1), "bib": str(n + 1),
+         "first_name": split(members[n])[0], "last_name": split(members[n])[1]}
         for pos, n in enumerate(chosen, start=1)]}
 
 
-def arrows_for_set(rng: random.Random, strength: float) -> list[list[int]]:
-    def arrow() -> int:
-        return 0 if rng.random() < 0.03 else max(1, min(10, round(rng.gauss(strength, 1.6))))
+def value(arrow: str) -> int:
+    return 10 if arrow.upper() == "X" else 0 if arrow.upper() == "M" else int(arrow)
+
+
+def arrows_for_set(rng: random.Random, strength: float) -> list[list[str]]:
+    def arrow() -> str:
+        if rng.random() < 0.03:
+            return "M"
+        v = max(1, min(10, round(rng.gauss(strength, 1.6))))
+        return "X" if v == 10 and rng.random() < 0.4 else str(v)
     return [[arrow() for _ in range(ARROWS)] for _ in range(ATHLETES)]
 
 
-def sheet_team(matches: list[dict]) -> dict[str, str]:
-    return {s["id"]: s["team"]["id"] for m in matches for s in m["scoresheets"]}
+def descending(arrows: list[str]) -> list[str]:
+    return sorted(arrows, key=ORDER.index)
+
+
+def sheet_team(slots: list[dict]) -> dict[str, str]:
+    return {s["id"]: s["team"]["id"] for m in slots for s in m["scoresheets"]}
 
 
 def play_pair(rng, a: str, b: str, max_sets: int, teams: dict[str, str], lineups: dict, strength: dict,
-              penalties: dict | None = None) -> dict:
+              penalties: dict | None = None, penalties_out: dict | None = None) -> dict:
     """Spielt die Begegnung a gegen b Satz für Satz, bis eine Mannschaft 6 Satzpunkte hat oder max_sets erreicht sind."""
     official, total = {}, {a: 0, b: 0}
+    penalties_out = penalties_out if penalties_out is not None else {}
     for n in range(1, max_sets + 1):
         ring = {}
         for sid in (a, b):
             pen = (penalties or {}).get((sid, n), 0)
             athletes = arrows_for_set(rng, strength[teams[sid]])
             official[(sid, n)] = {"scoresheet_id": sid, "section_number": n, "athletes": [
-                {"bib": lineups[sid]["athletes"][i]["bib"], "arrows": arr} for i, arr in enumerate(athletes)]}
+                {"athlete_id": lineups[sid]["athletes"][i]["athlete_id"], "arrows": descending(arr)} for i, arr in enumerate(athletes)]}
             if pen:
-                official[(sid, n)]["extensions"] = {"penalty_points": pen}
-            ring[sid] = sum(sum(arr) for arr in athletes) - pen
+                penalties_out[(sid, n)] = {"scoresheet_id": sid, "section_number": n, "penalty_points": pen}
+            ring[sid] = sum(value(x) for arr in athletes for x in arr) - pen
         if ring[a] != ring[b]:
             total[a if ring[a] > ring[b] else b] += 2
         else:
@@ -121,12 +144,17 @@ def play_pair(rng, a: str, b: str, max_sets: int, teams: dict[str, str], lineups
     return official
 
 
+PENALTIES: dict = {}  # (Schusszettel, Satz) -> Strafpunkt-Objekt, gefüllt von play_pair
+
+
 def ring_sum(official: dict, sid: str, n: int) -> int:
     o = official[(sid, n)]
-    return sum(sum(s["arrows"]) for s in o["athletes"]) - o.get("extensions", {}).get("penalty_points", 0)
+    pen = PENALTIES.get((sid, n), {}).get("penalty_points", 0)
+    return sum(value(x) for s in o["athletes"] for x in s["arrows"]) - pen
 
 
-def results(official: dict, sid: str, mode: str, shoot_off: dict[str, bool]) -> dict:
+def results(official: dict, sid: str, league: bool, shoot_off: dict[str, bool]) -> dict:
+    """league: Liga (Gleichstand bleibt, Matchpunkte); sonst KO (Gleichstand wird gestochen, keine Matchpunkte)."""
     opp = opponent(sid)
     sets, total, opp_total = [], 0, 0
     for n in range(1, SETS + 1):
@@ -139,68 +167,86 @@ def results(official: dict, sid: str, mode: str, shoot_off: dict[str, bool]) -> 
         sets.append({"section_number": n, "ring_sum": mine, "set_points": pts})
     over = max(total, opp_total) >= POINTS_TO_WIN or len(sets) == SETS
     tied = over and total == opp_total
-    pending = tied and mode == "KNOCKOUT" and sid not in shoot_off and opp not in shoot_off
-    decided = over and not pending
-    mp = None
-    if decided:
-        if tied and mode == "KNOCKOUT":
-            mp = 2 if shoot_off.get(sid, not shoot_off.get(opp)) else 0
+    if not over:
+        status, outcome = "OPEN", None
+    elif tied and not league:
+        if sid in shoot_off or opp in shoot_off:
+            status = "DECIDED"
+            outcome = "WIN" if shoot_off.get(sid, not shoot_off.get(opp)) else "LOSS"
         else:
-            mp = 2 if total > opp_total else (1 if total == opp_total else 0)
-    return {"scoresheet_id": sid, "sets": sets, "set_points_total": total, "match_points": mp, "decided": decided,
-            "shoot_off_pending": pending}
+            status, outcome = "SHOOT_OFF", None
+    else:
+        status = "DECIDED"
+        outcome = "WIN" if total > opp_total else ("DRAW" if tied else "LOSS")
+    out = {"scoresheet_id": sid, "sets": sets, "set_points_total": total, "status": status, "outcome": outcome}
+    if league and status == "DECIDED":
+        out["match_points"] = {"WIN": 2, "DRAW": 1, "LOSS": 0}[outcome]
+    return out
 
 
-def write(group: str, name: str, data) -> None:
-    (GROUPS / group / "examples" / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+def write(name: str, data) -> None:
+    (EXAMPLES / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-INDEX = {  # Beispieldatei -> Schema, je Gruppe (wird als examples/index.yaml geschrieben)
-    "participants": [("roster.json", "roster.schema.json"), ("snapshot.json", "snapshot.schema.json")],
-    "competition-plan": [("competition-plan.json", "competition-plan.schema.json"), ("event-state.json", "event-state.schema.json"),
-                         ("snapshot.json", "snapshot.schema.json"), ("notification-event-state.json", "core:notification.schema.json")],
-    "scoresheet": [("lineup.json", "lineup.schema.json"), ("provisional-section.json", "provisional-section.schema.json"),
-                   ("official-section.json", "official-section.schema.json"), ("snapshot.json", "snapshot.schema.json"),
-                   ("notification-official-section.json", "core:notification.schema.json"),
-                   ("notification-lineup-deleted.json", "core:notification.schema.json")],
-    "results-sets": [("set-result.json", "set-result.schema.json"), ("set-result-shoot-off-pending.json", "set-result.schema.json"),
-                     ("set-result-shoot-off-decided.json", "set-result.schema.json"), ("snapshot.json", "snapshot.schema.json"),
-                     ("notification-set-result.json", "core:notification.schema.json")],
-    "ranking": [("ranking.json", "ranking.schema.json"), ("snapshot.json", "snapshot.schema.json")],
-    "knockout": [("shoot-off.json", "shoot-off.schema.json"), ("snapshot.json", "snapshot.schema.json"),
-                 ("notification-shoot-off.json", "core:notification.schema.json")],
-}
+INDEX = [  # Beispieldatei -> Schema (wird als core/examples/index.yaml geschrieben)
+    ("join-request.json", "join.schema.json#/$defs/JoinRequest"),
+    ("join-request-display.json", "join.schema.json#/$defs/JoinRequest"),
+    ("join-response.json", "join.schema.json#/$defs/JoinResponse"),
+    ("problem.json", "problem.schema.json"),
+    ("snapshot.json", "snapshot.schema.json"),
+    ("competition-plan.json", "competition-plan.schema.json"),
+    ("event-state.json", "event-state.schema.json"),
+    ("roster.json", "roster.schema.json"),
+    ("lineup.json", "lineup.schema.json"),
+    ("provisional-section.json", "provisional-section.schema.json"),
+    ("official-section.json", "official-section.schema.json"),
+    ("penalty.json", "penalty.schema.json"),
+    ("shoot-off.json", "shoot-off.schema.json"),
+    ("set-result.json", "set-result.schema.json"),
+    ("set-result-shoot-off-pending.json", "set-result.schema.json"),
+    ("set-result-shoot-off-decided.json", "set-result.schema.json"),
+    ("ranking.json", "ranking.schema.json"),
+    ("notification-event-state.json", "notification.schema.json"),
+    ("notification-official-section.json", "notification.schema.json"),
+    ("notification-set-result.json", "notification.schema.json"),
+    ("notification-lineup-deleted.json", "notification.schema.json"),
+    ("notification-shoot-off.json", "notification.schema.json"),
+]
+NEEDS = {"formats": ["TEAM_SETS"], "functions": ["release", "lineup", "live-arrows", "official-sections", "penalties"]}
+GRANTED = ["release", "lineup", "official-sections", "penalties"]  # die Scoring App aus join-request.json
 
 
-def write_indexes() -> None:
-    for group, entries in INDEX.items():
-        lines = ["# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py)"]
-        lines += [f'- {{file: {f}, schema: "{sch}"}}' for f, sch in entries]
-        (GROUPS / group / "examples" / "index.yaml").write_text("\n".join(lines) + "\n")
+def write_index() -> None:
+    lines = ["# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py, geschrieben von tools/make_examples.py)"]
+    lines += [f'- {{file: {f}, schema: "{sch}"}}' for f, sch in INDEX]
+    (EXAMPLES / "index.yaml").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
-def notification(group: str, seq: int, sent: str, event: str, ntype: str, obj) -> dict:
-    return {"group": group, "sequence": seq, "sent_at": sent, "event_id": event, "type": ntype, "object": obj}
+def notification(seq: int, sent: str, event: str, ntype: str, obj) -> dict:
+    return {"sequence": seq, "sent_at": sent, "event_id": event, "type": ntype, "object": obj}
 
 
 # --- Szenario 1: Liga ----------------------------------------------------------------------------
 def build_league(seed: int) -> dict | None:
     rng = random.Random(seed)
     team_ids = list(TEAMS)
-    matches = make_matches([[(team_ids[a], team_ids[c]) for a, c in pairs] for pairs in round_robin(8)])
-    teams = sheet_team(matches)
+    slots = make_slots([[(team_ids[a], team_ids[c]) for a, c in pairs] for pairs in round_robin(8)], shoot_off=False)
+    teams = sheet_team(slots)
     strength = {tid: 7.6 + 0.2 * (i % 4) for i, tid in enumerate(team_ids)}
     lineups = {sid: lineup(rng, sid, teams[sid]) for sid in teams if sid[3] in "12"}
     official: dict = {}
+    PENALTIES.clear()
     for m, max_sets in ((1, SETS), (2, 2)):
         for b in range(1, 9, 2):
             official.update(play_pair(rng, f"ss_{m}{b:02d}", f"ss_{m}{b + 1:02d}", max_sets, teams, lineups, strength,
-                                      {("ss_204", 2): 10}))
-    res = {sid: results(official, sid, "LEAGUE", {}) for sid in lineups}
+                                      {("ss_204", 2): 10}, PENALTIES))
+    res = {sid: results(official, sid, True, {}) for sid in lineups}
     m1 = [r for sid, r in res.items() if sid[3] == "1"]
     lengths = [len(r["sets"]) for r in m1]
     tie_sets = sum(1 for r in res.values() for s in r["sets"] if s["set_points"] == 1)
-    if not (any(r["match_points"] == 1 for r in m1) and min(lengths) < 5 and tie_sets >= 3):
+    has_x = any("X" in a["arrows"] for o in official.values() for a in o["athletes"])
+    has_m = any("M" in a["arrows"] for o in official.values() for a in o["athletes"])
+    if not (any(r.get("match_points") == 1 for r in m1) and min(lengths) < 5 and tie_sets >= 3 and has_x and has_m):
         return None  # Szenario nicht abwechslungsreich genug, nächster Zufallswert
 
     provisional = {}
@@ -214,7 +260,7 @@ def build_league(seed: int) -> dict | None:
 
     now = {tid: list(v) for tid, v in BEFORE.items()}
     for sid, r in res.items():
-        if r["decided"]:
+        if r["status"] == "DECIDED":
             tid = teams[sid]
             now[tid][0] += r["match_points"]
             now[tid][1] += 2 - r["match_points"]
@@ -224,81 +270,76 @@ def build_league(seed: int) -> dict | None:
     def order(d):
         return sorted(d.items(), key=lambda x: (-x[1][0], -(x[1][2] - x[1][3]), -x[1][2]))
     before_rank = {t: i for i, (t, _) in enumerate(order(BEFORE), 1)}
-    ranking = {"columns": [{"key": "match_points_won", "label": "Matchpunkte +"}, {"key": "match_points_lost", "label": "Matchpunkte −"},
-                           {"key": "set_points_won", "label": "Satzpunkte +"}, {"key": "set_points_lost", "label": "Satzpunkte −"}],
-               "rows": [{"rank": rank, "rank_change": before_rank[tid] - rank,
-                         "participant": {"kind": "TEAM", "name": TEAMS[tid][0], "team_id": tid},
-                         "values": {"match_points_won": w, "match_points_lost": lo, "set_points_won": sw, "set_points_lost": sl}}
-                        for rank, (tid, (w, lo, sw, sl)) in enumerate(order(now), 1)]}
+    table = {"id": "r_liga", "title": "Testliga Recurve",
+             "columns": [{"key": "match_points", "label": "Matchpunkte"}, {"key": "set_points", "label": "Satzpunkte"},
+                         {"key": "set_points_diff", "label": "Satzpunkte Differenz"}],
+             "rows": [{"rank": rank, "rank_change": before_rank[tid] - rank,
+                       "participant": {"kind": "TEAM", "name": TEAMS[tid][0], "team_id": tid},
+                       "values": {"match_points": f"{w}:{lo}", "set_points": f"{sw}:{sl}", "set_points_diff": sw - sl}}
+                      for rank, (tid, (w, lo, sw, sl)) in enumerate(order(now), 1)]}
+    ranking = {"rankings": [table]}
 
     plan = {"event": {"id": "ev_42", "name": "Testliga Recurve, Wettkampftag 4", "date": "2026-11-29",
-                      "league_name": "Testliga Recurve", "season_name": "Runde 2026", "location": LOCATION},
-            "rules": {"mode": "LEAGUE", "sets_per_match": SETS, "athletes_per_team": ATHLETES,
-                      "arrows_per_athlete_per_set": ARROWS, "points_to_win": POINTS_TO_WIN},
-            "matches": matches}
-    state = {"state": "RUNNING", "match_states": [{"number": 1, "state": "COMPLETED"}, {"number": 2, "state": "ACTIVE"}] +
-             [{"number": m, "state": "LOCKED"} for m in range(3, len(matches) + 1)]}
-    snapshots = {
-        "participants": {"sequence": 3, "rosters": [roster(t) for t in TEAMS]},
-        "competition-plan": {"sequence": 12, "competition_plan": plan, "event_state": state},
-        "scoresheet": {"sequence": 119, "lineups": list(lineups.values()), "provisional_sections": list(provisional.values()),
-                       "official_sections": [official[k] for k in sorted(official)]},
-        "results-sets": {"sequence": 64, "set_results": list(res.values())},
-        "ranking": {"sequence": 21, "ranking": ranking},
-        "knockout": {"sequence": 0, "shoot_offs": []},
-    }
-    return dict(snapshots=snapshots, plan=plan, state=state, lineup=lineups["ss_201"], provisional=provisional["ss_201"],
-                official=official[("ss_204", 2)], results=res["ss_101"], ranking=ranking)
+                      "series_name": "Testliga Recurve", "season_name": "Runde 2026", "location": LOCATION},
+            "slots": slots}
+    state = {"state": "RUNNING", "slot_states": [{"number": 1, "state": "COMPLETED"}, {"number": 2, "state": "ACTIVE"}] +
+             [{"number": m, "state": "LOCKED"} for m in range(3, len(slots) + 1)]}
+    snapshot = {"sequence": 119, "needs": NEEDS, "granted": GRANTED, "competition_plan": plan, "event_state": state,
+                "rosters": [roster(t) for t in TEAMS], "lineups": list(lineups.values()),
+                "provisional_sections": list(provisional.values()), "official_sections": [official[k] for k in sorted(official)],
+                "penalties": [PENALTIES[k] for k in sorted(PENALTIES)], "shoot_offs": [], "set_results": list(res.values()),
+                "ranking": ranking}
+    return dict(snapshot=snapshot, plan=plan, state=state, lineup=lineups["ss_201"], provisional=provisional["ss_203"],
+                official=official[("ss_204", 2)], penalty=PENALTIES[("ss_204", 2)], results=res["ss_101"], ranking=ranking)
 
 
 # --- Szenario 2: KO-Runde mit Stechen ----------------------------------------------------------
 def build_knockout(seed: int) -> dict | None:
     rng = random.Random(seed)
     ids = ["t_1", "t_2", "t_3", "t_4"]
-    matches = make_matches([[("t_1", "t_2"), ("t_3", "t_4")], [("t_1", "t_3"), ("t_2", "t_4")]])
-    teams = sheet_team(matches)
+    slots = make_slots([[("t_1", "t_2"), ("t_3", "t_4")], [("t_1", "t_3"), ("t_2", "t_4")]], shoot_off=True)
+    teams = sheet_team(slots)
     strength = {tid: 8.0 for tid in ids}
     lineups = {sid: lineup(rng, sid, teams[sid]) for sid in teams if sid[3] == "1"}
     official = {}
     official.update(play_pair(rng, "ss_101", "ss_102", SETS, teams, lineups, strength))
     official.update(play_pair(rng, "ss_103", "ss_104", SETS, teams, lineups, strength))
-    res = {sid: results(official, sid, "KNOCKOUT", {}) for sid in lineups}
-    if not (res["ss_101"]["shoot_off_pending"] and res["ss_103"]["decided"]):
+    res = {sid: results(official, sid, False, {}) for sid in lineups}
+    if not (res["ss_101"]["status"] == "SHOOT_OFF" and res["ss_103"]["status"] == "DECIDED"):
         return None
     winner = {"ss_102": True}  # Das Stechen gewinnt die Mannschaft an Scheibe 2
-    final = {sid: results(official, sid, "KNOCKOUT", winner) for sid in ("ss_101", "ss_102")}
+    final = {sid: results(official, sid, False, winner) for sid in ("ss_101", "ss_102")}
     return dict(pending=res["ss_101"], decided=final["ss_102"])
 
 
 def main() -> None:
     league = next(r for r in (build_league(s) for s in itertools.count(1)) if r)
     ko = next(r for r in (build_knockout(s) for s in itertools.count(1)) if r)
-    for group, snap in league["snapshots"].items():
-        (GROUPS / group / "examples").mkdir(parents=True, exist_ok=True)
-        write(group, "snapshot.json", snap)
-    write("participants", "roster.json", roster("t_5"))
-    write("competition-plan", "competition-plan.json", league["plan"])
-    write("competition-plan", "event-state.json", league["state"])
-    write("competition-plan", "notification-event-state.json",
-          notification("competition-plan", 12, "2026-11-29T10:02:51+01:00", "ev_42", "event_state.updated", league["state"]))
-    write("scoresheet", "lineup.json", league["lineup"])
-    write("scoresheet", "provisional-section.json", league["provisional"])
-    write("scoresheet", "official-section.json", league["official"])  # mit 10 Strafpunkten
-    write("scoresheet", "notification-official-section.json",
-          notification("scoresheet", 118, "2026-11-29T10:14:07+01:00", "ev_42", "official_section.updated", league["official"]))
-    write("scoresheet", "notification-lineup-deleted.json",
-          notification("scoresheet", 119, "2026-11-29T10:15:30+01:00", "ev_42", "lineup.deleted", {"scoresheet_id": "ss_301"}))
-    write("results-sets", "set-result.json", league["results"])
-    write("results-sets", "set-result-shoot-off-pending.json", ko["pending"])
-    write("results-sets", "set-result-shoot-off-decided.json", ko["decided"])
-    write("results-sets", "notification-set-result.json",
-          notification("results-sets", 64, "2026-11-29T10:14:08+01:00", "ev_42", "set_result.updated", league["results"]))
-    write("ranking", "ranking.json", league["ranking"])
-    write("knockout", "shoot-off.json", {"scoresheet_id": "ss_102", "won": True})
-    write("knockout", "notification-shoot-off.json",
-          notification("knockout", 58, "2026-11-29T10:40:12+01:00", "ev_43", "shoot_off.updated", {"scoresheet_id": "ss_102", "won": True}))
-    write_indexes()
-    print(f"Beispiele geschrieben nach {GROUPS}/*/examples")
+    write("snapshot.json", league["snapshot"])
+    write("competition-plan.json", league["plan"])
+    write("event-state.json", league["state"])
+    write("roster.json", roster("t_5"))
+    write("lineup.json", league["lineup"])
+    write("provisional-section.json", league["provisional"])
+    write("official-section.json", league["official"])
+    write("penalty.json", league["penalty"])  # 10 Strafpunkte zum offiziellen Abschnitt
+    write("set-result.json", league["results"])
+    write("set-result-shoot-off-pending.json", ko["pending"])
+    write("set-result-shoot-off-decided.json", ko["decided"])
+    write("ranking.json", league["ranking"])
+    write("shoot-off.json", {"scoresheet_id": "ss_102", "won": True})
+    write("notification-event-state.json",
+          notification(112, "2026-11-29T10:02:51+01:00", "ev_42", "event_state.updated", league["state"]))
+    write("notification-official-section.json",
+          notification(117, "2026-11-29T10:14:07+01:00", "ev_42", "official_section.updated", league["official"]))
+    write("notification-set-result.json",
+          notification(118, "2026-11-29T10:14:08+01:00", "ev_42", "set_result.updated", league["results"]))
+    write("notification-lineup-deleted.json",
+          notification(119, "2026-11-29T10:15:30+01:00", "ev_42", "lineup.deleted", {"scoresheet_id": "ss_301"}))
+    write("notification-shoot-off.json",
+          notification(58, "2026-11-29T10:40:12+01:00", "ev_43", "shoot_off.updated", {"scoresheet_id": "ss_102", "won": True}))
+    write_index()
+    print(f"Beispiele geschrieben nach {EXAMPLES}")
 
 
 if __name__ == "__main__":

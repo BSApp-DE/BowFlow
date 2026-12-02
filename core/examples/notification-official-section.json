@@ -1,0 +1,33 @@
+{
+  "sequence": 117,
+  "sent_at": "2026-11-29T10:14:07+01:00",
+  "event_id": "ev_42",
+  "type": "official_section.updated",
+  "object": {
+    "scoresheet_id": "ss_204",
+    "section_number": 2,
+    "athletes": [
+      {
+        "athlete_id": "a_602",
+        "arrows": [
+          "X",
+          "6"
+        ]
+      },
+      {
+        "athlete_id": "a_605",
+        "arrows": [
+          "9",
+          "M"
+        ]
+      },
+      {
+        "athlete_id": "a_601",
+        "arrows": [
+          "8",
+          "7"
+        ]
+      }
+    ]
+  }
+}

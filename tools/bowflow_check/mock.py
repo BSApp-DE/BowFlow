@@ -1,6 +1,6 @@
 """Mock-Verwaltungs-App (Referenz) und Referenz-App (verbundene App).
 
-Die Mock-Verwaltungs-App setzt die Regeln des Kerns und der Gruppen um und dient
+Die Mock-Verwaltungs-App setzt die Regeln der Spezifikation um und dient
   * im Modus `client` als Gegenstelle für eine verbundene App und
   * im `selftest` als Referenz, gegen die die Prüfung der Verwaltungs-App läuft.
 """
@@ -12,38 +12,43 @@ import re
 import secrets
 import threading
 import time
-from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from .common import (API, CATALOG_PATH, CORE_GROUP, Groups, Schemas, SIGNATURE_HEADER, WebhookReceiver, find_object,
-                     http, item_matches, key_object, now_iso, problem, sign, snapshot_key, snapshot_path, wait_until)
+from .common import (API, SIGNATURE_HEADER, SNAPSHOT_PATH, Schemas, Spec, WebhookReceiver, find_object, http, item_matches,
+                     key_object, now_iso, problem, sign)
 
 SPEC_RETRY = [5, 30, 120, 600, 1800, 3600]
+ARROW_ORDER = ["X", "10", "9", "8", "7", "6", "5", "4", "3", "2", "1", "M"]  # absteigend
+
+
+def arrow_value(arrow: str) -> int:
+    a = arrow.upper()
+    return 10 if a == "X" else 0 if a == "M" else int(a)
 
 
 class App:
     def __init__(self, app_id: str, token: str, secret: str | None, webhook_url: str | None, request: dict,
-                 granted: dict) -> None:
+                 granted: list[str]) -> None:
         self.app_id, self.token, self.secret, self.webhook_url, self.request = app_id, token, secret, webhook_url, request
-        self.granted: dict[str, dict] = granted  # Gruppe -> {version, access, implied_by?}
-        self.seq: dict[str, int] = defaultdict(int)  # je Gruppe (auch `core`)
-        self.discard_upto: dict[str, int] = defaultdict(int)
-        self.queues: dict[str, list[tuple[int, dict]]] = defaultdict(list)
-        self.workers: set[str] = set()
+        self.granted = granted
+        self.seq = 0
+        self.discard_upto = 0
+        self.queue: list[tuple[int, dict]] = []
+        self.worker = False
         self.cv = threading.Condition()
 
 
 class MockManagement:
-    def __init__(self, groups: Groups, schemas: Schemas, *, event_id: str = "ev_42", codes=(), retry=None,
-                 deliver: bool = True, offered=None) -> None:
-        self.groups, self.schemas, self.event_id = groups, schemas, event_id
-        self.data: dict[str, dict] = {}
-        for g in groups.names():
-            snap = groups.example(g, "snapshot.json")
-            snap.pop("sequence", None)
-            self.data[g] = snap
-        self.offered: list[str] = list(offered) if offered is not None else groups.names()
+    def __init__(self, spec: Spec, schemas: Schemas, *, event_id: str = "ev_42", codes=(), retry=None,
+                 deliver: bool = True, formats=None, functions=None) -> None:
+        self.spec, self.schemas, self.event_id = spec, schemas, event_id
+        snap = spec.example("snapshot.json")
+        for k in ("sequence", "needs", "granted"):
+            snap.pop(k, None)
+        self.data = snap
+        fmts = list(formats) if formats is not None else ["TEAM_SETS"]
+        self.needs = {"formats": fmts, "functions": list(functions) if functions is not None else spec.functions_for(fmts)}
         self.codes = {c.upper() for c in codes}
         self.retry = retry or SPEC_RETRY
         self.deliver = deliver
@@ -62,59 +67,18 @@ class MockManagement:
         with self.lock:
             self.log.append(kw)
 
-    def count(self, kind: str, group: str | None = None) -> int:
+    def count(self, kind: str) -> int:
         with self.lock:
-            return sum(1 for e in self.log if e.get("kind") == kind and (group is None or e.get("group") == group))
+            return sum(1 for e in self.log if e.get("kind") == kind)
 
-    # -- Katalog
-    def offered_groups(self) -> list[str]:
-        """Angebotene Gruppen. Eine Gruppe wird nur angeboten, wenn alle ihre Voraussetzungen angeboten werden."""
-        return [g for g in self.offered if all(d in self.offered for d in self.groups.closure([g]))]
-
-    def _grants(self, request: dict) -> dict:
-        offered = self.offered_groups()
-        granted: dict[str, dict] = {}
-        for r in request.get("groups", []):
-            g = r["group"]
-            if g in offered and self.groups.version(g) == r["version"]:
-                granted[g] = {"version": r["version"], "access": r["access"]}
-        asked = list(granted)
-        for g in asked:
-            for dep in self.groups.closure([g]) - {g}:
-                if dep not in granted:
-                    granted[dep] = {"version": self.groups.version(dep), "access": "read", "implied_by": []}
-                if "implied_by" in granted[dep] and g not in granted[dep]["implied_by"]:
-                    granted[dep]["implied_by"].append(g)
-        for entry in granted.values():
-            if "implied_by" in entry:
-                entry["implied_by"] = sorted(entry["implied_by"])
-        return granted
-
-    def catalog(self, app: App) -> dict:
-        offered = [{"group": g, "version": self.groups.version(g)} for g in self.offered_groups()]
-        granted = []
-        for g, e in app.granted.items():
-            item = {"group": g, "version": e["version"], "access": e["access"]}
-            if e.get("implied_by"):
-                item["implied_by"] = e["implied_by"]
-            granted.append(item)
-        return {"offered": offered, "granted": granted}
-
-    def add_group(self, name: str) -> None:
-        """Eine Gruppe kommt zum Katalog dazu; angeforderte Gruppen werden den Apps jetzt gewährt (catalog.updated)."""
-        with self.lock:
-            if name not in self.offered:
-                self.offered.append(name)
-            for app in list(self.apps.values()):
-                new = self._grants(app.request)
-                if new != app.granted:
-                    app.granted = new
-                    self._publish(None, CORE_GROUP, "catalog.updated", self.catalog(app), only=app)
+    def grant(self, request: dict) -> list[str]:
+        """Gewährt jede angeforderte Funktion, die im Bedarf steht."""
+        return [f for f in request.get("functions", []) if f in self.needs["functions"]]
 
     # -- Anfragebearbeitung
     def handle(self, method: str, path: str, query: dict, headers, raw: bytes):
-        status, body, app, kind, group = self._route(method, path, query, headers, raw)
-        entry = dict(method=method, path=path, status=status, app=app.app_id if app else None, kind=kind, group=group,
+        status, body, app, kind = self._route(method, path, query, headers, raw)
+        entry = dict(method=method, path=path, status=status, app=app.app_id if app else None, kind=kind,
                      authorization=bool(headers.get("Authorization")))
         if method in ("PUT", "POST"):
             try:
@@ -126,45 +90,27 @@ class MockManagement:
 
     def _route(self, method, path, query, headers, raw):
         if not path.startswith(API):
-            return 404, problem("NOT_FOUND", "Pfad unbekannt"), None, "other", None
+            return 404, problem("NOT_FOUND", "Pfad unbekannt"), None, "other"
         p = path[len(API):]
         if method == "POST" and p == "/join":
             s, b = self._join(raw)
-            return s, b, None, "join", None
+            return s, b, None, "join"
         app = self._auth(headers)
         if not app:
-            return 401, problem("UNAUTHORIZED", "Token fehlt oder ist ungültig"), None, "other", None
+            return 401, problem("UNAUTHORIZED", "Token fehlt oder ist ungültig"), None, "other"
         m = re.fullmatch(r"/events/([^/]+)(/.*)", p)
         if not m or m.group(1) != self.event_id:
-            return 404, problem("NOT_FOUND", "Wettkampf unbekannt"), app, "other", None
+            return 404, problem("NOT_FOUND", "Wettkampf unbekannt"), app, "other"
         rest = m.group(2)
-        if rest == CATALOG_PATH and method == "GET":
-            s, b = self._snapshot(app, CORE_GROUP, query)
-            return s, b, app, "snapshot", CORE_GROUP
-        sm = re.fullmatch(r"/groups/([^/]+)/snapshot", rest)
-        if sm and method == "GET":
-            g = sm.group(1)
-            err = self._group_error(app, g)
-            if err:
-                return err[0], err[1], app, "snapshot", g
-            s, b = self._snapshot(app, g, query)
-            return s, b, app, "snapshot", g
-        hit = self.groups.match(rest)
+        if rest == SNAPSHOT_PATH and method == "GET":
+            s, b = self._snapshot(app, query)
+            return s, b, app, "snapshot"
+        hit = self.spec.match(rest)
         if not hit:
-            return 404, problem("NOT_FOUND", "Objekt unbekannt"), app, "other", None
-        group, obj, params = hit
-        err = self._group_error(app, group)
-        if err:
-            return err[0], err[1], app, "object", group
-        s, b = self._object(app, group, method, obj, params, raw)
-        return s, b, app, "object", group
-
-    def _group_error(self, app: App, group: str):
-        if group not in self.groups or group not in self.offered_groups():
-            return 404, problem("NOT_FOUND", "Gruppe unbekannt")
-        if group not in app.granted:
-            return 403, problem("GROUP_NOT_GRANTED", f"Die Gruppe '{group}' ist für diese App nicht gewährt.")
-        return None
+            return 404, problem("NOT_FOUND", "Objekt unbekannt"), app, "other"
+        obj, params = hit
+        s, b = self._object(app, method, obj, params, raw)
+        return s, b, app, "object"
 
     def _auth(self, headers):
         h = headers.get("Authorization", "")
@@ -176,7 +122,7 @@ class MockManagement:
             req = json.loads(raw)
         except Exception:  # noqa: BLE001
             return 422, problem("VALIDATION_FAILED", "Kein JSON")
-        errs = self.schemas.errors("core", "join.schema.json", req, "JoinRequest")
+        errs = self.schemas.errors("join.schema.json", req, "JoinRequest")
         if errs:
             return 422, problem("VALIDATION_FAILED", "; ".join(errs))
         with self.lock:
@@ -187,111 +133,204 @@ class MockManagement:
             n = len(self.apps) + 1
             webhook = req.get("webhook_url")
             app = App(f"app_{n}", "tok_" + secrets.token_hex(8), "whs_" + secrets.token_hex(8) if webhook else None, webhook,
-                      req, self._grants(req))
+                      req, self.grant(req))
             self.apps[app.app_id] = app
         self.joined.set()
         out = {"event_id": self.event_id, "app_id": app.app_id, "token": app.token,
-               "expires_at": "2099-12-31T23:59:59+00:00", "catalog": dict(sequence=app.seq[CORE_GROUP], **self.catalog(app))}
+               "expires_at": "2099-12-31T23:59:59+00:00", "needs": copy.deepcopy(self.needs), "granted": list(app.granted)}
         if app.secret:
             out["webhook_secret"] = app.secret
         return 201, out
 
-    def _snapshot(self, app: App, group: str, query: dict):
+    def _snapshot(self, app: App, query: dict):
         with self.lock:
             since = (query.get("since") or [None])[0]
             if since is not None:
                 try:
-                    if int(since) == app.seq[group]:
+                    if int(since) == app.seq:
                         return 304, None
                 except ValueError:
                     return 422, problem("VALIDATION_FAILED", "since ist keine Zahl")
-            snap = self.catalog(app) if group == CORE_GROUP else copy.deepcopy(self.data[group])
-            snap["sequence"] = app.seq[group]
+            snap = {"sequence": app.seq, "needs": copy.deepcopy(self.needs), "granted": list(app.granted)}
+            snap.update(copy.deepcopy(self.data))
         with app.cv:
-            app.discard_upto[group] = max(app.discard_upto[group], snap["sequence"])
+            app.discard_upto = max(app.discard_upto, snap["sequence"])
             app.cv.notify_all()
         return 200, snap
 
-    def _object(self, app: App, group: str, method: str, obj: dict, params: dict, raw: bytes):
-        name = obj["name"]
+    def _object(self, app: App, method: str, obj: dict, params: dict, raw: bytes):
+        name, fn = obj["name"], obj.get("function")
+        key = self.spec.snapshot_key(name)
         with self.lock:
-            current = find_object(self.data[group], name, params)
+            current = find_object(self.data, key, params)
             if method == "GET":
                 return (200, copy.deepcopy(current)) if current is not None else (404, problem("NOT_FOUND", "noch nicht vorhanden"))
-            if method in ("PUT", "DELETE") and (obj["access"] == "read" or app.granted[group]["access"] != "read_write"):
-                why = "Objekt ist nur lesbar" if obj["access"] == "read" else f"Gruppe '{group}' ist nur mit read gewährt"
-                return 403, problem("FORBIDDEN", why)
+            if method not in ("PUT", "DELETE"):
+                return 404, problem("NOT_FOUND", "Methode unbekannt")
+            if not fn:
+                return 403, problem("FORBIDDEN", f"Objekt {name} ist nur lesbar")
+            if fn not in app.granted:
+                return 403, problem("FORBIDDEN", f"Die Funktion '{fn}' ist dieser App nicht gewährt.")
             if method == "PUT":
                 try:
                     body = json.loads(raw)
                 except Exception:  # noqa: BLE001
                     return 422, problem("VALIDATION_FAILED", "Kein JSON")
-                errs = self.schemas.errors(group, obj["schema"], body)
+                errs = self.schemas.errors(obj["schema"], body)
                 if errs:
                     return 422, problem("VALIDATION_FAILED", "; ".join(errs))
                 for k, v in params.items():
                     if str(body.get(k)) != v:
                         return 422, problem("VALIDATION_FAILED", f"{k} im Objekt weicht vom Pfad ab")
-                self._store(group, name, params, body)
-                self._publish(app, group, f"{name}.updated", body)
+                rejected = self._rules(name, body)
+                if rejected:
+                    return rejected
+                self._store(key, params, body)
+                self._publish(app, f"{name}.updated", body)
+                if name == "shoot_off":
+                    self._shoot_off_opponent(body)
                 return 200, body
-            if method == "DELETE":
-                if not obj.get("deletable"):
-                    return 403, problem("FORBIDDEN", "Objekt ist nicht löschbar")
-                if current is None:
-                    return 404, problem("NOT_FOUND", "nicht vorhanden")
-                self._store(group, name, params, None)
-                self._publish(app, group, f"{name}.deleted", key_object(params))
-                return 204, None
-        return 404, problem("NOT_FOUND", "Methode unbekannt")
+            if not obj.get("deletable"):
+                return 403, problem("FORBIDDEN", "Objekt ist nicht löschbar")
+            if current is None:
+                return 404, problem("NOT_FOUND", "nicht vorhanden")
+            self._store(key, params, None)
+            self._publish(app, f"{name}.deleted", key_object(params))
+            if name == "shoot_off":
+                self._shoot_off_opponent({"scoresheet_id": params["scoresheet_id"]}, delete=True)
+            return 204, None
 
-    def _store(self, group: str, name: str, params: dict, body) -> None:
-        data = self.data[group]
-        key = snapshot_key(data, name)
-        cur = data.get(key)
+    # -- Regeln, die über das Schema hinausgehen (brauchen den Wettkampfplan)
+    def _sheet(self, sid: str) -> tuple[int, dict] | tuple[None, None]:
+        for slot in (self.data.get("competition_plan") or {}).get("slots", []):
+            for s in slot["scoresheets"]:
+                if s["id"] == sid:
+                    return slot["number"], s
+        return None, None
+
+    def _slot_state(self, number: int) -> str | None:
+        states = (self.data.get("event_state") or {}).get("slot_states", [])
+        return next((s["state"] for s in states if s["number"] == number), None)
+
+    def _rules(self, name: str, body: dict):
+        """Gibt (Status, Problem) zurück, wenn das Objekt gegen eine Regel verstößt, sonst None."""
+        def invalid(msg):
+            return 422, problem("VALIDATION_FAILED", msg)
+
+        if name == "event_state":
+            active = [s["number"] for s in body["slot_states"] if s["state"] == "ACTIVE"]
+            numbers = [s["number"] for s in body["slot_states"]]
+            if len(active) > 1:
+                return invalid(f"höchstens ein Slot ACTIVE, bekommen {active}")
+            if len(numbers) != len(set(numbers)):
+                return invalid("jede Slot-Nummer höchstens einmal")
+            return None
+        sid = body.get("scoresheet_id")
+        if sid is None:
+            return None
+        slot, sheet = self._sheet(sid)
+        if sheet is None:
+            return 404, problem("NOT_FOUND", f"Schusszettel {sid} steht nicht im Wettkampfplan")
+        if "section_number" in body and body["section_number"] > sheet["sections"]:
+            return invalid(f"section_number {body['section_number']} größer als sections ({sheet['sections']})")
+        if name in ("provisional_section", "official_section", "penalty") and self._slot_state(slot) != "ACTIVE":
+            return 403, problem("OUTSIDE_TIME_WINDOW", f"Slot {slot} ist nicht ACTIVE")
+        if name == "lineup":
+            if len(body["athletes"]) != sheet["athletes"]:
+                return invalid(f"genau {sheet['athletes']} Schützen melden, bekommen {len(body['athletes'])}")
+            team = (sheet.get("team") or {}).get("id")
+            roster = next((r for r in self.data.get("rosters", []) if r["team"]["id"] == team), None)
+            known = {m["id"] for m in roster["members"]} if roster else set()
+            unknown = [a["athlete_id"] for a in body["athletes"] if a["athlete_id"] not in known]
+            if unknown:
+                return invalid(f"athlete_id nicht in der Schützenliste der Mannschaft: {unknown}")
+            ids = [a["athlete_id"] for a in body["athletes"]]
+            if len(ids) != len(set(ids)):
+                return invalid("ein Schütze ist doppelt gemeldet")
+        if name == "provisional_section":
+            limit = sheet["athletes"] * sheet["arrows_per_athlete"]
+            if len(body["arrows"]) > limit:
+                return invalid(f"höchstens {limit} Pfeile, bekommen {len(body['arrows'])}")
+        if name == "official_section":
+            if len(body["athletes"]) != sheet["athletes"]:
+                return invalid(f"unvollständig: genau {sheet['athletes']} Schützen, bekommen {len(body['athletes'])}")
+            ids = [a["athlete_id"] for a in body["athletes"]]
+            if len(ids) != len(set(ids)):
+                return invalid("ein Schütze steht doppelt im Abschnitt")
+            for a in body["athletes"]:
+                if len(a["arrows"]) != sheet["arrows_per_athlete"]:
+                    return invalid(f"unvollständig: {a['athlete_id']} braucht {sheet['arrows_per_athlete']} Pfeile, "
+                                   f"hat {len(a['arrows'])} (nicht geschossen = M)")
+                ranks = [ARROW_ORDER.index(x.upper()) for x in a["arrows"]]
+                if ranks != sorted(ranks):
+                    return invalid(f"Pfeile von {a['athlete_id']} nicht absteigend sortiert: {a['arrows']}")
+        if name == "penalty":
+            official = find_object(self.data, "official_sections", {"scoresheet_id": sid, "section_number": str(body["section_number"])})
+            if official:
+                rings = sum(arrow_value(x) for a in official["athletes"] for x in a["arrows"])
+                if body["penalty_points"] > rings:
+                    return invalid(f"Strafpunkte {body['penalty_points']} größer als die Ringsumme {rings}")
+        if name == "shoot_off" and not sheet.get("shoot_off"):
+            return invalid(f"Schusszettel {sid} hat shoot_off = false, ein Stechen gibt es dort nicht")
+        return None
+
+    def _shoot_off_opponent(self, body: dict, delete: bool = False) -> None:
+        """Die Verwaltungs-App setzt den Gegner auf das Gegenteil (bzw. löscht sein Stechen mit). Benachrichtigt alle Apps."""
+        _, sheet = self._sheet(body["scoresheet_id"])
+        opp = (sheet or {}).get("opponent")
+        if not opp:
+            return
+        params = {"scoresheet_id": opp}
+        if delete:
+            if find_object(self.data, "shoot_offs", params) is not None:
+                self._store("shoot_offs", params, None)
+                self._publish(None, "shoot_off.deleted", params)
+            return
+        other = {"scoresheet_id": opp, "won": not body["won"]}
+        self._store("shoot_offs", params, other)
+        self._publish(None, "shoot_off.updated", other)
+
+    def _store(self, key: str, params: dict, body) -> None:
+        cur = self.data.get(key)
         if isinstance(cur, list):
-            rest = [i for i in cur if not item_matches(i, params)]
-            data[key] = rest + ([body] if body is not None else [])
+            self.data[key] = [i for i in cur if not item_matches(i, params)] + ([body] if body is not None else [])
         else:
-            data[key] = body
+            self.data[key] = body
 
     # -- Benachrichtigungen
-    def _publish(self, origin: App | None, group: str, ntype: str, obj: dict, only: App | None = None) -> None:
+    def _publish(self, origin: App | None, ntype: str, obj: dict) -> None:
         for app in list(self.apps.values()):
-            if app is origin or (only is not None and app is not only):
-                continue
-            if group != CORE_GROUP and group not in app.granted:
+            if app is origin:
                 continue
             with app.cv:
-                app.seq[group] += 1
+                app.seq += 1
                 if app.webhook_url and self.deliver:
-                    seq = app.seq[group]
-                    app.queues[group].append((seq, {"group": group, "sequence": seq, "sent_at": now_iso(),
-                                                    "event_id": self.event_id, "type": ntype, "object": obj}))
-                    if group not in app.workers:
-                        app.workers.add(group)
-                        threading.Thread(target=self._worker, args=(app, group), daemon=True).start()
+                    app.queue.append((app.seq, {"sequence": app.seq, "sent_at": now_iso(), "event_id": self.event_id,
+                                                "type": ntype, "object": obj}))
+                    if not app.worker:
+                        app.worker = True
+                        threading.Thread(target=self._worker, args=(app,), daemon=True).start()
                 app.cv.notify_all()
 
-    def _worker(self, app: App, group: str) -> None:
+    def _worker(self, app: App) -> None:
         attempt = 0
 
         def prune():
-            app.queues[group] = [q for q in app.queues[group] if q[0] > app.discard_upto[group]]
+            app.queue = [q for q in app.queue if q[0] > app.discard_upto]
 
         while not self.stop_flag:
             with app.cv:
                 prune()
-                while not app.queues[group] and not self.stop_flag:
+                while not app.queue and not self.stop_flag:
                     app.cv.wait(0.5)
                     prune()
                 if self.stop_flag:
                     return
-                seq, note = app.queues[group][0]
+                seq, note = app.queue[0]
             ok = self.send(app, note)
             with app.cv:
                 if ok:
-                    app.queues[group] = [q for q in app.queues[group] if q[0] != seq]
+                    app.queue = [q for q in app.queue if q[0] != seq]
                     attempt = 0
                     continue
             delay = self.retry[min(attempt, len(self.retry) - 1)]
@@ -347,13 +386,13 @@ def serve(mgmt: MockManagement, host: str, port: int) -> ThreadingHTTPServer:
 
 
 class ReferenceApp:
-    """Kleine verbundene App, die die Regeln des Kerns einhält. Für den Selbsttest des Modus `client`.
+    """Kleine verbundene App, die die Regeln einhält. Für den Selbsttest des Modus `client`.
 
     Mit webhook=False meldet sie keine webhook_url und holt ihren Stand nur per Abruf.
     """
 
-    GROUPS = [{"group": "scoresheet", "version": 1, "access": "read_write", "required": True},
-              {"group": "ranking", "version": 1, "access": "read"}]
+    FORMATS = ["TEAM_SETS"]
+    FUNCTIONS = ["lineup", "official-sections"]
 
     def __init__(self, base_url: str, code: str, receiver_host: str, receiver_port: int, safety_net: float = 65,
                  webhook: bool = True) -> None:
@@ -361,64 +400,52 @@ class ReferenceApp:
         self.receiver = WebhookReceiver(receiver_host, receiver_port)
         self.receiver.on_delivery = self._on_delivery
         self.url = f"http://127.0.0.1:{receiver_port}"
-        self.last: dict[str, int] = {}
-        self.granted: set[str] = set()
+        self.last: int | None = None
         self.token = self.event = ""
+        self.usable = False
         self.stop = threading.Event()
 
     def start(self):
         if self.webhook:
             self.receiver.start()
-        body = {"code": self.code, "app": {"name": "Referenz-App", "version": "1"}, "groups": self.GROUPS}
+        body = {"code": self.code, "app": {"name": "Referenz-App", "version": "1"}, "formats": self.FORMATS,
+                "functions": self.FUNCTIONS}
         if self.webhook:
             body["webhook_url"] = self.url + "/hook/app"
         j = http("POST", self.base + "/join", body=body).json
         self.token, self.event = j["token"], j["event_id"]
         if self.webhook:
             self.receiver.secrets["app"] = j["webhook_secret"]
-        self.last[CORE_GROUP] = j["catalog"]["sequence"]
-        self.granted = {g["group"] for g in j["catalog"]["granted"]}
-        for g in sorted(self.granted):
-            self._snapshot(g)
+        # Abgleich: Format verstanden und Mindestumfang (offizielle Abschnitte) gewährt?
+        self.usable = bool(set(j["needs"]["formats"]) & set(self.FORMATS)) and "official-sections" in j["granted"]
+        if not self.usable:
+            return self  # nicht lauffähig: dem Nutzer den Grund zeigen, die Verbindung nicht weiter nutzen
+        self._snapshot()
         threading.Thread(target=self._loop, daemon=True).start()
         return self
 
-    def _snapshot(self, group: str) -> None:
-        path = CATALOG_PATH if group == CORE_GROUP else snapshot_path(group)
-        since = f"?since={self.last[group]}" if group in self.last else ""
-        r = http("GET", f"{self.base}/events/{self.event}{path}{since}", token=self.token)
+    def _snapshot(self) -> None:
+        since = f"?since={self.last}" if self.last is not None else ""
+        r = http("GET", f"{self.base}/events/{self.event}{SNAPSHOT_PATH}{since}", token=self.token)
         if r.status == 200:
-            self.last[group] = r.json["sequence"]
-            if group == CORE_GROUP:
-                new = {g["group"] for g in r.json["granted"]} - self.granted
-                self.granted |= new
-                for g in sorted(new):
-                    self._snapshot(g)
+            self.last = r.json["sequence"]
 
     def _loop(self) -> None:
         while not self.stop.wait(self.safety_net):
-            for g in sorted(self.granted | {CORE_GROUP}):
-                self._snapshot(g)
+            self._snapshot()
 
     def _on_delivery(self, label, rec):
         j = rec["json"] or {}
-        seq, group = j.get("sequence"), j.get("group")
-        if not rec["sig_ok"] or not isinstance(seq, int) or not isinstance(group, str):
+        seq = j.get("sequence")
+        if not rec["sig_ok"] or not isinstance(seq, int):
             return None
-        if group != CORE_GROUP and group not in self.granted:
-            return 200  # unbekannte oder nicht genutzte Gruppe: ignorieren
-        last = self.last.get(group, 0)
+        last = self.last or 0
         if seq <= last:
             return 200
         if seq > last + 1:
-            threading.Thread(target=self._snapshot, args=(group,), daemon=True).start()
+            threading.Thread(target=self._snapshot, daemon=True).start()
         else:
-            self.last[group] = seq
-            if group == CORE_GROUP and j.get("type") == "catalog.updated":
-                new = {g["group"] for g in (j.get("object") or {}).get("granted", [])} - self.granted
-                self.granted |= new
-                for g in sorted(new):
-                    threading.Thread(target=self._snapshot, args=(g,), daemon=True).start()
+            self.last = seq
         return 200
 
     def close(self) -> None:

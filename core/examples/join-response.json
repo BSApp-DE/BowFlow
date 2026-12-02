@@ -4,21 +4,9 @@
   "token": "tok_Qm3x9ZkL0pWvR2yH",
   "expires_at": "2026-11-30T23:59:59+01:00",
   "webhook_secret": "whs_8dKf1Nq5TzXc7BvA",
-  "catalog": {
-    "sequence": 0,
-    "offered": [
-      { "group": "participants", "version": 1 },
-      { "group": "competition-plan", "version": 1 },
-      { "group": "scoresheet", "version": 1 },
-      { "group": "results-sets", "version": 1 },
-      { "group": "ranking", "version": 1 }
-    ],
-    "granted": [
-      { "group": "scoresheet", "version": 1, "access": "read_write" },
-      { "group": "competition-plan", "version": 1, "access": "read_write" },
-      { "group": "results-sets", "version": 1, "access": "read" },
-      { "group": "ranking", "version": 1, "access": "read" },
-      { "group": "participants", "version": 1, "access": "read", "implied_by": ["competition-plan", "scoresheet"] }
-    ]
-  }
+  "needs": {
+    "formats": ["TEAM_SETS"],
+    "functions": ["release", "lineup", "live-arrows", "official-sections", "penalties"]
+  },
+  "granted": ["release", "lineup", "official-sections", "penalties"]
 }

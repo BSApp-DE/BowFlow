@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/set-result.schema.json",
+  "title": "Satz-Ergebnisse je Schusszettel (nur lesen)",
+  "description": "Ergebnis im Satzsystem (TEAM_SETS, INDIVIDUAL_SETS): je Satz Ringsumme und Satzpunkte, dazu Summe, Zustand und Ausgang.",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "sets",
+    "set_points_total",
+    "status",
+    "outcome"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "sets": {
+      "type": "array",
+      "description": "Ein Eintrag je gewertetem Satz, Ringsumme nach Abzug der Strafpunkte.",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "common.schema.json#/$defs/SectionRingSum"
+          }
+        ],
+        "required": [
+          "set_points"
+        ],
+        "properties": {
+          "section_number": true,
+          "ring_sum": true,
+          "set_points": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "set_points_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "OPEN",
+        "SHOOT_OFF",
+        "DECIDED"
+      ],
+      "description": "OPEN: läuft noch. SHOOT_OFF: Gleichstand, der Sieger des Stechens fehlt. DECIDED: entschieden."
+    },
+    "outcome": {
+      "enum": [
+        "WIN",
+        "DRAW",
+        "LOSS",
+        null
+      ],
+      "description": "Ausgang aus Sicht dieses Schusszettels; null, solange status nicht DECIDED ist."
+    },
+    "match_points": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Matchpunkte (Liga: 2 / 1 / 0), sobald entschieden. Fehlt bei Meisterschaften."
+    }
+  }
+}

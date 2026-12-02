@@ -1,4 +1,4 @@
 {
-  "code": "GROUP_NOT_GRANTED",
-  "message": "Die Gruppe 'scoresheet' ist für diese App nicht gewährt."
+  "code": "FORBIDDEN",
+  "message": "Die Funktion 'lineup' ist dieser App nicht gewährt."
 }

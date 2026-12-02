@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Prüft die BowFlow-Spezifikation auf innere Konsistenz (Kern und alle Gruppen).
+"""Prüft die BowFlow-Spezifikation auf innere Konsistenz.
 
 Geprüft werden:
   1. Alle JSON Schemas (Meta-Schema) und ihre $ref-Auflösung
-  2. Alle Beispiele gegen das in examples/index.yaml genannte Schema ("core:" verweist auf ein Kern-Schema)
-  3. OpenAPI-Dateien gegen die OpenAPI-3.1-Spezifikation
-  4. Je Gruppe: group.yaml passt zu Schemas, Snapshot, OpenAPI (Pfade, Methoden), README (Benachrichtigungs-Typen)
-     und zur Übersicht in core/docs/02-gruppen.md; Voraussetzungen ohne Schleifen
+  2. Alle Beispiele gegen das in core/examples/index.yaml genannte Schema
+  3. Die OpenAPI gegen die OpenAPI-3.1-Spezifikation, und dass sie aktuell aus core/spec.yaml erzeugt ist
+  4. core/spec.yaml: Formate und Funktionen stimmen mit den Schemas überein, jedes Objekt hat Schema, Pfad und
+     Methoden in der OpenAPI, der Snapshot hat ein Feld je Objekt, die Doku nennt Pfade, Funktionen und Typen
   5. Interne Markdown-Links zeigen auf vorhandene Dateien
 
 Aufruf:  python tools/validate.py     (Abhängigkeiten: jsonschema, pyyaml, openapi-spec-validator)
@@ -23,8 +23,9 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parent.parent
+CORE = ROOT / "core"
+sys.path.insert(0, str(ROOT))
 errors: list[str] = []
-units = [ROOT / "core"] + sorted((ROOT / "groups").glob("*/"))  # Kern und Gruppen
 
 
 def fail(msg: str) -> None:
@@ -37,192 +38,169 @@ def section(title: str) -> None:
 
 
 def rel(p: Path) -> str:
-    return str(p.relative_to(ROOT))
+    return p.relative_to(ROOT).as_posix()
+
+
+def read(p: Path) -> str:
+    return p.read_text(encoding="utf-8")
 
 
 # --- 1. Schemas -----------------------------------------------------------------------------
 section("Schemas")
-schemas: dict[Path, dict] = {}
+schemas: dict[str, dict] = {}
 resources = []
-for unit in units:
-    for f in sorted((unit / "schemas").glob("*.schema.json")):
-        s = json.loads(f.read_text())
-        try:
-            Draft202012Validator.check_schema(s)
-        except Exception as e:  # noqa: BLE001
-            fail(f"{rel(f)}: {e}")
-            continue
-        schemas[f] = s
-        resources.append((s["$id"], Resource.from_contents(s)))
+for f in sorted((CORE / "schemas").glob("*.schema.json")):
+    s = json.loads(read(f))
+    try:
+        Draft202012Validator.check_schema(s)
+    except Exception as e:  # noqa: BLE001
+        fail(f"{rel(f)}: {e}")
+        continue
+    if not s.get("$id", "").endswith("/core/schemas/" + f.name):
+        fail(f"{rel(f)}: $id passt nicht zum Dateinamen")
+    schemas[f.name] = s
+    resources.append((s["$id"], Resource.from_contents(s)))
 registry = Registry().with_resources(resources)
+for name, s in schemas.items():
+    for ref in re.findall(r'"\$ref": "([^"#]+)', json.dumps(s)):
+        if ref not in schemas:
+            fail(f"core/schemas/{name}: $ref auf unbekannte Datei {ref}")
 print(f"  {len(schemas)} Schemas gültig")
+
+
+def validate(instance, ref: str) -> list[str]:
+    fname, _, frag = ref.partition("#")
+    if fname not in schemas:
+        return [f"unbekanntes Schema {fname}"]
+    v = Draft202012Validator({"$ref": schemas[fname]["$id"] + ("#" + frag if frag else "")}, registry=registry)
+    return [f"{'/'.join(map(str, e.absolute_path)) or '<root>'}: {e.message}" for e in v.iter_errors(instance)]
+
 
 # --- 2. Beispiele ---------------------------------------------------------------------------
 section("Beispiele")
-count = 0
-for unit in units:
-    idx_path = unit / "examples/index.yaml"
-    if not idx_path.exists():
+examples: dict[str, object] = {}
+listed = set()
+for entry in yaml.safe_load(read(CORE / "examples/index.yaml")):
+    f, ref = entry["file"], entry["schema"]
+    listed.add(f)
+    path = CORE / "examples" / f
+    if not path.exists():
+        fail(f"core/examples: Beispiel fehlt: {f}")
         continue
-    listed = set()
-    for entry in yaml.safe_load(idx_path.read_text()):
-        f, ref = entry["file"], entry["schema"]
-        listed.add(f)
-        path = unit / "examples" / f
-        if not path.exists():
-            fail(f"{rel(unit)}: Beispiel fehlt: {f}")
-            continue
-        fname, _, frag = ref.partition("#")
-        sdir = ROOT / "core" if fname.startswith("core:") else unit
-        sfile = sdir / "schemas" / fname.removeprefix("core:")
-        if sfile not in schemas:
-            fail(f"{rel(path)}: unbekanntes Schema {fname}")
-            continue
-        sch = {"$ref": schemas[sfile]["$id"] + ("#" + frag if frag else "")}
-        for err in Draft202012Validator(sch, registry=registry).iter_errors(json.loads(path.read_text())):
-            fail(f"{rel(path)}: {'/'.join(map(str, err.absolute_path)) or '<root>'}: {err.message}")
-        count += 1
-    for p in (unit / "examples").glob("*.json"):
-        if p.name not in listed:
-            fail(f"{rel(p)}: nicht in index.yaml")
-print(f"  {count} Beispiele geprüft")
+    examples[f] = json.loads(read(path))
+    for err in validate(examples[f], ref):
+        fail(f"{rel(path)}: {err}")
+for p in (CORE / "examples").glob("*.json"):
+    if p.name not in listed:
+        fail(f"{rel(p)}: nicht in index.yaml")
+print(f"  {len(listed)} Beispiele geprüft")
 
 # --- 3. OpenAPI -----------------------------------------------------------------------------
 section("OpenAPI")
-openapis: dict[Path, dict] = {}
+api_file = CORE / "api/openapi.yaml"
+openapi = yaml.safe_load(read(api_file))
 try:
-    from openapi_spec_validator import validate
+    from openapi_spec_validator import validate as validate_openapi
     from openapi_spec_validator.readers import read_from_filename
 
-    have_validator = True
+    spec_dict, base_uri = read_from_filename(str(api_file))
+    validate_openapi(spec_dict, base_uri=base_uri)
+    print(f"  {rel(api_file)} ok")
 except ImportError:
-    have_validator = False
-    print("  übersprungen (openapi-spec-validator nicht installiert)")
-for unit in units:
-    f = unit / "api/openapi.yaml"
-    if not f.exists():
-        continue
-    openapis[unit] = yaml.safe_load(f.read_text())
-    if have_validator:
-        try:
-            spec, base_uri = read_from_filename(str(f))
-            validate(spec, base_uri=base_uri)
-            print(f"  {rel(f)} ok")
-        except Exception as e:  # noqa: BLE001
-            fail(f"{rel(f)}: {str(e)[:300]}")
+    print("  Prüfung gegen OpenAPI 3.1 übersprungen (openapi-spec-validator nicht installiert)")
+except Exception as e:  # noqa: BLE001
+    fail(f"{rel(api_file)}: {str(e)[:300]}")
+from tools.make_openapi import build  # noqa: E402
 
-# --- 4. Gruppen -----------------------------------------------------------------------------
-section("Gruppen")
-groups: dict[str, dict] = {}
-for unit in units[1:]:
-    mpath = unit / "group.yaml"
-    if not mpath.exists():
-        fail(f"{rel(unit)}: group.yaml fehlt")
-        continue
-    groups[unit.name] = yaml.safe_load(mpath.read_text())
-overview = (ROOT / "core/docs/02-gruppen.md").read_text()
-rows = {}
-for line in overview.splitlines():
-    cols = [c.strip() for c in line.strip().strip("|").split("|")]
-    m = re.match(r"\[`([a-z0-9-]+)`\]", cols[0]) if line.startswith("| [`") else None
-    if m and len(cols) >= 3:
-        rows[m.group(1)] = set(re.findall(r"`([a-z0-9-]+)`", cols[2]))
-for unit in units[1:]:
-    g = groups.get(unit.name)
-    if g is None:
-        continue
-    name = g["group"]
-    if name != unit.name:
-        fail(f"{rel(unit / 'group.yaml')}: group '{name}' passt nicht zum Ordner {unit.name}")
-    if name == "core":
-        fail(f"{name}: der Name core ist für den Katalog reserviert")
-    if not isinstance(g.get("version"), int) or g["version"] < 1:
-        fail(f"{name}: version muss eine ganze Zahl ab 1 sein")
-    requires = g.get("requires", [])
-    for dep in requires:
-        if dep not in groups:
-            fail(f"{name}: requires nennt unbekannte Gruppe {dep}")
-    if name in rows:
-        if rows[name] != set(requires):
-            fail(f"{name}: Voraussetzungen in core/docs/02-gruppen.md ({sorted(rows[name])}) weichen von group.yaml ab ({sorted(requires)})")
+if build() != openapi:
+    fail(f"{rel(api_file)} ist nicht aktuell: python tools/make_openapi.py ausführen")
+
+# --- 4. spec.yaml ---------------------------------------------------------------------------
+section("Formate, Funktionen, Objekte")
+spec = yaml.safe_load(read(CORE / "spec.yaml"))
+common = schemas["common.schema.json"]["$defs"]
+formats = [f["name"] for f in spec["formats"]]
+functions = [f["name"] for f in spec["functions"]]
+objects = {o["name"]: o for o in spec["objects"]}
+docs_formats = read(CORE / "docs/02-formate-und-funktionen.md")
+docs_objects = read(CORE / "docs/03-objekte.md")
+
+if len(set(formats)) != len(formats) or len(set(functions)) != len(functions) or len(objects) != len(spec["objects"]):
+    fail("core/spec.yaml: Namen von Formaten, Funktionen oder Objekten doppelt")
+if set(common["Format"]["enum"]) != set(formats):
+    fail(f"common.schema.json Format {common['Format']['enum']} weicht von core/spec.yaml ab {formats}")
+for f in formats:
+    if f"`{f}`" not in docs_formats:
+        fail(f"Format {f} fehlt in core/docs/02-formate-und-funktionen.md")
+for fn in spec["functions"]:
+    if not re.fullmatch(common["Function"]["pattern"], fn["name"]):
+        fail(f"Funktion {fn['name']}: Name passt nicht zum Muster")
+    fs = fn["formats"]
+    if fs != "all" and not set(fs) <= set(formats):
+        fail(f"Funktion {fn['name']}: unbekannte Formate {sorted(set(fs) - set(formats))}")
+    if not any(o.get("function") == fn["name"] for o in spec["objects"]):
+        fail(f"Funktion {fn['name']}: kein Objekt wird mit ihr geschrieben")
+    if f"`{fn['name']}`" not in docs_formats:
+        fail(f"Funktion {fn['name']} fehlt in core/docs/02-formate-und-funktionen.md")
+
+paths = openapi.get("paths", {})
+types: set[str] = set()
+for name, obj in objects.items():
+    if obj["schema"] not in schemas:
+        fail(f"Objekt {name}: Schema {obj['schema']} fehlt")
+    fn = obj.get("function")
+    if fn is not None and fn not in functions:
+        fail(f"Objekt {name}: unbekannte Funktion {fn}")
+    if obj.get("deletable") and not fn:
+        fail(f"Objekt {name}: deletable ohne function")
+    ops = paths.get("/events/{event_id}" + obj["path"])
+    if ops is None:
+        fail(f"Objekt {name}: Pfad {obj['path']} fehlt in der OpenAPI")
     else:
-        fail(f"{name}: fehlt in der Übersicht in core/docs/02-gruppen.md")
-    paths = openapis.get(unit, {}).get("paths", {})
-    docs = (unit / "README.md").read_text() if (unit / "README.md").exists() else ""
-    if not docs:
-        fail(f"{name}: README.md fehlt")
-    types = set()
-    for obj in g["objects"]:
-        oname = obj["name"]
-        if unit / "schemas" / obj["schema"] not in schemas:
-            fail(f"{name}/{oname}: Schema {obj['schema']} fehlt")
-        ops = paths.get("/events/{event_id}" + obj["path"])
-        if ops is None:
-            fail(f"{name}/{oname}: Pfad {obj['path']} fehlt in der OpenAPI")
-            continue
-        want = {"get"} | ({"put"} if obj["access"] == "read_write" else set()) | ({"delete"} if obj.get("deletable") else set())
+        want = {"get"} | ({"put"} if fn else set()) | ({"delete"} if obj.get("deletable") else set())
         have = set(ops) - {"parameters"}
         if want != have:
-            fail(f"{name}/{oname}: Methoden {sorted(have)} statt {sorted(want)}")
-        if obj["access"] not in ("read", "read_write"):
-            fail(f"{name}/{oname}: access ungültig")
-        types.add(f"{oname}.updated")
-        if obj.get("deletable"):
-            types.add(f"{oname}.deleted")
-    snap = g["snapshot"]
-    if f"/events/{{event_id}}/groups/{name}/snapshot" not in paths:
-        fail(f"{name}: Snapshot-Pfad /events/{{event_id}}/groups/{name}/snapshot fehlt in der OpenAPI")
-    sfile = unit / "schemas" / snap["schema"]
-    if sfile not in schemas:
-        fail(f"{name}: Snapshot-Schema {snap['schema']} fehlt")
-    else:
-        props = schemas[sfile].get("properties", {})
-        if "sequence" not in props:
-            fail(f"{name}: Snapshot enthält kein Feld sequence")
-        expected = {"sequence"}
-        for obj in g["objects"]:
-            key = obj["name"] + ("s" if "{" in obj["path"] else "")
-            expected.add(key)
-            if key not in props:
-                fail(f"{name}: Snapshot enthält kein Feld {key} für das Objekt {obj['name']}")
-        for extra in sorted(set(props) - expected):
-            fail(f"{name}: Snapshot enthält das unbekannte Feld {extra}")
-    for t in sorted(types):
-        if f"`{t}`" not in docs:
-            fail(f"{name}: Typ {t} fehlt in der README")
-    # Beispiele für Benachrichtigungen: richtige Gruppe, erlaubter Typ
-    for ex in (unit / "examples").glob("notification-*.json"):
-        note = json.loads(ex.read_text())
-        if note["group"] != name:
-            fail(f"{rel(ex)}: group {note['group']} statt {name}")
-        if note["type"] not in types:
-            fail(f"{rel(ex)}: Typ {note['type']} ist in der Gruppe nicht definiert")
-    # Template-Schlüssel stehen in der Doku
-    for key, placeholders in g.get("link_templates", {}).items():
-        if f"`{key}`" not in docs:
-            fail(f"{name}: link_templates-Schlüssel {key} fehlt in der README")
-        for ph in placeholders:
-            if "{" + ph + "}" not in docs:
-                fail(f"{name}: Platzhalter {{{ph}}} fehlt in der README")
-    # Schemas verweisen nur auf eigene Gruppe, Kern und Voraussetzungen
-    for f in sorted((unit / "schemas").glob("*.schema.json")):
-        for ref in re.findall(r'"\$ref": "([^"]+)"', f.read_text()):
-            m = re.match(r"\.\./\.\./([a-z0-9-]+)/schemas/", ref)
-            if m and m.group(1) != name and m.group(1) not in requires:
-                fail(f"{rel(f)}: verweist auf Gruppe {m.group(1)}, die nicht in requires steht")
-    print(f"  {name}@{g['version']}: {len(g['objects'])} Objekte, {len(types)} Typen, requires {requires or '-'}")
-# Keine Abhängigkeitsschleifen
-def has_cycle(n: str, seen: tuple = ()) -> bool:
-    return n in seen or any(has_cycle(d, seen + (n,)) for d in groups.get(n, {}).get("requires", []) if d in groups)
-for n in groups:
-    if has_cycle(n):
-        fail(f"{n}: Abhängigkeitsschleife in requires")
+            fail(f"Objekt {name}: Methoden {sorted(have)} statt {sorted(want)}")
+    if f"`{obj['path']}`" not in docs_objects:
+        fail(f"Objekt {name}: Pfad {obj['path']} fehlt in core/docs/03-objekte.md")
+    if f"`{name}`" not in docs_objects:
+        fail(f"Objekt {name}: Name fehlt in core/docs/03-objekte.md")
+    types.add(f"{name}.updated")
+    if obj.get("deletable"):
+        types.add(f"{name}.deleted")
+
+snap_props = set(schemas["snapshot.schema.json"]["properties"])
+keys = spec["snapshot_keys"]
+if set(keys) != set(objects):
+    fail(f"core/spec.yaml: snapshot_keys passt nicht zu den Objekten ({sorted(set(keys) ^ set(objects))})")
+expected = {"sequence", "needs", "granted"} | set(keys.values())
+if snap_props != expected:
+    fail(f"snapshot.schema.json: Felder weichen ab ({sorted(snap_props ^ expected)})")
+for name, key in keys.items():
+    prop = schemas["snapshot.schema.json"]["properties"].get(key, {})
+    is_list = "{" in objects.get(name, {}).get("path", "")
+    target = (prop.get("items") or {}).get("$ref") if is_list else prop.get("$ref")
+    if target != objects.get(name, {}).get("schema"):
+        fail(f"snapshot.schema.json: Feld {key} verweist nicht auf {objects.get(name, {}).get('schema')}")
+
+for f, ex in examples.items():
+    if f.startswith("notification-") and ex.get("type") not in types:
+        fail(f"core/examples/{f}: Typ {ex.get('type')} gehört zu keinem Objekt")
+snap = examples.get("snapshot.json", {})
+if snap and not set(snap.get("granted", [])) <= set(snap.get("needs", {}).get("functions", [])):
+    fail("core/examples/snapshot.json: granted ist keine Teilmenge von needs.functions")
+for key, placeholders in spec["link_templates"].items():
+    if f"`{key}`" not in docs_objects or any("{" + p + "}" not in docs_objects for p in placeholders):
+        fail(f"Link-Vorlage {key} oder ihre Platzhalter fehlen in core/docs/03-objekte.md")
+print(f"  {len(formats)} Formate, {len(functions)} Funktionen, {len(objects)} Objekte, {len(types)} Benachrichtigungs-Typen")
 
 # --- 5. Markdown-Links -----------------------------------------------------------------------
 section("Markdown-Links")
 checked = 0
 for md in ROOT.rglob("*.md"):
-    for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", md.read_text()):
+    if any(part.startswith(".") or part in ("node_modules", "_site") for part in md.relative_to(ROOT).parts):
+        continue
+    for m in re.finditer(r"\]\(([^)#\s]+)(#[^)]*)?\)", read(md)):
         target = m.group(1)
         if re.match(r"[a-z]+:", target):
             continue

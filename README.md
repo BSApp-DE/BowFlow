@@ -4,37 +4,30 @@ Offene Schnittstellen-Definition, über die Apps bei Bogensport-Wettkämpfen Dat
 
 Status: Entwurf 1.0. Arbeitstitel „BowFlow".
 
-Online lesen: **<https://bsapp-de.github.io/BowFlow/>** mit [Dokumentation](https://bsapp-de.github.io/BowFlow/doku/) und API-Referenz (Kern und je Gruppe).
+Online lesen: **<https://bsapp-de.github.io/BowFlow/>** mit [Dokumentation](https://bsapp-de.github.io/BowFlow/doku/) und API-Referenz.
 
-Eine Implementierung lässt sich mit `python tools/check.py` auf Konformität prüfen, siehe [Implementierungen prüfen](core/docs/07-pruefung.md).
+Eine Implementierung lässt sich mit `python tools/check.py` auf Konformität prüfen, siehe [Implementierungen prüfen](core/docs/08-pruefung.md).
 
-## Aufbau: Kern und Gruppen
+## Aufbau: vier Begriffe
 
-Die Spezifikation besteht aus einem **Kern** und **Gruppen**.
+| Begriff | Bedeutung |
+|---|---|
+| **Wettkampf** | Ein Wettkampftag mit genau einer Verwaltungs-App. |
+| **Objekt** | Geteilte Daten: Wettkampfplan, Meldung, Abschnitte mit Pfeilwerten, Ergebnisse, Rangliste. |
+| **Format** | Die Art eines Schusszettels: `TEAM_SETS` (Liga), `INDIVIDUAL_ENDS` (Einzel, Ringsumme), `INDIVIDUAL_SETS` (Einzel, Satzsystem). Die Maße (Schützen, Abschnitte, Pfeile) stehen am Schusszettel. |
+| **Funktion** | Eine Aufgabe, die eine verbundene App übernimmt, zum Beispiel „Meldung erfassen“. Was keine App übernimmt, erledigt die Verwaltungs-App. |
 
-- Der **Kern** legt fest, *wie* Apps kommunizieren: Beitritt, Katalog, Token, Abruf, optionale Webhooks, Konventionen. Er gilt für jede Wettkampfart.
-- Eine **Gruppe** bündelt Objekte, die fachlich zusammengehören, mit Schemas, Pfaden, Zugriffsarten und Regeln, zum Beispiel `scoresheet` (Meldung, Pfeilwerte je Abschnitt), `competition-plan`, `results-sets` oder `ranking`.
+Es gibt keine Wettkampftypen wie „Liga“ oder „Meisterschaft“ im Protokoll. Beim Beitritt nennt die Verwaltungs-App den Bedarf des Wettkampfs (Formate und Funktionen), die App nennt, was sie kann. Die App entscheidet, ob sie lauffähig ist. Labels des Gremiums zeigen Veranstaltern, welche Apps zusammenpassen.
 
-Es gibt keine Wettkampftypen wie „Liga“ oder „Meisterschaft“ im Protokoll. Ein Wettkampf ist die Menge der Gruppen, die seine Verwaltungs-App anbietet. Ein Schusszettel mit Pfeilwerten ist in jeder Wettkampfart gleich und steht deshalb in genau einer Gruppe, die alle nutzen. Beim Beitritt tauschen die Apps aus, welche Gruppen sie anbieten und brauchen. So zeigt sich sofort, ob alles, nur Teile oder nichts funktioniert.
-
-| Gruppe | Inhalt | Voraussetzt |
-|---|---|---|
-| [`participants`](groups/participants/README.md) | Mannschaften und Schützen | – |
-| [`competition-plan`](groups/competition-plan/README.md) | Wettkampfplan, Freigabe-Stand | `participants` |
-| [`scoresheet`](groups/scoresheet/README.md) | Meldung, vorläufige und offizielle Abschnitte | `competition-plan`, `participants` |
-| [`results-sets`](groups/results-sets/README.md) | Ergebnisse im Satzsystem | `scoresheet` |
-| [`ranking`](groups/ranking/README.md) | Rangliste | – |
-| [`knockout`](groups/knockout/README.md) | K.-o.-Runde: Stechen | `scoresheet`, `results-sets` |
-
-Gestartet wird mit der Liga, weil es dort schon umfangreiche Software gibt, die miteinander kommunizieren soll ([Liga im Überblick](docs/00-liga-konzept.md)). Meisterschaften nutzen dieselben Gruppen und ergänzen wenige neue, siehe [Liga und Meisterschaft](docs/04-liga-und-meisterschaft.md).
+Gestartet wird mit der Liga, weil es dort schon umfangreiche Software gibt, die miteinander kommunizieren soll ([Liga im Überblick](docs/00-liga-konzept.md)). Meisterschaften nutzen dieselben Objekte mit anderen Formaten, siehe [Liga und Meisterschaft](docs/04-liga-und-meisterschaft.md).
 
 ## Kernidee
 
-1. Bei jedem Wettkampf gibt es eine **Verwaltungs-App** (bei der Liga: die Liga App) und beliebig viele **verbundene Apps**.
+1. Bei jedem Wettkampf gibt es eine **Verwaltungs-App** (bei der Liga: die Liga App) und beliebig viele **verbundene Apps**. Mit der Verwaltungs-App allein lässt sich jeder Wettkampf durchführen, verbundene Apps sind Erweiterungen.
 2. Die Apps reden **nie direkt miteinander**, sondern nur mit der Verwaltungs-App. Sie speichert alle geteilten Objekte.
-3. Eine verbundene App tritt mit einem 6-stelligen Code bei, meldet die **Gruppen**, die sie braucht, und bekommt ein Token sowie den **Katalog**: was der Wettkampf anbietet und was sie davon benutzen darf. Dann entscheidet die App selbst, ob sie mit allem, einem Teil oder gar nicht arbeitet.
-4. Pro Gruppe ist festgelegt, welche Objekte verbundene Apps nur **lesen** oder auch **schreiben** dürfen. Es gilt der letzte Schreibzugriff.
-5. **Ereignisse sind optional.** Eine App kann Änderungen per **Webhook** bekommen. Sie kann auch nur dann abrufen (Snapshot je Gruppe) und schreiben, wenn ein Nutzer es in der App auslöst.
+3. Eine verbundene App tritt mit einem 6-stelligen Code bei, meldet ihre **Formate** und **Funktionen** und bekommt ein Token, den **Bedarf** des Wettkampfs und die gewährten Funktionen. Dann entscheidet sie selbst, ob sie lauffähig ist.
+4. **Lesen** darf jede verbundene App alles, **schreiben** nur die Objekte ihrer Funktionen. Es gilt der letzte Schreibzugriff.
+5. **Ereignisse sind optional.** Eine App kann Änderungen per **Webhook** bekommen oder einfach den Snapshot abrufen, wenn ein Nutzer es auslöst.
 6. Nur die Verwaltungs-App rechnet. Verbundene Apps erfassen und zeigen an.
 
 ```mermaid
@@ -42,7 +35,7 @@ flowchart LR
     S["Scoring App<br/>(Schusszettel, Kampfrichter)"]
     P["Spotter App<br/>(Pfeile live, Displays)"]
     E["Export-Dienst<br/>(ohne Webhook)"]
-    L[("Verwaltungs-App<br/>bietet Gruppen an<br/>speichert alle Objekte<br/>rechnet Ergebnisse")]
+    L[("Verwaltungs-App<br/>speichert alle Objekte<br/>rechnet Ergebnisse<br/>erledigt alles Übrige")]
     S -- "schreibt Freigabe, Meldung,<br/>offizielle Abschnitte" --> L
     P -- "schreibt vorläufige Pfeile" --> L
     L -- "Webhook: geändertes Objekt" --> S
@@ -54,14 +47,14 @@ flowchart LR
 
 | Ordner / Datei | Inhalt |
 |---|---|
-| [core/docs/](core/docs/01-konzept.md) | Kern: [Konzept](core/docs/01-konzept.md), [Gruppen und Katalog](core/docs/02-gruppen.md), [Beitritt](core/docs/03-beitritt.md), [Zustellung](core/docs/04-zustellung.md), [Konventionen](core/docs/05-konventionen.md), [Entscheidungen](core/docs/06-entscheidungen.md) |
-| [core/schemas/](core/schemas/), [core/api/openapi.yaml](core/api/openapi.yaml), [core/examples/](core/examples/) | Kern: Schemas, OpenAPI (Beitritt, Katalog, Webhook), Beispiele |
-| [groups/](groups/) | Je Gruppe: README, `group.yaml`, Schemas, OpenAPI, Beispiele |
+| [core/docs/](core/docs/01-konzept.md) | Kern: [Schnellstart](core/docs/00-schnellstart.md), [Konzept](core/docs/01-konzept.md), [Formate und Funktionen](core/docs/02-formate-und-funktionen.md), [Objekte](core/docs/03-objekte.md), [Beitritt](core/docs/04-beitritt.md), [Zustellung](core/docs/05-zustellung.md), [Konventionen](core/docs/06-konventionen.md), [Entscheidungen](core/docs/07-entscheidungen.md), [Prüfen](core/docs/08-pruefung.md) |
+| [core/spec.yaml](core/spec.yaml) | Formate, Funktionen und Objekte, maschinenlesbar |
+| [core/schemas/](core/schemas/), [core/api/openapi.yaml](core/api/openapi.yaml), [core/examples/](core/examples/) | Schemas, OpenAPI (erzeugt aus `spec.yaml`), Beispiele |
 | [docs/](docs/00-liga-konzept.md) | Liga als Anwendungsbeispiel: Konzept, Wettkampftag, Varianten, Glossar, Liga und Meisterschaft |
-| [GOVERNANCE.md](GOVERNANCE.md) | Wie sich die Spezifikation weiterentwickelt |
-| [tools/validate.py](tools/validate.py) | Prüft Schemas, Beispiele, OpenAPI, Gruppen und Links |
+| [GOVERNANCE.md](GOVERNANCE.md) | Wie sich die Spezifikation weiterentwickelt, Labels |
+| [tools/](tools/) | `validate.py` prüft die Spezifikation, `check.py` prüft Implementierungen, `make_openapi.py` und `make_examples.py` erzeugen OpenAPI und Beispiele |
 
-Empfohlene Lesereihenfolge: Kern-Konzept, Gruppen und Katalog, Beitritt, Liga im Überblick, Wettkampftag, danach die Gruppen nach Bedarf.
+Empfohlene Lesereihenfolge: wer eine App anbinden will, beginnt mit dem [Schnellstart](core/docs/00-schnellstart.md). Sonst: Konzept, Formate und Funktionen, Objekte, Beitritt, Liga im Überblick, Wettkampftag.
 
 ## Prüfen
 

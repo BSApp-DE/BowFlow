@@ -8,7 +8,8 @@
       "required": [
         "code",
         "app",
-        "groups"
+        "formats",
+        "functions"
       ],
       "additionalProperties": false,
       "properties": {
@@ -41,22 +42,30 @@
         "webhook_url": {
           "type": "string",
           "format": "uri",
-          "description": "Optional. Ohne Webhook-Adresse bekommt die App keine Benachrichtigungen und arbeitet nur mit Abruf (Snapshot je Gruppe) und Schreibzugriffen."
+          "description": "Optional. Ohne Webhook-Adresse bekommt die App keine Benachrichtigungen und arbeitet nur mit Abruf (Snapshot) und Schreibzugriffen."
         },
         "link_templates": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Optionale URL-Vorlagen der App mit Platzhaltern in geschweiften Klammern. Welche Schlüssel und Platzhalter es gibt, legen die Gruppen fest. Schlüssel von Gruppen, die nicht gewährt werden, ignoriert die Verwaltungs-App."
+          "description": "Optionale URL-Vorlagen mit Platzhaltern in geschweiften Klammern. Bekannt: scoresheet mit {scoresheet_id}. Unbekannte Schlüssel ignoriert die Verwaltungs-App."
         },
-        "groups": {
+        "formats": {
           "type": "array",
           "uniqueItems": true,
-          "description": "Die Gruppen, die die App braucht. Leer erlaubt: die App sieht dann nur den Katalog. Jede Gruppe höchstens einmal.",
           "items": {
-            "$ref": "#/$defs/GroupRequest"
-          }
+            "$ref": "common.schema.json#/$defs/Format"
+          },
+          "description": "Formate, die die App versteht."
+        },
+        "functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Function"
+          },
+          "description": "Funktionen, die die App übernehmen möchte. Leer bei einer App, die nur liest."
         }
       }
     },
@@ -67,7 +76,8 @@
         "app_id",
         "token",
         "expires_at",
-        "catalog"
+        "needs",
+        "granted"
       ],
       "additionalProperties": false,
       "properties": {
@@ -79,7 +89,7 @@
         },
         "token": {
           "type": "string",
-          "description": "Bearer-Token; gilt bis expires_at. Trägt die gewährten Gruppen und Zugriffsarten."
+          "description": "Bearer-Token; gilt bis expires_at. Erlaubt das Lesen aller Objekte und das Schreiben der Objekte der gewährten Funktionen."
         },
         "expires_at": {
           "$ref": "common.schema.json#/$defs/Timestamp",
@@ -89,36 +99,47 @@
           "type": "string",
           "description": "Geheimnis, mit dem die Verwaltungs-App Webhooks signiert. Nur vorhanden, wenn die App eine webhook_url angegeben hat."
         },
-        "catalog": {
-          "$ref": "catalog.schema.json#/$defs/CatalogSnapshot",
-          "description": "Katalog zum Zeitpunkt des Beitritts. Die App prüft hier, ob für sie alles Nötige angeboten und gewährt wird."
+        "needs": {
+          "$ref": "#/$defs/Needs"
+        },
+        "granted": {
+          "$ref": "#/$defs/Granted"
         }
       }
     },
-    "GroupRequest": {
+    "Needs": {
       "type": "object",
       "required": [
-        "group",
-        "version",
-        "access"
+        "formats",
+        "functions"
       ],
       "additionalProperties": false,
+      "description": "Bedarf des Wettkampfs: Formate und Funktionen, die er heute nutzt. Steht beim Beitritt fest.",
       "properties": {
-        "group": {
-          "$ref": "common.schema.json#/$defs/GroupName"
+        "formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Format"
+          }
         },
-        "version": {
-          "$ref": "common.schema.json#/$defs/GroupVersion"
-        },
-        "access": {
-          "$ref": "common.schema.json#/$defs/GroupAccess"
-        },
-        "required": {
-          "type": "boolean",
-          "default": false,
-          "description": "true: Ohne diese Gruppe ist die App nicht brauchbar. Die Verwaltungs-App ignoriert das Feld; die App wertet es nach dem Beitritt selbst aus und entscheidet, ob sie weitermacht."
+        "functions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Function"
+          }
         }
       }
+    },
+    "Granted": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "common.schema.json#/$defs/Function"
+      },
+      "description": "Funktionen, die diese App übernimmt (Teilmenge von needs.functions). Was im Bedarf steht, aber hier fehlt, erledigt die Verwaltungs-App oder eine andere App."
     }
   }
 }

@@ -1,5 +1,0 @@
-# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py)
-- {file: competition-plan.json, schema: "competition-plan.schema.json"}
-- {file: event-state.json, schema: "event-state.schema.json"}
-- {file: snapshot.json, schema: "snapshot.schema.json"}
-- {file: notification-event-state.json, schema: "core:notification.schema.json"}

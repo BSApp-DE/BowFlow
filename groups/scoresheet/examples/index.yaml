@@ -1,7 +1,0 @@
-# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py)
-- {file: lineup.json, schema: "lineup.schema.json"}
-- {file: provisional-section.json, schema: "provisional-section.schema.json"}
-- {file: official-section.json, schema: "official-section.schema.json"}
-- {file: snapshot.json, schema: "snapshot.schema.json"}
-- {file: notification-official-section.json, schema: "core:notification.schema.json"}
-- {file: notification-lineup-deleted.json, schema: "core:notification.schema.json"}

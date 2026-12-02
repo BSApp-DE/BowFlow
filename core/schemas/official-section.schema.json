@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/official-section.schema.json",
+  "title": "Offizieller Abschnitt (lesen und schreiben, Funktion official-sections)",
+  "description": "Muss vollständig sein: genau athletes Schützen mit je arrows_per_athlete Pfeilen (Maße am Schusszettel), sonst 422 VALIDATION_FAILED. Ein nicht geschossener Pfeil ist M.",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "section_number",
+    "athletes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "section_number": {
+      "$ref": "common.schema.json#/$defs/SectionNumber"
+    },
+    "athletes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "athlete_id",
+          "arrows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "athlete_id": {
+            "$ref": "common.schema.json#/$defs/Id",
+            "description": "Schütze aus der Meldung (Mannschaft) bzw. dem Wettkampfplan (Einzel)."
+          },
+          "arrows": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "common.schema.json#/$defs/ArrowValue"
+            },
+            "description": "Pfeile des Schützen, absteigend: X, 10, 9 … 1, M."
+          }
+        }
+      }
+    }
+  }
+}

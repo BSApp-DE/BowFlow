@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://spec.bowflow.example/core/schemas/common.schema.json",
-  "title": "Gemeinsame Typen des Kerns",
+  "title": "Gemeinsame Typen",
   "$defs": {
     "Id": {
       "type": "string",
@@ -12,29 +12,132 @@
     "SnapshotSequence": {
       "type": "integer",
       "minimum": 0,
-      "description": "Höchste Laufnummer, die für diese App und diese Gruppe zum Zeitpunkt des Snapshots vergeben wurde, auch wenn die Benachrichtigung noch wartet. Wartende Benachrichtigungen dieser Gruppe bis zu dieser Nummer werden verworfen."
+      "description": "Höchste Laufnummer, die für diese App zum Zeitpunkt des Snapshots vergeben wurde, auch wenn die Benachrichtigung noch wartet. Wartende Benachrichtigungen bis zu dieser Nummer werden verworfen."
     },
     "Timestamp": {
       "type": "string",
       "format": "date-time",
       "description": "ISO 8601 mit Zeitzone."
     },
-    "GroupName": {
+    "Format": {
+      "enum": [
+        "TEAM_SETS",
+        "INDIVIDUAL_ENDS",
+        "INDIVIDUAL_SETS"
+      ],
+      "description": "Art eines Schusszettels. TEAM_SETS: Mannschaft, Satzsystem (Liga). INDIVIDUAL_ENDS: Einzel, Ringsumme (geplant). INDIVIDUAL_SETS: Einzel, Satzsystem (geplant)."
+    },
+    "Function": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*$",
-      "description": "Name einer Gruppe, z. B. scoresheet. Die Gruppe `core` ist reserviert für den Katalog."
+      "description": "Funktion, die eine verbundene App übernimmt: release, lineup, live-arrows, official-sections, penalties, shoot-off. Unbekannte Funktionen ignorieren Empfänger."
     },
-    "GroupVersion": {
+    "Bib": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8,
+      "description": "Startnummer zur Anzeige und Eingabe, nicht zur technischen Zuordnung (dafür die id). Liga: laufende Nummer im Team (\"1\", \"2\"), Meisterschaft: Scheibe und Position (\"12A\")."
+    },
+    "Team": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "description": "Mannschaft (Liga) oder Verein (Meisterschaft)."
+    },
+    "Athlete": {
+      "type": "object",
+      "required": [
+        "id",
+        "bib",
+        "first_name",
+        "last_name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "bib": {
+          "$ref": "#/$defs/Bib"
+        },
+        "first_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "team": {
+          "$ref": "#/$defs/Team",
+          "description": "Verein des Schützen (optional)."
+        }
+      },
+      "description": "Schütze als Besitzer eines Einzel-Schusszettels (Formate INDIVIDUAL_*)."
+    },
+    "SlotNumber": {
       "type": "integer",
       "minimum": 1,
-      "description": "Hauptversion einer Gruppe. Innerhalb einer Version sind nur additive Änderungen erlaubt."
+      "description": "Nummer des Slots (Zeitslot) im Wettkampfplan: Liga ein Match, Quali ein Durchgang, KO eine Runde."
     },
-    "GroupAccess": {
+    "TargetNumber": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "SlotState": {
       "enum": [
-        "read",
-        "read_write"
+        "LOCKED",
+        "ACTIVE",
+        "COMPLETED"
       ],
-      "description": "read: nur lesen. read_write: lesen und die schreibbaren Objekte der Gruppe schreiben."
+      "description": "LOCKED: noch nicht freigegeben, nur anzeigen. ACTIVE: es wird geschossen, Pfeile und Abschnitte dürfen geschrieben werden. COMPLETED: abgeschlossen, Korrekturen nur in der Verwaltungs-App."
+    },
+    "EventStateValue": {
+      "enum": [
+        "PLANNED",
+        "RUNNING",
+        "FINISHED"
+      ]
+    },
+    "SectionNumber": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Nummer des Abschnitts (Satz, Passe) im Schusszettel, ab 1."
+    },
+    "ArrowValue": {
+      "type": "string",
+      "pattern": "^([Xx]|10|[1-9]|[Mm])$",
+      "description": "Pfeilwert als Text: X (Innenzehn), 10 bis 1, M (Fehlschuss). Groß- und Kleinschreibung ist egal; Sender sollten Großbuchstaben verwenden."
+    },
+    "SectionRingSum": {
+      "type": "object",
+      "required": [
+        "section_number",
+        "ring_sum"
+      ],
+      "properties": {
+        "section_number": {
+          "$ref": "#/$defs/SectionNumber"
+        },
+        "ring_sum": {
+          "type": "integer",
+          "description": "Ringsumme des Abschnitts nach allen Abzügen.",
+          "minimum": 0
+        }
+      },
+      "description": "Ringsumme eines Abschnitts; gemeinsamer Baustein der Ergebnis-Objekte."
     }
   }
 }

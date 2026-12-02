@@ -1,0 +1,52 @@
+# Maschinenlesbare Beschreibung der Spezifikation: Formate, Funktionen, Objekte.
+# Quelle für tools/make_openapi.py (erzeugt core/api/openapi.yaml), tools/validate.py und tools/check.py.
+# Die Doku dazu steht in core/docs/02-formate-und-funktionen.md und core/docs/03-objekte.md.
+version: 1
+
+# Art eines Schusszettels. Die Maße (athletes, sections, arrows_per_athlete) stehen am Schusszettel im Wettkampfplan.
+formats:
+  - {name: TEAM_SETS,       title: "Mannschaft, Satzsystem",  owner: team,    status: draft}
+  - {name: INDIVIDUAL_ENDS, title: "Einzel, Ringsumme",       owner: athlete, status: planned}
+  - {name: INDIVIDUAL_SETS, title: "Einzel, Satzsystem",      owner: athlete, status: planned}
+
+# Aufgaben, die eine verbundene App übernehmen kann. Was keine App übernimmt, erledigt die Verwaltungs-App.
+# formats: in welchen Formaten die Funktion vorkommt (all = alle)
+functions:
+  - {name: release,           title: "Freigeben",              formats: all}
+  - {name: lineup,            title: "Meldung erfassen",       formats: [TEAM_SETS]}
+  - {name: live-arrows,       title: "Pfeile live",            formats: all}
+  - {name: official-sections, title: "Offizielle Abschnitte",  formats: all}
+  - {name: penalties,         title: "Strafpunkte",            formats: [TEAM_SETS]}
+  - {name: shoot-off,         title: "Stechen eintragen",      formats: all}
+
+# Pfade relativ zu /events/{event_id}. Lesen darf jede verbundene App alles.
+# function: wer diese Funktion übernimmt, darf das Objekt schreiben (PUT); ohne function schreibt nur die Verwaltungs-App.
+# deletable: zusätzlich DELETE mit derselben Funktion.
+objects:
+  - {name: competition_plan,    title: Wettkampfplan,           path: "/competition-plan",                                                   schema: competition-plan.schema.json}
+  - {name: event_state,         title: Freigabe-Stand,          path: "/state",                                                              schema: event-state.schema.json,         function: release}
+  - {name: roster,              title: Schützenliste,           path: "/teams/{team_id}/roster",                                             schema: roster.schema.json}
+  - {name: lineup,              title: Meldung,                 path: "/scoresheets/{scoresheet_id}/lineup",                                 schema: lineup.schema.json,              function: lineup, deletable: true}
+  - {name: provisional_section, title: Vorläufiger Abschnitt,   path: "/scoresheets/{scoresheet_id}/provisional-sections/{section_number}",  schema: provisional-section.schema.json, function: live-arrows}
+  - {name: official_section,    title: Offizieller Abschnitt,   path: "/scoresheets/{scoresheet_id}/official-sections/{section_number}",     schema: official-section.schema.json,    function: official-sections}
+  - {name: penalty,             title: Strafpunkte,             path: "/scoresheets/{scoresheet_id}/penalties/{section_number}",             schema: penalty.schema.json,             function: penalties}
+  - {name: shoot_off,           title: Stechen,                 path: "/scoresheets/{scoresheet_id}/shoot-off",                              schema: shoot-off.schema.json,           function: shoot-off, deletable: true}
+  - {name: set_result,          title: Satz-Ergebnisse,         path: "/scoresheets/{scoresheet_id}/set-result",                             schema: set-result.schema.json}
+  - {name: ranking,             title: Rangliste,               path: "/ranking",                                                            schema: ranking.schema.json}
+
+# Snapshot-Feld je Objekt: ohne Parameter im Pfad der Objektname, mit Parametern die Liste im Plural.
+snapshot_keys:
+  competition_plan: competition_plan
+  event_state: event_state
+  roster: rosters
+  lineup: lineups
+  provisional_section: provisional_sections
+  official_section: official_sections
+  penalty: penalties
+  shoot_off: shoot_offs
+  set_result: set_results
+  ranking: ranking
+
+# Schlüssel und Platzhalter für link_templates beim Beitritt
+link_templates:
+  scoresheet: [scoresheet_id]

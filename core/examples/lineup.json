@@ -1,0 +1,26 @@
+{
+  "scoresheet_id": "ss_201",
+  "athletes": [
+    {
+      "position": 1,
+      "athlete_id": "a_102",
+      "bib": "2",
+      "first_name": "Lea",
+      "last_name": "Kaiser"
+    },
+    {
+      "position": 2,
+      "athlete_id": "a_103",
+      "bib": "3",
+      "first_name": "Murat",
+      "last_name": "Yildiz"
+    },
+    {
+      "position": 3,
+      "athlete_id": "a_105",
+      "bib": "5",
+      "first_name": "Tobias",
+      "last_name": "Ebert"
+    }
+  ]
+}

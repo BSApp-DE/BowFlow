@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/penalty.schema.json",
+  "title": "Strafpunkte (lesen und schreiben, Funktion penalties)",
+  "description": "Ringabzug für die Mannschaft in einem Abschnitt (nur TEAM_SETS, Liga). Fehlt das Objekt, gilt 0; zurücksetzen mit 0.",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "section_number",
+    "penalty_points"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "section_number": {
+      "$ref": "common.schema.json#/$defs/SectionNumber"
+    },
+    "penalty_points": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Abzug von der Ringsumme der Mannschaft im Abschnitt, höchstens die Ringsumme (sonst 422). In der Liga derzeit in Schritten von 10."
+    }
+  }
+}

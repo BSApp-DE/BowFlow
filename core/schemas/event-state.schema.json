@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/event-state.schema.json",
+  "title": "Freigabe-Stand (lesen und schreiben, Funktion release)",
+  "description": "Wird immer als Ganzes geschrieben; es gibt genau eine Stelle, die freigibt. Höchstens ein Slot ist ACTIVE. Schreibzugriffe auf Abschnitte und Strafpunkte eines Slots, der nicht ACTIVE ist, lehnt die Verwaltungs-App mit 403 OUTSIDE_TIME_WINDOW ab.",
+  "type": "object",
+  "required": [
+    "state",
+    "slot_states"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "state": {
+      "$ref": "common.schema.json#/$defs/EventStateValue"
+    },
+    "slot_states": {
+      "type": "array",
+      "description": "Ein Eintrag je Slot des Wettkampfplans.",
+      "items": {
+        "type": "object",
+        "required": [
+          "number",
+          "state"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "$ref": "common.schema.json#/$defs/SlotNumber"
+          },
+          "state": {
+            "$ref": "common.schema.json#/$defs/SlotState"
+          }
+        }
+      }
+    }
+  }
+}

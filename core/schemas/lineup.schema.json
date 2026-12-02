@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/lineup.schema.json",
+  "title": "Meldung der Schützen (lesen und schreiben, Funktion lineup)",
+  "description": "Genau so viele Schützen wie athletes am Schusszettel; gewechselt wird nicht. Maßgeblich ist athlete_id. bib und Namen dienen der Anzeige (auch für Apps ohne Schützenliste); bei Widerspruch gilt die Schützenliste.",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "athletes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "athletes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "athlete_id",
+          "bib",
+          "first_name",
+          "last_name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "position": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Schussreihenfolge."
+          },
+          "athlete_id": {
+            "$ref": "common.schema.json#/$defs/Id",
+            "description": "id des Schützen aus der Schützenliste."
+          },
+          "bib": {
+            "$ref": "common.schema.json#/$defs/Bib"
+          },
+          "first_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

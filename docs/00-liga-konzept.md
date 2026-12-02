@@ -1,10 +1,10 @@
 # Liga 0 · Konzept
 
-Die Liga ist die erste Wettkampfart, für die BowFlow beschrieben wird. Sie ist kein eigener Typ im Protokoll, sondern ein Wettkampf, dessen Verwaltungs-App (die Liga App) bestimmte [Gruppen](../core/docs/02-gruppen.md) anbietet. Die Seiten dieses Ordners beschreiben, wie die Gruppen bei einem Ligawettkampf zusammenspielen.
+Die Liga ist die erste Wettkampfart, für die BowFlow beschrieben wird. Sie ist kein eigener Typ im Protokoll, sondern ein Wettkampf, dessen Schusszettel das [Format](../core/docs/02-formate-und-funktionen.md#formate) `TEAM_SETS` haben. Die Seiten dieses Ordners beschreiben, wie die Apps bei einem Ligawettkampf zusammenspielen.
 
 | Seite | Inhalt |
 |---|---|
-| [00-liga-konzept.md](00-liga-konzept.md) | Teilnehmer, Zugriff je Gruppe, Rahmen eines Liga-Wettkampfs |
+| [00-liga-konzept.md](00-liga-konzept.md) | Teilnehmer, Funktionen, Rahmen eines Liga-Wettkampfs |
 | [01-liga-wettkampftag.md](01-liga-wettkampftag.md) | Ablauf eines Wettkampftags in Diagrammen |
 | [02-liga-varianten.md](02-liga-varianten.md) | Mit und ohne Scoring App oder Spotter App |
 | [03-glossar.md](03-glossar.md) | Begriffe |
@@ -15,35 +15,34 @@ Die Liga ist die erste Wettkampfart, für die BowFlow beschrieben wird. Sie ist 
 
 | Teilnehmer | Aufgabe bei der Liga |
 |---|---|
-| **Liga App** | Gibt es bei jedem Liga-Wettkampf. Ist die Verwaltungs-App: hält den Wettkampfplan, rechnet Ergebnisse und Rangliste, speichert alle geteilten Objekte. Beispiele: Bennu, BuLiBowApp. |
+| **Liga App** | Gibt es bei jedem Liga-Wettkampf. Ist die Verwaltungs-App: hält den Wettkampfplan, rechnet Ergebnisse und Rangliste, speichert alle geteilten Objekte. Mit ihr allein lässt sich ein Wettkampftag durchführen. Beispiele: Bennu, BuLiBowApp. |
 | **Verbundene App** | Zum Beispiel die Scoring App (digitaler Schusszettel, Kampfrichter) oder die Spotter App (Pfeile live, Displays). Beispiele: SiaScore, Fawkes. Kombi-Apps sind möglich. |
 
-## Gruppen der Liga
+## Bedarf eines Ligawettkampfs
 
-| Gruppe | Inhalt bei der Liga | Verbundene App |
-|---|---|---|
-| [`participants`](../groups/participants/README.md) | Mannschaften und Schützenlisten | lesen |
-| [`competition-plan`](../groups/competition-plan/README.md) | Wettkampfplan; Freigabe-Stand | Plan lesen, Freigabe lesen und schreiben |
-| [`scoresheet`](../groups/scoresheet/README.md) | Meldung, vorläufige und offizielle Abschnitte | lesen und schreiben |
-| [`results-sets`](../groups/results-sets/README.md) | Ringsummen, Satzpunkte, Matchpunkte | lesen (die Liga rechnet) |
-| [`ranking`](../groups/ranking/README.md) | Tabelle | lesen (die Liga rechnet) |
-| [`knockout`](../groups/knockout/README.md) | Stechen (nur im Modus `KNOCKOUT`) | lesen und schreiben |
+| Format | Funktionen |
+|---|---|
+| `TEAM_SETS` | `release`, `lineup`, `live-arrows`, `official-sections`, `penalties`; im KO-System zusätzlich `shoot-off` |
 
-Schreiben zwei Apps dasselbe Objekt, gilt der **letzte Schreibzugriff**. Welche Gruppe eine App mit welchem Zugriff anfordert, zeigt [Varianten](02-liga-varianten.md#welche-gruppen-fordert-welche-app-an).
+Welche App welche Funktion übernimmt, zeigt [Varianten](02-liga-varianten.md#welche-funktionen-ubernimmt-welche-app). Was keine App übernimmt, erledigt die Liga App. Übernehmen zwei Apps dieselbe Funktion, gilt der **letzte Schreibzugriff**.
 
 ## Wer rechnet
 
-Nur die Liga App rechnet: Ringsumme nach Strafpunkten, Satzpunkte, Matchpunkte, Rangliste. Verbundene Apps zeigen die Ergebnisse der Liga an.
+Nur die Liga App rechnet: Ringsumme nach Strafpunkten, Satzpunkte, Matchpunkte, Rangliste. Verbundene Apps zeigen die Ergebnisse an.
 
 ## Rahmen eines Liga-Wettkampfs
 
-- Ein **Match** ist ein Zeitslot, in dem 2 bis 4 Begegnungen gleichzeitig laufen, also 4, 6 oder 8 Scheiben. Match 1, dann Match 2 usw.
-- Eine **Begegnung** ergibt sich aus den Scheiben: Scheibe 1 gegen 2, 3 gegen 4, 5 gegen 6, 7 gegen 8.
-- Ein **Schusszettel** (`scoresheet`) gehört einer Mannschaft an einer Scheibe in einem Match und hat eine eigene ID.
+- Ein **Match** ist ein Zeitslot (im Plan ein `slot`), in dem 2 bis 4 Begegnungen gleichzeitig laufen, also 4, 6 oder 8 Scheiben. Match 1, dann Match 2 usw.
+- Eine **Begegnung** sind zwei Schusszettel, die sich über `opponent` gegenseitig nennen, meist Scheibe 1 gegen 2, 3 gegen 4 usw.
+- Ein **Schusszettel** gehört einer Mannschaft an einer Scheibe in einem Match und hat eine eigene ID.
 - Ein **Satz** ist ein Abschnitt des Schusszettels: 3 Schützen mit je 2 Pfeilen, 6 Pfeile pro Mannschaft. Ein Match geht über bis zu 5 Sätze.
 
-Die Spielregeln (Anzahl Sätze, Schützen, Pfeile, Punkte zum Sieg) stehen als Parameter im Wettkampfplan.
+Maße und Regeln stehen an jedem Schusszettel im Plan: `athletes: 3`, `sections: 5`, `arrows_per_athlete: 2`, `points_to_win: 6`, `shoot_off` (`false` im Liga-System, `true` im KO-System) und `opponent`.
+
+## KO-System
+
+Im KO-System ergeben sich die Paarungen erst aus den Ergebnissen. Die Liga App ergänzt den Plan im Laufe des Tages und schickt `competition_plan.updated`. Die Schusszettel haben `shoot_off = true`, dazu kommt das Stechen (Funktion `shoot-off`). Sonst läuft alles wie im Liga-System.
 
 ## Link-Vorlagen
 
-Schlüssel `scoresheet` mit dem Platzhalter `{scoresheet_id}`, definiert von der Gruppe `scoresheet`. Die Liga App druckt daraus den QR-Code auf den Schusszettel.
+Schlüssel `scoresheet` mit dem Platzhalter `{scoresheet_id}`. Die Liga App druckt daraus den QR-Code auf den Schusszettel.

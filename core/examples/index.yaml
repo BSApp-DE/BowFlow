@@ -1,7 +1,23 @@
-# Beispieldatei -> Schema (geprüft von tools/validate.py)
+# Beispieldatei -> Schema, das sie erfüllen muss (geprüft von tools/validate.py, geschrieben von tools/make_examples.py)
 - {file: join-request.json, schema: "join.schema.json#/$defs/JoinRequest"}
-- {file: join-request-poll.json, schema: "join.schema.json#/$defs/JoinRequest"}
+- {file: join-request-display.json, schema: "join.schema.json#/$defs/JoinRequest"}
 - {file: join-response.json, schema: "join.schema.json#/$defs/JoinResponse"}
-- {file: catalog.json, schema: "catalog.schema.json#/$defs/CatalogSnapshot"}
-- {file: notification-catalog.json, schema: "notification.schema.json"}
 - {file: problem.json, schema: "problem.schema.json"}
+- {file: snapshot.json, schema: "snapshot.schema.json"}
+- {file: competition-plan.json, schema: "competition-plan.schema.json"}
+- {file: event-state.json, schema: "event-state.schema.json"}
+- {file: roster.json, schema: "roster.schema.json"}
+- {file: lineup.json, schema: "lineup.schema.json"}
+- {file: provisional-section.json, schema: "provisional-section.schema.json"}
+- {file: official-section.json, schema: "official-section.schema.json"}
+- {file: penalty.json, schema: "penalty.schema.json"}
+- {file: shoot-off.json, schema: "shoot-off.schema.json"}
+- {file: set-result.json, schema: "set-result.schema.json"}
+- {file: set-result-shoot-off-pending.json, schema: "set-result.schema.json"}
+- {file: set-result-shoot-off-decided.json, schema: "set-result.schema.json"}
+- {file: ranking.json, schema: "ranking.schema.json"}
+- {file: notification-event-state.json, schema: "notification.schema.json"}
+- {file: notification-official-section.json, schema: "notification.schema.json"}
+- {file: notification-set-result.json, schema: "notification.schema.json"}
+- {file: notification-lineup-deleted.json, schema: "notification.schema.json"}
+- {file: notification-shoot-off.json, schema: "notification.schema.json"}

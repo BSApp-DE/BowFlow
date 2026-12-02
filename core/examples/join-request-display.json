@@ -1,0 +1,9 @@
+{
+  "code": "AB3K7M",
+  "app": {
+    "name": "Ergebnis-Anzeige",
+    "version": "1.0.0"
+  },
+  "formats": ["TEAM_SETS"],
+  "functions": []
+}

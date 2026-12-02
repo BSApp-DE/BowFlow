@@ -1,0 +1,893 @@
+{
+  "event": {
+    "id": "ev_42",
+    "name": "Testliga Recurve, Wettkampftag 4",
+    "date": "2026-11-29",
+    "series_name": "Testliga Recurve",
+    "season_name": "Runde 2026",
+    "location": {
+      "name": "Schützenhaus Musterstadt",
+      "street": "Schützenweg 1",
+      "postal_code": "12345",
+      "city": "Musterstadt",
+      "info": "Parkplatz hinter dem Gebäude"
+    }
+  },
+  "slots": [
+    {
+      "number": 1,
+      "scoresheets": [
+        {
+          "id": "ss_101",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_102",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_102",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_101",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_103",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_104",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_104",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_103",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_105",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_106",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_106",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_105",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_107",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_108",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_108",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_107",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scoresheets": [
+        {
+          "id": "ss_201",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_202",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_202",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_201",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_203",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_204",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_204",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_203",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_205",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_206",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_206",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_205",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_207",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_208",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_208",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_207",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "scoresheets": [
+        {
+          "id": "ss_301",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_302",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_302",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_301",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_303",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_304",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_304",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_303",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_305",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_306",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_306",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_305",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_307",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_308",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_308",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_307",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "scoresheets": [
+        {
+          "id": "ss_401",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_402",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_402",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_401",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_403",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_404",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_404",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_403",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_405",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_406",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_406",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_405",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_407",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_408",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_408",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_407",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "scoresheets": [
+        {
+          "id": "ss_501",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_502",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_502",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_501",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_503",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_504",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_504",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_503",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_505",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_506",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_506",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_505",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_507",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_508",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_508",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_507",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "scoresheets": [
+        {
+          "id": "ss_601",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_602",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_602",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_601",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_603",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_604",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_604",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_603",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_605",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_606",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_606",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_605",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_607",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_608",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        },
+        {
+          "id": "ss_608",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_607",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "scoresheets": [
+        {
+          "id": "ss_701",
+          "target_number": 1,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_702",
+          "team": {
+            "id": "t_1",
+            "name": "SV Adler Testheim 1"
+          }
+        },
+        {
+          "id": "ss_702",
+          "target_number": 2,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_701",
+          "team": {
+            "id": "t_2",
+            "name": "BSC Blauer Pfeil 2"
+          }
+        },
+        {
+          "id": "ss_703",
+          "target_number": 3,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_704",
+          "team": {
+            "id": "t_3",
+            "name": "Schützenverein Eichwald 3"
+          }
+        },
+        {
+          "id": "ss_704",
+          "target_number": 4,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_703",
+          "team": {
+            "id": "t_8",
+            "name": "Bogensportclub Weißtal 8"
+          }
+        },
+        {
+          "id": "ss_705",
+          "target_number": 5,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_706",
+          "team": {
+            "id": "t_4",
+            "name": "SC Goldener Bogen 4"
+          }
+        },
+        {
+          "id": "ss_706",
+          "target_number": 6,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_705",
+          "team": {
+            "id": "t_7",
+            "name": "SV Schwarzwald-Bogner 7"
+          }
+        },
+        {
+          "id": "ss_707",
+          "target_number": 7,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_708",
+          "team": {
+            "id": "t_5",
+            "name": "TSV Haselbach 5"
+          }
+        },
+        {
+          "id": "ss_708",
+          "target_number": 8,
+          "format": "TEAM_SETS",
+          "athletes": 3,
+          "sections": 5,
+          "arrows_per_athlete": 2,
+          "points_to_win": 6,
+          "shoot_off": false,
+          "opponent": "ss_707",
+          "team": {
+            "id": "t_6",
+            "name": "ASV Münzenberg 6"
+          }
+        }
+      ]
+    }
+  ]
+}

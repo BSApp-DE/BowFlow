@@ -1,0 +1,3609 @@
+{
+  "sequence": 119,
+  "needs": {
+    "formats": [
+      "TEAM_SETS"
+    ],
+    "functions": [
+      "release",
+      "lineup",
+      "live-arrows",
+      "official-sections",
+      "penalties"
+    ]
+  },
+  "granted": [
+    "release",
+    "lineup",
+    "official-sections",
+    "penalties"
+  ],
+  "competition_plan": {
+    "event": {
+      "id": "ev_42",
+      "name": "Testliga Recurve, Wettkampftag 4",
+      "date": "2026-11-29",
+      "series_name": "Testliga Recurve",
+      "season_name": "Runde 2026",
+      "location": {
+        "name": "Schützenhaus Musterstadt",
+        "street": "Schützenweg 1",
+        "postal_code": "12345",
+        "city": "Musterstadt",
+        "info": "Parkplatz hinter dem Gebäude"
+      }
+    },
+    "slots": [
+      {
+        "number": 1,
+        "scoresheets": [
+          {
+            "id": "ss_101",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_102",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_102",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_101",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_103",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_104",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_104",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_103",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_105",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_106",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_106",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_105",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_107",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_108",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_108",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_107",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "scoresheets": [
+          {
+            "id": "ss_201",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_202",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_202",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_201",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_203",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_204",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_204",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_203",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_205",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_206",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_206",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_205",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_207",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_208",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_208",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_207",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "scoresheets": [
+          {
+            "id": "ss_301",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_302",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_302",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_301",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_303",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_304",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_304",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_303",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_305",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_306",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_306",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_305",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_307",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_308",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_308",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_307",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "scoresheets": [
+          {
+            "id": "ss_401",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_402",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_402",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_401",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_403",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_404",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_404",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_403",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_405",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_406",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_406",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_405",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_407",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_408",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_408",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_407",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "scoresheets": [
+          {
+            "id": "ss_501",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_502",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_502",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_501",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_503",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_504",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_504",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_503",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_505",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_506",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_506",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_505",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_507",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_508",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_508",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_507",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "scoresheets": [
+          {
+            "id": "ss_601",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_602",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_602",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_601",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_603",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_604",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_604",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_603",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_605",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_606",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_606",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_605",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_607",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_608",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          },
+          {
+            "id": "ss_608",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_607",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "scoresheets": [
+          {
+            "id": "ss_701",
+            "target_number": 1,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_702",
+            "team": {
+              "id": "t_1",
+              "name": "SV Adler Testheim 1"
+            }
+          },
+          {
+            "id": "ss_702",
+            "target_number": 2,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_701",
+            "team": {
+              "id": "t_2",
+              "name": "BSC Blauer Pfeil 2"
+            }
+          },
+          {
+            "id": "ss_703",
+            "target_number": 3,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_704",
+            "team": {
+              "id": "t_3",
+              "name": "Schützenverein Eichwald 3"
+            }
+          },
+          {
+            "id": "ss_704",
+            "target_number": 4,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_703",
+            "team": {
+              "id": "t_8",
+              "name": "Bogensportclub Weißtal 8"
+            }
+          },
+          {
+            "id": "ss_705",
+            "target_number": 5,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_706",
+            "team": {
+              "id": "t_4",
+              "name": "SC Goldener Bogen 4"
+            }
+          },
+          {
+            "id": "ss_706",
+            "target_number": 6,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_705",
+            "team": {
+              "id": "t_7",
+              "name": "SV Schwarzwald-Bogner 7"
+            }
+          },
+          {
+            "id": "ss_707",
+            "target_number": 7,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_708",
+            "team": {
+              "id": "t_5",
+              "name": "TSV Haselbach 5"
+            }
+          },
+          {
+            "id": "ss_708",
+            "target_number": 8,
+            "format": "TEAM_SETS",
+            "athletes": 3,
+            "sections": 5,
+            "arrows_per_athlete": 2,
+            "points_to_win": 6,
+            "shoot_off": false,
+            "opponent": "ss_707",
+            "team": {
+              "id": "t_6",
+              "name": "ASV Münzenberg 6"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "event_state": {
+    "state": "RUNNING",
+    "slot_states": [
+      {
+        "number": 1,
+        "state": "COMPLETED"
+      },
+      {
+        "number": 2,
+        "state": "ACTIVE"
+      },
+      {
+        "number": 3,
+        "state": "LOCKED"
+      },
+      {
+        "number": 4,
+        "state": "LOCKED"
+      },
+      {
+        "number": 5,
+        "state": "LOCKED"
+      },
+      {
+        "number": 6,
+        "state": "LOCKED"
+      },
+      {
+        "number": 7,
+        "state": "LOCKED"
+      }
+    ]
+  },
+  "rosters": [
+    {
+      "team": {
+        "id": "t_1",
+        "name": "SV Adler Testheim 1"
+      },
+      "members": [
+        {
+          "id": "a_101",
+          "bib": "1",
+          "first_name": "Jonas",
+          "last_name": "Berger"
+        },
+        {
+          "id": "a_102",
+          "bib": "2",
+          "first_name": "Lea",
+          "last_name": "Kaiser"
+        },
+        {
+          "id": "a_103",
+          "bib": "3",
+          "first_name": "Murat",
+          "last_name": "Yildiz"
+        },
+        {
+          "id": "a_104",
+          "bib": "4",
+          "first_name": "Sofia",
+          "last_name": "Lenz"
+        },
+        {
+          "id": "a_105",
+          "bib": "5",
+          "first_name": "Tobias",
+          "last_name": "Ebert"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_2",
+        "name": "BSC Blauer Pfeil 2"
+      },
+      "members": [
+        {
+          "id": "a_201",
+          "bib": "1",
+          "first_name": "Anja",
+          "last_name": "Vogel"
+        },
+        {
+          "id": "a_202",
+          "bib": "2",
+          "first_name": "Ben",
+          "last_name": "Hahn"
+        },
+        {
+          "id": "a_203",
+          "bib": "3",
+          "first_name": "Carla",
+          "last_name": "Roth"
+        },
+        {
+          "id": "a_204",
+          "bib": "4",
+          "first_name": "Dennis",
+          "last_name": "Pohl"
+        },
+        {
+          "id": "a_205",
+          "bib": "5",
+          "first_name": "Elif",
+          "last_name": "Kaya"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_3",
+        "name": "Schützenverein Eichwald 3"
+      },
+      "members": [
+        {
+          "id": "a_301",
+          "bib": "1",
+          "first_name": "Frank",
+          "last_name": "Seidel"
+        },
+        {
+          "id": "a_302",
+          "bib": "2",
+          "first_name": "Greta",
+          "last_name": "Lang"
+        },
+        {
+          "id": "a_303",
+          "bib": "3",
+          "first_name": "Hannes",
+          "last_name": "Brandt"
+        },
+        {
+          "id": "a_304",
+          "bib": "4",
+          "first_name": "Ines",
+          "last_name": "Krause"
+        },
+        {
+          "id": "a_305",
+          "bib": "5",
+          "first_name": "Jörg",
+          "last_name": "Winter"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_4",
+        "name": "SC Goldener Bogen 4"
+      },
+      "members": [
+        {
+          "id": "a_401",
+          "bib": "1",
+          "first_name": "Katrin",
+          "last_name": "Beck"
+        },
+        {
+          "id": "a_402",
+          "bib": "2",
+          "first_name": "Lukas",
+          "last_name": "Fischer"
+        },
+        {
+          "id": "a_403",
+          "bib": "3",
+          "first_name": "Mia",
+          "last_name": "Schulte"
+        },
+        {
+          "id": "a_404",
+          "bib": "4",
+          "first_name": "Nils",
+          "last_name": "Arnold"
+        },
+        {
+          "id": "a_405",
+          "bib": "5",
+          "first_name": "Olga",
+          "last_name": "Petrova"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_5",
+        "name": "TSV Haselbach 5"
+      },
+      "members": [
+        {
+          "id": "a_501",
+          "bib": "1",
+          "first_name": "Uwe",
+          "last_name": "Köhler"
+        },
+        {
+          "id": "a_502",
+          "bib": "2",
+          "first_name": "Vera",
+          "last_name": "Mayer"
+        },
+        {
+          "id": "a_503",
+          "bib": "3",
+          "first_name": "Walter",
+          "last_name": "Fuchs"
+        },
+        {
+          "id": "a_504",
+          "bib": "4",
+          "first_name": "Xenia",
+          "last_name": "Scholz"
+        },
+        {
+          "id": "a_505",
+          "bib": "5",
+          "first_name": "Yannick",
+          "last_name": "Müller"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_6",
+        "name": "ASV Münzenberg 6"
+      },
+      "members": [
+        {
+          "id": "a_601",
+          "bib": "1",
+          "first_name": "Paul",
+          "last_name": "Dietrich"
+        },
+        {
+          "id": "a_602",
+          "bib": "2",
+          "first_name": "Rita",
+          "last_name": "Graf"
+        },
+        {
+          "id": "a_603",
+          "bib": "3",
+          "first_name": "Stefan",
+          "last_name": "Voss"
+        },
+        {
+          "id": "a_604",
+          "bib": "4",
+          "first_name": "Tamara",
+          "last_name": "Ott"
+        },
+        {
+          "id": "a_605",
+          "bib": "5",
+          "first_name": "Ulrich",
+          "last_name": "Sommer"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_7",
+        "name": "SV Schwarzwald-Bogner 7"
+      },
+      "members": [
+        {
+          "id": "a_701",
+          "bib": "1",
+          "first_name": "Viktor",
+          "last_name": "Haas"
+        },
+        {
+          "id": "a_702",
+          "bib": "2",
+          "first_name": "Wiebke",
+          "last_name": "Lorenz"
+        },
+        {
+          "id": "a_703",
+          "bib": "3",
+          "first_name": "Xaver",
+          "last_name": "Moser"
+        },
+        {
+          "id": "a_704",
+          "bib": "4",
+          "first_name": "Yvonne",
+          "last_name": "Thiel"
+        },
+        {
+          "id": "a_705",
+          "bib": "5",
+          "first_name": "Zoran",
+          "last_name": "Marić"
+        }
+      ]
+    },
+    {
+      "team": {
+        "id": "t_8",
+        "name": "Bogensportclub Weißtal 8"
+      },
+      "members": [
+        {
+          "id": "a_801",
+          "bib": "1",
+          "first_name": "Jana",
+          "last_name": "Hoffmann"
+        },
+        {
+          "id": "a_802",
+          "bib": "2",
+          "first_name": "Klaus",
+          "last_name": "Richter"
+        },
+        {
+          "id": "a_803",
+          "bib": "3",
+          "first_name": "Lena",
+          "last_name": "Schröder"
+        },
+        {
+          "id": "a_804",
+          "bib": "4",
+          "first_name": "Michael",
+          "last_name": "Zimmermann"
+        },
+        {
+          "id": "a_805",
+          "bib": "5",
+          "first_name": "Nina",
+          "last_name": "Hartmann"
+        }
+      ]
+    }
+  ],
+  "lineups": [
+    {
+      "scoresheet_id": "ss_101",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_102",
+          "bib": "2",
+          "first_name": "Lea",
+          "last_name": "Kaiser"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_103",
+          "bib": "3",
+          "first_name": "Murat",
+          "last_name": "Yildiz"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_101",
+          "bib": "1",
+          "first_name": "Jonas",
+          "last_name": "Berger"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_804",
+          "bib": "4",
+          "first_name": "Michael",
+          "last_name": "Zimmermann"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_805",
+          "bib": "5",
+          "first_name": "Nina",
+          "last_name": "Hartmann"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_801",
+          "bib": "1",
+          "first_name": "Jana",
+          "last_name": "Hoffmann"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_201",
+          "bib": "1",
+          "first_name": "Anja",
+          "last_name": "Vogel"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_205",
+          "bib": "5",
+          "first_name": "Elif",
+          "last_name": "Kaya"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_204",
+          "bib": "4",
+          "first_name": "Dennis",
+          "last_name": "Pohl"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_704",
+          "bib": "4",
+          "first_name": "Yvonne",
+          "last_name": "Thiel"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_703",
+          "bib": "3",
+          "first_name": "Xaver",
+          "last_name": "Moser"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_701",
+          "bib": "1",
+          "first_name": "Viktor",
+          "last_name": "Haas"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_302",
+          "bib": "2",
+          "first_name": "Greta",
+          "last_name": "Lang"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_303",
+          "bib": "3",
+          "first_name": "Hannes",
+          "last_name": "Brandt"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_305",
+          "bib": "5",
+          "first_name": "Jörg",
+          "last_name": "Winter"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_602",
+          "bib": "2",
+          "first_name": "Rita",
+          "last_name": "Graf"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_601",
+          "bib": "1",
+          "first_name": "Paul",
+          "last_name": "Dietrich"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_605",
+          "bib": "5",
+          "first_name": "Ulrich",
+          "last_name": "Sommer"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_402",
+          "bib": "2",
+          "first_name": "Lukas",
+          "last_name": "Fischer"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_401",
+          "bib": "1",
+          "first_name": "Katrin",
+          "last_name": "Beck"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_403",
+          "bib": "3",
+          "first_name": "Mia",
+          "last_name": "Schulte"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_503",
+          "bib": "3",
+          "first_name": "Walter",
+          "last_name": "Fuchs"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_505",
+          "bib": "5",
+          "first_name": "Yannick",
+          "last_name": "Müller"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_501",
+          "bib": "1",
+          "first_name": "Uwe",
+          "last_name": "Köhler"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_102",
+          "bib": "2",
+          "first_name": "Lea",
+          "last_name": "Kaiser"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_103",
+          "bib": "3",
+          "first_name": "Murat",
+          "last_name": "Yildiz"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_105",
+          "bib": "5",
+          "first_name": "Tobias",
+          "last_name": "Ebert"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_703",
+          "bib": "3",
+          "first_name": "Xaver",
+          "last_name": "Moser"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_701",
+          "bib": "1",
+          "first_name": "Viktor",
+          "last_name": "Haas"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_705",
+          "bib": "5",
+          "first_name": "Zoran",
+          "last_name": "Marić"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_803",
+          "bib": "3",
+          "first_name": "Lena",
+          "last_name": "Schröder"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_804",
+          "bib": "4",
+          "first_name": "Michael",
+          "last_name": "Zimmermann"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_805",
+          "bib": "5",
+          "first_name": "Nina",
+          "last_name": "Hartmann"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_602",
+          "bib": "2",
+          "first_name": "Rita",
+          "last_name": "Graf"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_605",
+          "bib": "5",
+          "first_name": "Ulrich",
+          "last_name": "Sommer"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_601",
+          "bib": "1",
+          "first_name": "Paul",
+          "last_name": "Dietrich"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_204",
+          "bib": "4",
+          "first_name": "Dennis",
+          "last_name": "Pohl"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_203",
+          "bib": "3",
+          "first_name": "Carla",
+          "last_name": "Roth"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_201",
+          "bib": "1",
+          "first_name": "Anja",
+          "last_name": "Vogel"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_505",
+          "bib": "5",
+          "first_name": "Yannick",
+          "last_name": "Müller"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_503",
+          "bib": "3",
+          "first_name": "Walter",
+          "last_name": "Fuchs"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_501",
+          "bib": "1",
+          "first_name": "Uwe",
+          "last_name": "Köhler"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_303",
+          "bib": "3",
+          "first_name": "Hannes",
+          "last_name": "Brandt"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_305",
+          "bib": "5",
+          "first_name": "Jörg",
+          "last_name": "Winter"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_304",
+          "bib": "4",
+          "first_name": "Ines",
+          "last_name": "Krause"
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "athletes": [
+        {
+          "position": 1,
+          "athlete_id": "a_402",
+          "bib": "2",
+          "first_name": "Lukas",
+          "last_name": "Fischer"
+        },
+        {
+          "position": 2,
+          "athlete_id": "a_404",
+          "bib": "4",
+          "first_name": "Nils",
+          "last_name": "Arnold"
+        },
+        {
+          "position": 3,
+          "athlete_id": "a_405",
+          "bib": "5",
+          "first_name": "Olga",
+          "last_name": "Petrova"
+        }
+      ]
+    }
+  ],
+  "provisional_sections": [
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 3,
+      "arrows": [
+        "6",
+        "9",
+        "8",
+        "8",
+        "6",
+        "7"
+      ],
+      "closed": true
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 3,
+      "arrows": [
+        "8",
+        "9",
+        "8",
+        "7",
+        "9",
+        "6"
+      ],
+      "closed": true
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 3,
+      "arrows": [
+        "8",
+        "9",
+        "10",
+        "7",
+        null,
+        null
+      ],
+      "closed": false
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 3,
+      "arrows": [
+        "4",
+        "7",
+        "9",
+        "8",
+        null,
+        null
+      ],
+      "closed": false
+    }
+  ],
+  "official_sections": [
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_102",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_103",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_101",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_102",
+          "arrows": [
+            "7",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_103",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_101",
+          "arrows": [
+            "10",
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_101",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_102",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_103",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_101",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_804",
+          "arrows": [
+            "10",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_805",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_801",
+          "arrows": [
+            "9",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_804",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_805",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_801",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_804",
+          "arrows": [
+            "9",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_805",
+          "arrows": [
+            "X",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_801",
+          "arrows": [
+            "10",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "X",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_205",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "8",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "10",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_205",
+          "arrows": [
+            "9",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "6",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "7",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_205",
+          "arrows": [
+            "X",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_205",
+          "arrows": [
+            "9",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "section_number": 5,
+      "athletes": [
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_205",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_704",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_704",
+          "arrows": [
+            "9",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "X",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_704",
+          "arrows": [
+            "9",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "6",
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_704",
+          "arrows": [
+            "X",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "section_number": 5,
+      "athletes": [
+        {
+          "athlete_id": "a_704",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "6",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_302",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "7",
+            "3"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_302",
+          "arrows": [
+            "7",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "7",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_302",
+          "arrows": [
+            "8",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_302",
+          "arrows": [
+            "6",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "X",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "section_number": 5,
+      "athletes": [
+        {
+          "athlete_id": "a_302",
+          "arrows": [
+            "8",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "X",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "8",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "9",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "4",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "10",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "section_number": 5,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "10",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "6",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_401",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_403",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "10",
+            "10"
+          ]
+        },
+        {
+          "athlete_id": "a_401",
+          "arrows": [
+            "6",
+            "3"
+          ]
+        },
+        {
+          "athlete_id": "a_403",
+          "arrows": [
+            "10",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_401",
+          "arrows": [
+            "6",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_403",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_401",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_403",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "9",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "8",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "9",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "X",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 3,
+      "athletes": [
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "8",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "X",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "8",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "section_number": 4,
+      "athletes": [
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "7",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "8",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_102",
+          "arrows": [
+            "10",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_103",
+          "arrows": [
+            "8",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_105",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_102",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_103",
+          "arrows": [
+            "6",
+            "3"
+          ]
+        },
+        {
+          "athlete_id": "a_105",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_705",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_703",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_701",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_705",
+          "arrows": [
+            "7",
+            "M"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_803",
+          "arrows": [
+            "9",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_804",
+          "arrows": [
+            "X",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_805",
+          "arrows": [
+            "9",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_803",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_804",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_805",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "6",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_602",
+          "arrows": [
+            "X",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_605",
+          "arrows": [
+            "9",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_601",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "7",
+            "4"
+          ]
+        },
+        {
+          "athlete_id": "a_203",
+          "arrows": [
+            "X",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_204",
+          "arrows": [
+            "6",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_203",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_201",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "7",
+            "6"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_505",
+          "arrows": [
+            "10",
+            "6"
+          ]
+        },
+        {
+          "athlete_id": "a_503",
+          "arrows": [
+            "9",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_501",
+          "arrows": [
+            "10",
+            "5"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "10",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_304",
+          "arrows": [
+            "10",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_303",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        },
+        {
+          "athlete_id": "a_305",
+          "arrows": [
+            "10",
+            "5"
+          ]
+        },
+        {
+          "athlete_id": "a_304",
+          "arrows": [
+            "8",
+            "7"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "section_number": 1,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "10",
+            "9"
+          ]
+        },
+        {
+          "athlete_id": "a_404",
+          "arrows": [
+            "10",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_405",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        }
+      ]
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "section_number": 2,
+      "athletes": [
+        {
+          "athlete_id": "a_402",
+          "arrows": [
+            "8",
+            "M"
+          ]
+        },
+        {
+          "athlete_id": "a_404",
+          "arrows": [
+            "8",
+            "8"
+          ]
+        },
+        {
+          "athlete_id": "a_405",
+          "arrows": [
+            "9",
+            "7"
+          ]
+        }
+      ]
+    }
+  ],
+  "penalties": [
+    {
+      "scoresheet_id": "ss_204",
+      "section_number": 2,
+      "penalty_points": 10
+    }
+  ],
+  "shoot_offs": [],
+  "set_results": [
+    {
+      "scoresheet_id": "ss_101",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 44,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 39,
+          "set_points": 0
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 48,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 0,
+      "status": "DECIDED",
+      "outcome": "LOSS",
+      "match_points": 0
+    },
+    {
+      "scoresheet_id": "ss_102",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 54,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 47,
+          "set_points": 2
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 50,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 6,
+      "status": "DECIDED",
+      "outcome": "WIN",
+      "match_points": 2
+    },
+    {
+      "scoresheet_id": "ss_103",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 50,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 42,
+          "set_points": 0
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 46,
+          "set_points": 2
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 49,
+          "set_points": 1
+        },
+        {
+          "section_number": 5,
+          "ring_sum": 48,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 5,
+      "status": "DECIDED",
+      "outcome": "DRAW",
+      "match_points": 1
+    },
+    {
+      "scoresheet_id": "ss_104",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 51,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 49,
+          "set_points": 2
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 37,
+          "set_points": 0
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 49,
+          "set_points": 1
+        },
+        {
+          "section_number": 5,
+          "ring_sum": 39,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 5,
+      "status": "DECIDED",
+      "outcome": "DRAW",
+      "match_points": 1
+    },
+    {
+      "scoresheet_id": "ss_105",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 43,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 44,
+          "set_points": 2
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 42,
+          "set_points": 2
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 40,
+          "set_points": 0
+        },
+        {
+          "section_number": 5,
+          "ring_sum": 44,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 4,
+      "status": "DECIDED",
+      "outcome": "LOSS",
+      "match_points": 0
+    },
+    {
+      "scoresheet_id": "ss_106",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 44,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 35,
+          "set_points": 0
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 36,
+          "set_points": 0
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 49,
+          "set_points": 2
+        },
+        {
+          "section_number": 5,
+          "ring_sum": 46,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 6,
+      "status": "DECIDED",
+      "outcome": "WIN",
+      "match_points": 2
+    },
+    {
+      "scoresheet_id": "ss_107",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 49,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 45,
+          "set_points": 2
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 42,
+          "set_points": 0
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 47,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 6,
+      "status": "DECIDED",
+      "outcome": "WIN",
+      "match_points": 2
+    },
+    {
+      "scoresheet_id": "ss_108",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 33,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 44,
+          "set_points": 0
+        },
+        {
+          "section_number": 3,
+          "ring_sum": 47,
+          "set_points": 2
+        },
+        {
+          "section_number": 4,
+          "ring_sum": 39,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 2,
+      "status": "DECIDED",
+      "outcome": "LOSS",
+      "match_points": 0
+    },
+    {
+      "scoresheet_id": "ss_201",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 45,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 43,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 2,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_202",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 48,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 36,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 2,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_203",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 52,
+          "set_points": 2
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 49,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 4,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_204",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 40,
+          "set_points": 0
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 30,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 0,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_205",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 45,
+          "set_points": 1
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 37,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 1,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_206",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 45,
+          "set_points": 1
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 48,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 3,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_207",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 53,
+          "set_points": 1
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 45,
+          "set_points": 2
+        }
+      ],
+      "set_points_total": 3,
+      "status": "OPEN",
+      "outcome": null
+    },
+    {
+      "scoresheet_id": "ss_208",
+      "sets": [
+        {
+          "section_number": 1,
+          "ring_sum": 53,
+          "set_points": 1
+        },
+        {
+          "section_number": 2,
+          "ring_sum": 40,
+          "set_points": 0
+        }
+      ],
+      "set_points_total": 1,
+      "status": "OPEN",
+      "outcome": null
+    }
+  ],
+  "ranking": {
+    "rankings": [
+      {
+        "id": "r_liga",
+        "title": "Testliga Recurve",
+        "columns": [
+          {
+            "key": "match_points",
+            "label": "Matchpunkte"
+          },
+          {
+            "key": "set_points",
+            "label": "Satzpunkte"
+          },
+          {
+            "key": "set_points_diff",
+            "label": "Satzpunkte Differenz"
+          }
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "rank_change": 0,
+            "participant": {
+              "kind": "TEAM",
+              "name": "Schützenverein Eichwald 3",
+              "team_id": "t_3"
+            },
+            "values": {
+              "match_points": "22:14",
+              "set_points": "91:73",
+              "set_points_diff": 18
+            }
+          },
+          {
+            "rank": 2,
+            "rank_change": 0,
+            "participant": {
+              "kind": "TEAM",
+              "name": "SV Schwarzwald-Bogner 7",
+              "team_id": "t_7"
+            },
+            "values": {
+              "match_points": "20:18",
+              "set_points": "82:80",
+              "set_points_diff": 2
+            }
+          },
+          {
+            "rank": 3,
+            "rank_change": 1,
+            "participant": {
+              "kind": "TEAM",
+              "name": "Bogensportclub Weißtal 8",
+              "team_id": "t_8"
+            },
+            "values": {
+              "match_points": "20:16",
+              "set_points": "80:80",
+              "set_points_diff": 0
+            }
+          },
+          {
+            "rank": 4,
+            "rank_change": -1,
+            "participant": {
+              "kind": "TEAM",
+              "name": "BSC Blauer Pfeil 2",
+              "team_id": "t_2"
+            },
+            "values": {
+              "match_points": "19:17",
+              "set_points": "74:70",
+              "set_points_diff": 4
+            }
+          },
+          {
+            "rank": 5,
+            "rank_change": 1,
+            "participant": {
+              "kind": "TEAM",
+              "name": "SC Goldener Bogen 4",
+              "team_id": "t_4"
+            },
+            "values": {
+              "match_points": "19:19",
+              "set_points": "87:85",
+              "set_points_diff": 2
+            }
+          },
+          {
+            "rank": 6,
+            "rank_change": 1,
+            "participant": {
+              "kind": "TEAM",
+              "name": "ASV Münzenberg 6",
+              "team_id": "t_6"
+            },
+            "values": {
+              "match_points": "18:18",
+              "set_points": "71:83",
+              "set_points_diff": -12
+            }
+          },
+          {
+            "rank": 7,
+            "rank_change": -2,
+            "participant": {
+              "kind": "TEAM",
+              "name": "TSV Haselbach 5",
+              "team_id": "t_5"
+            },
+            "values": {
+              "match_points": "17:19",
+              "set_points": "78:72",
+              "set_points_diff": 6
+            }
+          },
+          {
+            "rank": 8,
+            "rank_change": 0,
+            "participant": {
+              "kind": "TEAM",
+              "name": "SV Adler Testheim 1",
+              "team_id": "t_1"
+            },
+            "values": {
+              "match_points": "11:25",
+              "set_points": "69:89",
+              "set_points_diff": -20
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

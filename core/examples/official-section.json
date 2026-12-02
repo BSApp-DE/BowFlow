@@ -1,0 +1,27 @@
+{
+  "scoresheet_id": "ss_204",
+  "section_number": 2,
+  "athletes": [
+    {
+      "athlete_id": "a_602",
+      "arrows": [
+        "X",
+        "6"
+      ]
+    },
+    {
+      "athlete_id": "a_605",
+      "arrows": [
+        "9",
+        "M"
+      ]
+    },
+    {
+      "athlete_id": "a_601",
+      "arrows": [
+        "8",
+        "7"
+      ]
+    }
+  ]
+}

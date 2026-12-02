@@ -1,40 +1,35 @@
 # Liga und Meisterschaft: was sie teilen
 
-Ob Liga oder Meisterschaft: Ein Schusszettel hat Athleten, Abschnitte und Pfeilwerte. Deshalb gibt es kein „Liga-Profil“ und kein „Meisterschafts-Profil“, sondern [Gruppen](../core/docs/02-gruppen.md), die beide nutzen. Diese Seite hält fest, wo sich die beiden überschneiden und was dafür noch zu tun ist. Die Annahmen zur Meisterschaft sind Beispiele und noch nicht abgestimmt.
+Ob Liga oder Meisterschaft: Ein Schusszettel ist ein Raster aus Schützen, Abschnitten und Pfeilen. Deshalb nutzen beide dieselben [Objekte](../core/docs/03-objekte.md). Sie unterscheiden sich im [Format](../core/docs/02-formate-und-funktionen.md#formate) der Schusszettel und darin, welche Funktionen vorkommen. Die Annahmen zur Meisterschaft sind Beispiele und noch nicht abgestimmt.
 
-| Gruppe | Liga | Meisterschaft (Annahme) | Gleich oder neu |
-|---|---|---|---|
-| [`participants`](../groups/participants/README.md) | Mannschaften mit Schützen | Einzelathleten, teils Mannschaften | **Erweitern:** Objekt `athletes` für Athleten ohne Mannschaft, `Team` wird optional. Neue Version. |
-| [`competition-plan`](../groups/competition-plan/README.md) | Matches mit je 4 bis 8 Schusszetteln, Regeln des Satzsystems | Qualifikation in Durchgängen mit Scheibenzuteilung, später Finalrunden | **Verallgemeinern:** Die `rules` sind heute auf das Satzsystem zugeschnitten. Neue Version. |
-| [`scoresheet`](../groups/scoresheet/README.md) | 3 Athleten, 2 Pfeile je Athlet, bis zu 5 Sätze | 1 oder mehrere Athleten, 3 oder 6 Pfeile je Abschnitt (Passe), mehr Abschnitte | **Gleich.** Nur andere Zahlen, kein neues Objekt. |
-| [`results-sets`](../groups/results-sets/README.md) | Satzpunkte und Matchpunkte | Finalrunden im Satzsystem (Einzel) | **Gleich**, wo dasselbe Satzsystem gilt. |
-| `results-cumulative` (geplant) | – | Qualifikation nach Gesamtringen mit Zehnern und X-Werten | **Neue Gruppe** auf dem gemeinsamen Baustein `SectionRingSum` des Scoresheets. |
-| [`ranking`](../groups/ranking/README.md) | Tabelle mit Match- und Satzpunkten | Qualifikationsrangliste mit Ringsumme, Zehnern, X | **Gleich.** Nur andere Spalten. |
-| [`knockout`](../groups/knockout/README.md) | Stechen | Finalrunden mit Stechen, Turnierbaum | **Gleich**, dazu später Paarungen und Baum. |
+| | Liga | Meisterschaft (Annahme) |
+|---|---|---|
+| Format | `TEAM_SETS` | Qualifikation `INDIVIDUAL_ENDS`, Finale `INDIVIDUAL_SETS` |
+| Maße am Schusszettel | 3 Schützen, 5 Sätze, 2 Pfeile | 1 Schütze, zum Beispiel 20 Passen mit 3 Pfeilen oder 12 Passen mit 6 Pfeilen |
+| Besitzer des Schusszettels | Mannschaft | Schütze |
+| Ergebnis | `set_result` | `cumulative_result` (Quali), `set_result` (Finale) |
+| Rangliste | `ranking` mit Match- und Satzpunkten | `ranking` mit Ringsumme, Zehnern, X |
+| Funktionen | `release`, `lineup`, `live-arrows`, `official-sections`, `penalties`, `shoot-off` (KO) | `release`, `live-arrows`, `official-sections`, `shoot-off` (Finale) |
 
 ## Was daraus folgt
 
-- Eine Scoring App, die das Scoresheet beherrscht, arbeitet bei beiden Wettkampfarten. Sie fordert `scoresheet` an und entscheidet über den Katalog, was sie sonst noch zeigen kann.
-- Die Wertungsart steckt nicht im Scoresheet, sondern in der Ergebnis-Gruppe. Eine neue Wertungsart ist eine neue Gruppe, kein neues Profil.
-- Zusatzfelder wie Strafpunkte laufen über `extensions` ([Regel 8](../core/docs/02-gruppen.md#regeln-fur-gruppen)), die Ergebnis-Gruppe definiert den Schlüssel.
+- Eine Scoring App, die nur `TEAM_SETS` kann, sieht beim Beitritt zu einer Meisterschaft sofort: Format passt nicht. Sie zeigt das dem Nutzer, statt falsche Daten zu schreiben.
+- Eine Scoring App, die `TEAM_SETS` und `INDIVIDUAL_ENDS` kann, arbeitet bei beiden. Die Maße liest sie am Schusszettel.
+- Andere Pfeil- oder Passenzahlen sind kein neues Format, nur andere Zahlen.
 
-## Beispiel: Katalog einer Meisterschaft (Entwurf)
+## Beispiel: Bedarf einer Meisterschaft (Entwurf)
 
 ```json
-"offered": [
-  { "group": "participants", "version": 2 },
-  { "group": "competition-plan", "version": 2 },
-  { "group": "scoresheet", "version": 1 },
-  { "group": "results-cumulative", "version": 1 },
-  { "group": "ranking", "version": 1 }
-]
+"needs": {
+  "formats": ["INDIVIDUAL_ENDS", "INDIVIDUAL_SETS"],
+  "functions": ["release", "live-arrows", "official-sections", "shoot-off"]
+}
 ```
 
-Eine Scoring App, die `scoresheet@1` und `competition-plan@1` anfordert, bekommt hier nur das Scoresheet gewährt. `competition-plan` fehlt in der Version, die sie versteht. Sie entscheidet dann selbst, ob das für sie reicht (nicht, wenn sie `competition-plan` als `required` angefordert hat).
+Eine Scoring App mit `"formats": ["INDIVIDUAL_ENDS"]` kann hier die Qualifikation bedienen, die Finalrunden nicht. Sie zeigt das an, das Finale wird dann in der Verwaltungs-App erfasst.
 
 ## Noch zu tun
 
-- `participants@2` mit `athletes` und optionalem Team.
-- `competition-plan@2` mit allgemeinen Regeln, die nicht auf das Satzsystem festgelegt sind.
-- Gruppe `results-cumulative`.
-- Paarungen und Baum in `knockout`.
+- Ergebnis-Objekt `cumulative_result` (Einzelschützen im Plan, Pfeilwert X und mehrere Ranglisten gibt es schon).
+- Format `INDIVIDUAL_SETS`.
+- Turnierbaum der Finalrunden im Plan (Paarungen stehen über `opponent` schon drin).

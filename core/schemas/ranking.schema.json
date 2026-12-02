@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/ranking.schema.json",
+  "title": "Ranglisten (nur lesen)",
+  "description": "Alle Ranglisten des Wettkampfs, z. B. je Klasse bei Meisterschaften; die Liga hat eine. Je Rangliste: Rang, Teilnehmer und benannte Spalten.",
+  "type": "object",
+  "required": [
+    "rankings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "rankings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "columns",
+          "rows"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id",
+            "description": "Technischer Schlüssel der Rangliste."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Anzeigename (z. B. Herren Recurve)."
+          },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Spalten der Rangliste in Anzeigereihenfolge.",
+            "items": {
+              "type": "object",
+              "required": [
+                "key",
+                "label"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$",
+                  "description": "Schlüssel in `values` der Zeilen."
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Anzeigetext der Spalte in der Sprache der Verwaltungs-App."
+                }
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "rank",
+                "participant",
+                "values"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rank_change": {
+                  "type": "integer",
+                  "description": "Positiv = Plätze gewonnen seit Tagesbeginn."
+                },
+                "participant": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "name"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "TEAM",
+                        "ATHLETE"
+                      ]
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Anzeigename."
+                    },
+                    "team_id": {
+                      "$ref": "common.schema.json#/$defs/Id",
+                      "description": "Mannschaft bzw. Verein aus dem Wettkampfplan, falls bekannt."
+                    },
+                    "athlete_id": {
+                      "$ref": "common.schema.json#/$defs/Id",
+                      "description": "Schütze (bei kind ATHLETE), falls bekannt."
+                    },
+                    "bib": {
+                      "$ref": "common.schema.json#/$defs/Bib",
+                      "description": "Startnummer zur Anzeige."
+                    }
+                  }
+                },
+                "values": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": [
+                      "number",
+                      "string"
+                    ]
+                  },
+                  "description": "Wert je Spalte (`key` der Spalte), Zahl oder Text."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

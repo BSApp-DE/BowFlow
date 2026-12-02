@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/roster.schema.json",
+  "title": "Schützenliste einer Mannschaft (nur lesen)",
+  "description": "Alle Schützen, die für die Mannschaft gemeldet werden können; Grundlage für die Meldung. Nur bei Mannschaften, Einzelschützen stehen direkt im Wettkampfplan.",
+  "type": "object",
+  "required": [
+    "team",
+    "members"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "team": {
+      "$ref": "common.schema.json#/$defs/Team"
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "bib",
+          "first_name",
+          "last_name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/Id",
+            "description": "Technischer Schlüssel des Schützen."
+          },
+          "bib": {
+            "$ref": "common.schema.json#/$defs/Bib"
+          },
+          "first_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "last_name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

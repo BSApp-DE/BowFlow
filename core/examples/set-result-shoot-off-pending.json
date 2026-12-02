@@ -1,0 +1,33 @@
+{
+  "scoresheet_id": "ss_101",
+  "sets": [
+    {
+      "section_number": 1,
+      "ring_sum": 47,
+      "set_points": 0
+    },
+    {
+      "section_number": 2,
+      "ring_sum": 48,
+      "set_points": 1
+    },
+    {
+      "section_number": 3,
+      "ring_sum": 46,
+      "set_points": 2
+    },
+    {
+      "section_number": 4,
+      "ring_sum": 48,
+      "set_points": 0
+    },
+    {
+      "section_number": 5,
+      "ring_sum": 52,
+      "set_points": 2
+    }
+  ],
+  "set_points_total": 5,
+  "status": "SHOOT_OFF",
+  "outcome": null
+}

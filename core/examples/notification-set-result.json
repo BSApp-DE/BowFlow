@@ -1,0 +1,30 @@
+{
+  "sequence": 118,
+  "sent_at": "2026-11-29T10:14:08+01:00",
+  "event_id": "ev_42",
+  "type": "set_result.updated",
+  "object": {
+    "scoresheet_id": "ss_101",
+    "sets": [
+      {
+        "section_number": 1,
+        "ring_sum": 44,
+        "set_points": 0
+      },
+      {
+        "section_number": 2,
+        "ring_sum": 39,
+        "set_points": 0
+      },
+      {
+        "section_number": 3,
+        "ring_sum": 48,
+        "set_points": 0
+      }
+    ],
+    "set_points_total": 0,
+    "status": "DECIDED",
+    "outcome": "LOSS",
+    "match_points": 0
+  }
+}

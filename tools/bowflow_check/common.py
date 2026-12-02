@@ -1,4 +1,4 @@
-"""Gemeinsame Bausteine der Konformitätsprüfung: Schemas, Gruppen, HTTP, Signatur, Bericht, Webhook-Empfänger."""
+"""Gemeinsame Bausteine der Konformitätsprüfung: Schemas, Spezifikation, HTTP, Signatur, Bericht, Webhook-Empfänger."""
 from __future__ import annotations
 
 import hashlib
@@ -19,26 +19,27 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[2]
+CORE = ROOT / "core"
 API = "/bowflow/v1"
 SIGNATURE_HEADER = "X-BowFlow-Signature"
+SNAPSHOT_PATH = "/snapshot"
 
 
-# --- Schemas und Gruppen ----------------------------------------------------------------------
+# --- Schemas und Spezifikation ----------------------------------------------------------------
 class Schemas:
-    """Alle Schemas des Repos (Kern und Gruppen) in einer Registry."""
+    """Alle Schemas aus core/schemas in einer Registry."""
 
     def __init__(self) -> None:
         resources = []
-        self.ids: dict[tuple[str, str], str] = {}
-        for unit in [ROOT / "core"] + sorted((ROOT / "groups").glob("*/")):
-            for f in sorted((unit / "schemas").glob("*.schema.json")):
-                s = json.loads(f.read_text())
-                resources.append((s["$id"], Resource.from_contents(s)))
-                self.ids[(unit.name, f.name)] = s["$id"]
+        self.ids: dict[str, str] = {}
+        for f in sorted((CORE / "schemas").glob("*.schema.json")):
+            s = json.loads(f.read_text(encoding="utf-8"))
+            resources.append((s["$id"], Resource.from_contents(s)))
+            self.ids[f.name] = s["$id"]
         self.registry = Registry().with_resources(resources)
 
-    def errors(self, unit: str, filename: str, instance, defname: str | None = None) -> list[str]:
-        uri = self.ids[(unit, filename)] + (f"#/$defs/{defname}" if defname else "")
+    def errors(self, filename: str, instance, defname: str | None = None) -> list[str]:
+        uri = self.ids[filename] + (f"#/$defs/{defname}" if defname else "")
         validator = Draft202012Validator({"$ref": uri}, registry=self.registry)
         out = []
         for e in validator.iter_errors(instance):
@@ -53,78 +54,46 @@ def _template_regex(template: str) -> re.Pattern:
     return re.compile(rx + r"\Z")
 
 
-def snapshot_path(group: str) -> str:
-    """Pfad des Snapshots einer Gruppe unterhalb von /events/{event_id}."""
-    return f"/groups/{group}/snapshot"
-
-
-CATALOG_PATH = "/catalog"
-CORE_GROUP = "core"
-
-
-class Groups:
-    """Liest groups/<name>/group.yaml aller Gruppen dieses Repos."""
+class Spec:
+    """Liest core/spec.yaml: Formate, Funktionen, Objekte."""
 
     def __init__(self) -> None:
-        self.meta: dict[str, dict] = {}
-        for gy in sorted((ROOT / "groups").glob("*/group.yaml")):
-            m = yaml.safe_load(gy.read_text())
-            m["dir"] = gy.parent
-            self.meta[m["group"]] = m
-        self._rx = [(g, o, _template_regex(o["path"])) for g, m in self.meta.items() for o in m["objects"]]
+        self.raw = yaml.safe_load((CORE / "spec.yaml").read_text(encoding="utf-8"))
+        self.formats = [f["name"] for f in self.raw["formats"]]
+        self.functions = [f["name"] for f in self.raw["functions"]]
+        self.objects = {o["name"]: o for o in self.raw["objects"]}
+        self.link_templates: dict[str, list[str]] = self.raw.get("link_templates") or {}
+        self._rx = [(o, _template_regex(o["path"])) for o in self.raw["objects"]]
 
-    def names(self) -> list[str]:
-        return list(self.meta)
+    def object(self, name: str) -> dict:
+        return self.objects[name]
 
-    def __contains__(self, name: str) -> bool:
-        return name in self.meta
-
-    def version(self, name: str) -> int:
-        return self.meta[name]["version"]
-
-    def objects(self, name: str) -> list[dict]:
-        return self.meta[name]["objects"]
-
-    def requires(self, name: str) -> list[str]:
-        return self.meta[name].get("requires", [])
-
-    def closure(self, names) -> set[str]:
-        """Die Gruppen und alle ihre Voraussetzungen (transitiv)."""
-        out: set[str] = set()
-        todo = list(names)
-        while todo:
-            n = todo.pop()
-            if n in self.meta and n not in out:
-                out.add(n)
-                todo.extend(self.requires(n))
-        return out
+    def functions_for(self, formats) -> list[str]:
+        """Funktionen, die in mindestens einem der Formate vorkommen."""
+        return [f["name"] for f in self.raw["functions"] if f["formats"] == "all" or set(f["formats"]) & set(formats)]
 
     def match(self, rest: str):
-        """Pfad unterhalb von /events/{event_id} -> (Gruppe, Objekt, Parameter) oder None."""
-        for group, obj, rx in self._rx:
+        """Pfad unterhalb von /events/{event_id} -> (Objekt, Parameter) oder None."""
+        for obj, rx in self._rx:
             m = rx.match(rest)
             if m:
-                return group, obj, m.groupdict()
+                return obj, m.groupdict()
         return None
 
-    def notification_types(self, name: str) -> set[str]:
+    def snapshot_key(self, name: str) -> str:
+        return self.raw["snapshot_keys"][name]
+
+    def notification_types(self) -> set[str]:
         types = set()
-        for o in self.objects(name):
+        for o in self.raw["objects"]:
             types.add(f"{o['name']}.updated")
             if o.get("deletable"):
                 types.add(f"{o['name']}.deleted")
         return types
 
-    def example(self, name: str, filename: str):
-        return json.loads((self.meta[name]["dir"] / "examples" / filename).read_text())
-
-    def link_templates(self) -> dict[str, tuple[str, list[str]]]:
-        """Schlüssel -> (Gruppe, Platzhalter) über alle Gruppen."""
-        return {k: (g, ph) for g, m in self.meta.items() for k, ph in (m.get("link_templates") or {}).items()}
-
-
-def snapshot_key(snapshot: dict, name: str) -> str:
-    return name if name in snapshot else name + "s"
+    @staticmethod
+    def example(filename: str):
+        return json.loads((CORE / "examples" / filename).read_text(encoding="utf-8"))
 
 
 def item_matches(item: dict, params: dict) -> bool:
@@ -142,9 +111,9 @@ def key_object(params: dict) -> dict:
     return {k: (int(v) if k == "section_number" else v) for k, v in params.items()}
 
 
-def find_object(data: dict, name: str, params: dict):
-    """data ist der Snapshot einer Gruppe."""
-    value = data.get(snapshot_key(data, name))
+def find_object(data: dict, key: str, params: dict):
+    """data ist der Snapshot, key das Snapshot-Feld des Objekts."""
+    value = data.get(key)
     if isinstance(value, list):
         return next((i for i in value if item_matches(i, params)), None)
     return value

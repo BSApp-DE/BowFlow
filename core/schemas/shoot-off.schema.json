@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/shoot-off.schema.json",
+  "title": "Stechen (lesen und schreiben, Funktion shoot-off)",
+  "description": "Sieger des Stechens bei Gleichstand auf einem Schusszettel mit shoot_off = true. Die Stechpfeile werden nicht erfasst.",
+  "type": "object",
+  "required": [
+    "scoresheet_id",
+    "won"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scoresheet_id": {
+      "$ref": "common.schema.json#/$defs/Id"
+    },
+    "won": {
+      "type": "boolean",
+      "description": "true, wenn dieser Schusszettel das Stechen gewonnen hat. Die Verwaltungs-App setzt den Gegner auf das Gegenteil; es gilt der letzte Schreibzugriff."
+    }
+  }
+}

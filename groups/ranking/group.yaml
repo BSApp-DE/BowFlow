@@ -1,9 +1,0 @@
-group: ranking
-title: Rangliste
-version: 1
-requires: []
-link_templates: {}
-objects:
-  - {name: ranking, path: "/ranking", schema: ranking.schema.json, access: read}
-snapshot:
-  schema: snapshot.schema.json

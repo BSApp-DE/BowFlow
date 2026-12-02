@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spec.bowflow.example/core/schemas/snapshot.schema.json",
+  "title": "Snapshot des Wettkampfs",
+  "description": "Alle Objekte des Wettkampfs auf einmal, dazu Bedarf, gewährte Funktionen und die sequence dieser App. Objekte ohne Parameter im Pfad stehen unter ihrem Namen, Objekte mit Parametern als Liste im Plural.",
+  "type": "object",
+  "required": [
+    "sequence",
+    "needs",
+    "granted",
+    "competition_plan",
+    "event_state",
+    "rosters",
+    "lineups",
+    "provisional_sections",
+    "official_sections",
+    "penalties",
+    "shoot_offs",
+    "set_results",
+    "ranking"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "sequence": {
+      "$ref": "common.schema.json#/$defs/SnapshotSequence"
+    },
+    "needs": {
+      "$ref": "join.schema.json#/$defs/Needs"
+    },
+    "granted": {
+      "$ref": "join.schema.json#/$defs/Granted"
+    },
+    "competition_plan": {
+      "$ref": "competition-plan.schema.json"
+    },
+    "event_state": {
+      "$ref": "event-state.schema.json"
+    },
+    "rosters": {
+      "type": "array",
+      "items": {
+        "$ref": "roster.schema.json"
+      }
+    },
+    "lineups": {
+      "type": "array",
+      "items": {
+        "$ref": "lineup.schema.json"
+      }
+    },
+    "provisional_sections": {
+      "type": "array",
+      "items": {
+        "$ref": "provisional-section.schema.json"
+      }
+    },
+    "official_sections": {
+      "type": "array",
+      "items": {
+        "$ref": "official-section.schema.json"
+      }
+    },
+    "penalties": {
+      "type": "array",
+      "items": {
+        "$ref": "penalty.schema.json"
+      }
+    },
+    "shoot_offs": {
+      "type": "array",
+      "items": {
+        "$ref": "shoot-off.schema.json"
+      }
+    },
+    "set_results": {
+      "type": "array",
+      "items": {
+        "$ref": "set-result.schema.json"
+      }
+    },
+    "ranking": {
+      "$ref": "ranking.schema.json"
+    }
+  }
+}
